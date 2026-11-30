@@ -59,7 +59,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .pcs-mfg{font-family:var(--f-body),system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:clip}
 .pcs-mfg h1,.pcs-mfg h2,.pcs-mfg h3,.pcs-mfg h4{font-family:var(--f-head),var(--f-body),system-ui,sans-serif;letter-spacing:-.01em;line-height:1.15}
 .pcs-mfg a{color:inherit}
-.pcs-mfg .mfg-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.pcs-mfg .mfg-wrap{max-width:1300px;margin:0 auto;padding:0 24px}
 .pcs-mfg section{padding:96px 0}
 .pcs-mfg .mfg-eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin-bottom:16px}
 .pcs-mfg .mfg-dark .mfg-eyebrow{color:var(--accent-light)}
@@ -224,10 +224,10 @@ h2.solution {font-size: clamp(27px, 3vw, 35px);
 .pcs-mfg .mfg-onode{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--navy2);border:1px solid var(--line);display:grid;place-items:center;color:var(--soft2);cursor:pointer;transition:transform .4s,background .4s,color .4s,border-color .4s,box-shadow .4s;padding:0}
 .pcs-mfg .mfg-onode:hover{color:#fff;border-color:var(--accent-light)}
 .pcs-mfg .mfg-onode.mfg-on{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.18);box-shadow:0 0 0 8px rgba(194,65,12,.18),0 0 40px rgba(255,138,76,.5)}
-.pcs-mfg .mfg-hub{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#22385A,var(--navy2) 70%);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 0 60px rgba(194,65,12,.15)}
-.pcs-mfg .mfg-hub .mfg-hi{color:var(--accent-light);margin-bottom:10px;transition:opacity .3s,transform .4s}
+.pcs-mfg .mfg-hub{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#22385A,var(--navy2) 70%);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 0 60px rgba(194,65,12,.15)}
+.pcs-mfg .mfg-hub .mfg-hi{color:var(--accent-light);margin-bottom:3px;transition:opacity .3s,transform .4s}
 .pcs-mfg .mfg-hub small{font-family:var(--f-head),sans-serif;font-weight:700;color:var(--soft2);font-size:13px;letter-spacing:.06em}
-.pcs-mfg .mfg-hub b{font-family:var(--f-head),sans-serif;font-size:clamp(16px,2vw,21px);line-height:1.2;margin-top:4px;transition:opacity .3s,transform .4s}
+.pcs-mfg .mfg-hub b{font-family:var(--f-head),sans-serif;font-size:clamp(16px,2vw,19px);line-height:1.4;margin-top:4px;transition:opacity .3s,transform .4s}
 .pcs-mfg .mfg-hub.mfg-sw .mfg-hi,.pcs-mfg .mfg-hub.mfg-sw b{opacity:0;transform:translateY(8px) scale(.95)}
 .pcs-mfg .mfg-pw{position:relative;background:linear-gradient(180deg,#F8FAFD 0%,#EEF3FA 100%);color:var(--ink);overflow:hidden;padding:88px 0 80px;border-top:1px solid var(--border)}
 .pcs-mfg .mfg-pw .mfg-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(15,27,45,.09) 1.2px,transparent 1.6px);background-size:26px 26px;animation:drift 40s linear infinite;mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 80%);pointer-events:none}
@@ -516,6 +516,25 @@ html{scroll-behavior:auto}
 .pcs-mfg .mfg-type1{width:75%}
 .pcs-mfg .mfg-type2{width:55%}}
 .pcs-mfg .mfg-fimg img,.pcs-mfg .mfg-cd .mfg-art img{width:100%;height:100%;object-fit:cover;display:block}
+/* ── Problem section graphic: mobile ── */
+@media(max-width:640px){
+.pcs-mfg .mfg-pvis{height:480px;min-height:480px}
+.pcs-mfg .mfg-pchip{animation:none;font-size:12px;max-width:calc(100% - 24px)}
+.pcs-mfg .mfg-pc1{left:12px;right:auto;top:18px;bottom:auto}
+.pcs-mfg .mfg-pc2{right:12px;left:auto;top:66px;bottom:auto}
+.pcs-mfg .mfg-pc5{left:12px;right:auto;bottom:100px;top:auto}
+.pcs-mfg .mfg-pc6{right:12px;left:auto;bottom:52px;top:auto}
+.pcs-mfg .mfg-pvis .mfg-tag{width:100%;text-align:center;bottom:18px;font-size:11px}
+}
+/* ── Services list + FAQ answer: mobile padding ── */
+@media(max-width:640px){
+.pcs-mfg .mfg-sdet>div{padding-left:0}
+.pcs-mfg details .mfg-ans{padding-left:0;padding-right:0}
+}
+/* ── Portfolio carousel: mobile ── */
+@media(max-width:640px){
+.pcs-mfg .mfg-cvw{margin-top:28px}
+}
 .pcs-mfg{--f-head:Poppins,sans-serif;--f-body:Poppins,sans-serif}
 .pcs-mfg h1,.pcs-mfg h2,.pcs-mfg h3,.pcs-mfg h4,.pcs-mfg h5,.pcs-mfg h6{color:inherit}
 .pcs-mfg a{text-decoration:underline}
@@ -569,12 +588,13 @@ html{scroll-behavior:auto}
 );
 
 // ── Hero background slider (same as the website-development page) ──
-const HERO_BG_SLIDES = Array.from({ length: 11 }, (_, i) => `/img/landing-page/manufacturing/manufacturing-landing-site-${i + 1}.webp`);
-
-// 4 columns, each uses all images in a different order (so columns never look identical)
-const HERO_BG_COLUMNS = [0, 2, 4, 1].map((shift) =>
-    HERO_BG_SLIDES.map((_, i) => HERO_BG_SLIDES[(i + shift) % HERO_BG_SLIDES.length])
-);
+// 3 columns - ovvoru column-kum thani images (total 12, repeat illa)
+const heroImg = (n) => `/img/landing-page/manufacturing/landing-site-${n}.webp`;
+const HERO_BG_COLUMNS = [
+    [1,2,3,4,5].map(heroImg),     // left side
+    [11,12,13,14,15].map(heroImg),     // middle
+    [6,7,8,9,10].map(heroImg),  // right side
+];
 
 function HeroImageSlider() {
     return (
@@ -602,6 +622,13 @@ const TESTIMONIALS = [
     { name: "ZKY", text: "A professional, responsive website that strengthened our digital identity and created greater visitor confidence." },
     { name: "Feral Roots", text: "Our brand now has a digital home with thoughtful branding, SEO and seamless payment integration." },
     { name: "Sterlo", text: "Strategic SEO, product positioning and user experience improvements strengthened our digital presence and online visibility." },
+];
+
+// unga actual page links-a inga podunga
+const SOCIAL = [
+    ["LinkedIn", "https://www.linkedin.com/company/priyam-consultancy-services/"],
+    ["Instagram", "https://www.instagram.com/priyam_consultancy_services/"],
+    ["Facebook", "https://www.facebook.com/people/Priyam-Consultancy-Services/61577125709962/"],
 ];
 
 const FAQS = [
@@ -775,29 +802,56 @@ export default function ManufacturingLandingPage() {
             else { const o = new IO(es => { if (es[0].isIntersecting) { o.disconnect(); play() } }, { threshold: .3 }); o.observe(rd) }
         })();
 
-        // ===== Coverflow portfolio (from reference design) =====
-        const MK = '<div class=mfg-mk><b></b><u></u><s><span></span><span></span><span></span><span></span></s></div>';
+        // ===== Coverflow portfolio =====
         const PF = [
-            ["Package Design", "Package Portfolio", "linear-gradient(150deg,#14532d,#ca8a04)", "<div class=mfg-gl style='transform:rotate(-8deg);color:#fef08a;font-size:40px'>MORINGA<br>IDLY PODI</div>"],
-            ["Logo Design", "Logo Portfolio", "linear-gradient(150deg,#064e3b,#0f172a)", "<div class=mfg-gl style='font-family:Georgia,serif;color:#e5c07b;font-size:70px'>Dha<br><small style='font-size:14px;letter-spacing:6px'>JEWELLERS</small></div>"],
-            ["E-Commerce", "E-Commerce Portfolio", "linear-gradient(150deg,var(--d1),#7c3aed)", MK],
-            ["Website Design", "Website Portfolio", "linear-gradient(150deg,#0c4a6e,var(--a3))", MK],
-            ["Brochure Design", "Brochure Portfolio", "linear-gradient(150deg,#1e293b,#475569)", "<div class=mfg-gl style='transform:rotate(-10deg);font-size:80px;opacity:.7'>▤▥</div>"]
+            ["Business Card Design", "Business Card Portfolio", "linear-gradient(150deg,#14532d,#ca8a04)", "/img/business-card-portfolio.webp"],
+            ["E-Commerce Logo Design", "Package Portfolio", "linear-gradient(150deg,#14532d,#ca8a04)", "/img/ecommerce-logo.webp"],
+            ["Logo Design", "Logo Portfolio", "linear-gradient(150deg,#064e3b,#0f172a)", "/img/logo-portfolio.webp"],
+            ["E-Commerce", "E-Commerce Portfolio", "linear-gradient(150deg,var(--d1),#7c3aed)", "/img/ecommerce-portfolio.webp"],
+            ["Website Design", "Website Portfolio", "linear-gradient(150deg,#0c4a6e,var(--a3))", "/img/website-portfolio.webp"],
+            ["Brochure Design", "Brochure Portfolio", "linear-gradient(150deg,#1e293b,#475569)", "/img/brochure-portfolio-designs.webp"]
         ];
-        const cv = $('#cv'), dt = $('#dts'), N = PF.length; let cur = 2, tm;
-        cv.innerHTML = PF.map(p => `<div class="mfg-cd" role="group" aria-roledescription="slide" aria-label="${p[1]}" style="background:${p[2]}"><div class="mfg-art" aria-hidden="true"><img src=\"${PH(p[1])}\" alt=\"${p[1]}\" loading=\"lazy\"></div><div class="mfg-ov"></div><div class="mfg-tx"><small>${p[0]}</small><h3>${p[1]}</h3><em>VIEW PROJECT →</em><i aria-hidden="true">→</i></div></div>`).join('');
+
+        const cv = $('#cv'), dt = $('#dts'), N = PF.length; let cur = 0, tm;
+        cv.innerHTML = PF.map(p => `<div class="mfg-cd" role="group" aria-roledescription="slide" aria-label="${p[1]}" style="background:${p[2]}"><div class="mfg-art" aria-hidden="true"><img src="${p[3]}" alt="${p[1]}" decoding="async"></div><div class="mfg-ov"></div><div class="mfg-tx"><small>${p[0]}</small><h3>${p[1]}</h3></div></div>`).join('');
+
+        // image load aagalana mattum placeholder kaatum
+        cv.querySelectorAll('.mfg-art img').forEach((im, i) => {
+            const fail = () => {
+                im.onerror = null;
+                console.warn('Image not found:', PF[i][3]);
+                im.src = PH(PF[i][1]);
+            };
+            im.onerror = fail;
+            if (im.complete && !im.naturalWidth) fail();
+        });
+
         dt.innerHTML = PF.map(p => `<button type="button" aria-label="Show ${p[1]}"></button>`).join('');
         const cds = [...cv.children], dts = [...dt.children];
         function lay() {
-            const cw = Math.min(400, cv.clientWidth * .62), u = cw * .75;
+            const mob = window.innerWidth <= 640;
+            const cw = mob ? 400 : Math.min(400, cv.clientWidth * .62), u = cw * .75;
+            // mobile: desktop card (400 x 448) apdiye screen size-ku chinnadhaagum
+            const fit = Math.min(1, (cv.clientWidth - 32) / 400);
+            cv.style.height = mob ? (448 * fit + 24) + 'px' : '';
             cds.forEach((c, i) => {
-                const d = ((i - cur + 2) % N + N) % N - 2, ad = Math.abs(d), s = [1, .78, .64][ad], x = d === 0 ? 0 : Math.sign(d) * (u + (ad - 1) * cw * .55);
+                const d = ((i - cur + 2) % N + N) % N - 2, ad = Math.abs(d);
+                const hidden = ad > 2; // center + 2 left + 2 right mattum theriyum
+                const s = [1, .78, .64][ad] || .5;
+                const x = d === 0 ? 0 : Math.sign(d) * (u + (ad - 1) * cw * .55);
                 // FIX: when a card wraps from one side to the other, jump instantly (no fly-across)
                 const wrap = c._d !== undefined && Math.abs(d - c._d) > 2;
                 if (wrap) c.style.transition = 'none';
                 c.style.width = cw + 'px'; c.style.height = Math.min(450, cw * 1.12) + 'px';
-                c.style.transform = `translateX(calc(-50% + ${x}px)) scale(${s}) rotateY(${-d * 8}deg)`;
-                c.style.zIndex = 10 - ad * 3; c.style.opacity = [1, .92, .55][ad]; c.classList.toggle('mfg-a', d === 0);
+                c.style.transformOrigin = mob ? 'top center' : '';
+                c.style.transform = mob
+                    ? `translateX(calc(-50% + ${d * cv.clientWidth}px)) scale(${fit})`
+                    : `translateX(calc(-50% + ${x}px)) scale(${s}) rotateY(${-d * 8}deg)`;
+                const off = mob ? d !== 0 : hidden; // mobile-la center card mattum
+                c.style.zIndex = off ? 0 : 10 - ad * 3;
+                c.style.opacity = off ? 0 : [1, .92, .55][ad];
+                c.style.pointerEvents = off ? 'none' : '';
+                c.classList.toggle('mfg-a', d === 0);
                 if (wrap) { c.offsetWidth; c.style.transition = ''; }
                 c._d = d;
             });
@@ -812,7 +866,7 @@ export default function ManufacturingLandingPage() {
         // mouse only, so a touch tap doesn't permanently stop autoplay
         cv.onpointerenter = e => { if (e.pointerType === 'mouse') clearInterval(tm); };
         cv.onpointerleave = e => { if (e.pointerType === 'mouse') go(cur); };
-        addEventListener('resize', lay); go(2);
+        addEventListener('resize', lay); go(0);
 
         return () => {
             cancelAnimationFrame(raf);
@@ -853,8 +907,7 @@ export default function ManufacturingLandingPage() {
                                 <span className="mfg-pill">FOR MANUFACTURERS & FACTORIES</span>
                                 <h1>Complete Brand Kit + Digital Setup <em>All Under One Package.</em></h1>
                                 <p>Get a complete brand kit for your manufacturing company: logo, B2B website development, SEO, Google profile, brochure design for manufacturers and more. One Coimbatore team handles it all, with one point of contact.</p>
-                                <div className="mfg-ctas"><a className="mfg-btn mfg-btn-primary" href="#quote">Get Brand Kit Details</a><a className="mfg-btn mfg-btn-outline" href="#quote">Book Free Consultation</a></div>
-                                <div className="mfg-stats">
+<div className="mfg-ctas"><a className="mfg-btn mfg-btn-primary" href="#quote">Get Brand Kit Details</a><a className="mfg-btn mfg-btn-outline" href="tel:+919677444048">Book Free Consultation</a></div>                                <div className="mfg-stats">
                                     <div><b>8-in-1</b><span>Brand &amp; Digital Services</span></div>
                                     <div><b>6 Key Stages</b><span>From Idea to Launch</span></div>
                                     <div><b>One Team</b><span>One Point of Contact</span></div>
@@ -1054,12 +1107,12 @@ We are one of the fastest-growing full-service business solutions companies, del
                                 <h2>Frequently Asked Questions</h2>
                                 <div style={{ marginTop: '28px' }}>
                                     {FAQS.map((f, i) => (
-                                        <details key={i} open={i === 0}><summary><span className="mfg-qn">{String(i + 1).padStart(2, '0')}</span><span className="mfg-qt">{f.q}</span><span className="mfg-pm" aria-hidden="true">+</span></summary><p className="mfg-ans">{f.a}</p></details>
-                                    ))}
+<details key={i} name="mfg-faq" open={i === 0}><summary><span className="mfg-qn">{String(i + 1).padStart(2, '0')}</span><span className="mfg-qt">{f.q}</span><span className="mfg-pm" aria-hidden="true">+</span></summary><p className="mfg-ans">{f.a}</p></details>
+))}
                                 </div>
                                 <p className="mfg-more">Still have a question? <a href="#quote">Talk to us directly →</a></p>
                             </div>
-                            <div className="mfg-fimg mfg-rv mfg-r"><img src={PH("FAQ image")} alt="Frequently asked questions" loading="lazy" /></div>
+                            <div className="mfg-fimg mfg-rv mfg-r"><img src="/img/manufacturing-companies-faq.webp" alt="Frequently asked questions" loading="lazy" /></div>
                         </div>
                     </section>
 
@@ -1072,7 +1125,7 @@ We are one of the fastest-growing full-service business solutions companies, del
                                 <h2>Build Your Brand the Right Way</h2>
                                 <p className="mfg-lead">Tell us about your business. We'll send the Complete Brand Kit details and a <b style={{ color: '#fff' }}>free brand audit</b> of your current logo, website and Google presence.</p>
                                 <ul><li>✓ Free consultation, no pressure to buy</li><li>✓ Free brand audit, no commitment</li><li>✓ No obligation, no hidden charges</li><li>✓ Free first call to plan your brand kit</li></ul>
-                                <a className="mfg-wa-btn" href="https://wa.me/[PHONE]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z" /></svg>Chat on WhatsApp</a>
+                                <a className="mfg-wa-btn" href="https://wa.me/919677444048"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z" /></svg>Chat on WhatsApp</a>
                             </div>
                             <form id="enq" className="mfg-rv mfg-r" aria-label="Package enquiry" noValidate>
                                 <h3>Get the Complete Brand Kit Details</h3>
@@ -1085,8 +1138,7 @@ We are one of the fastest-growing full-service business solutions companies, del
                                     <label>Phone / WhatsApp<input name="phone" type="tel" placeholder="+91" required /></label>
                                     <label>City<input name="city" placeholder="City" /></label>
                                 </div>
-                                <label>Industry<select name="industry"><option value="">Select your industry</option><option>Manufacturing</option><option>Trading</option><option>Service Business</option><option>Retail</option><option>Healthcare</option><option>Education</option><option>Real Estate</option><option>Startup</option><option>Other</option></select></label>
-                                <label>Anything specific you need? <span style={{ fontWeight: '400', color: 'var(--muted2)' }}>(optional)</span><input name="note" placeholder="e.g. we already have a logo, need a new website" /></label>
+<label>Industry<select name="industry" defaultValue=""><option value="" disabled>Select your industry</option><option>Manufacturing</option><option>Trading</option><option>Service Business</option><option>Retail</option><option>Healthcare</option><option>Education</option><option>Real Estate</option><option>Startup</option></select></label>                                <label>Anything specific you need? <span style={{ fontWeight: '400', color: 'var(--muted2)' }}>(optional)</span><input name="note" placeholder="e.g. we already have a logo, need a new website" /></label>
                                 <button id="sendBtn" className="mfg-btn mfg-btn-dark" type="submit" style={{ width: '100%' }}>Get Brand Kit Details + Free Audit</button>
                                 <p className="mfg-note">We respect your privacy. No spam, ever.</p>
                             </form>
@@ -1100,10 +1152,18 @@ We are one of the fastest-growing full-service business solutions companies, del
                             <div><a className="mfg-logo" href="#top" aria-label="Priyam Consultancy Services"><img src="/img/footer-logo.png" alt="PCS Logo" width="180" height="50" loading="lazy" decoding="async" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/img/priyam-consultancy-logo.png"; e.currentTarget.style.filter = "brightness(0) invert(1)"; }} /></a><p style={{ marginTop: '12px', fontSize: '14px' }}>Brand identity and digital growth for businesses in every industry. A website company in Coimbatore serving clients across India.</p></div>
                             <div><h4>Brand Kit</h4><ul><li><a href="#services">Logo &amp; Brand Identity</a></li><li><a href="#services">Company Profile &amp; Brochure</a></li><li><a href="#services">Business Cards &amp; Letterhead</a></li><li><a href="#services">Social Media Kit</a></li></ul></div>
                             <div><h4>Digital Setup</h4><ul><li><a href="#services">Website Development</a></li><li><a href="#services">SEO &amp; Online Visibility</a></li><li><a href="#services">Google Business Profile</a></li><li><a href="#services">ChatGPT Search Visibility</a></li></ul></div>
-                            <div><h4>Contact</h4><ul><li>[Phone number]</li><li>[Email address]</li><li>[Office address, City]</li></ul></div>
-                        </div>
-                        <div className="mfg-fbot"><span>© 2026 Priyam Consultancy Services. All rights reserved.</span><span>LinkedIn · Instagram · Facebook</span></div>
-                    </div>
+                            <div> <h4>Contact</h4><ul><li><a href="tel:+919677444048">+91 96774 44048</a></li><li><a href="mailto:sales@priyamconsultancy.com">sales@priyamconsultancy.com</a></li><li> <a href="https://maps.app.goo.gl/Qh3YkXsp1nktfp9k9" target="_blank" rel="noopener noreferrer">  1st Floor, SF.11/4, Pooja Garden, Kalapatti Road, Civil Aerodrome Post, Coimbatore - 641014</a></li></ul></div>                        </div>
+<div className="mfg-fbot">
+    <span>© 2026 Priyam Consultancy Services. All rights reserved.</span>
+    <span>
+        {SOCIAL.map(([name, url], i) => (
+            <span key={name}>
+                {i > 0 && " · "}
+                <a className="mfg-social" href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+            </span>
+        ))}
+    </span>
+</div>                    </div>
                 </footer>
             </div>
         </Layout>
