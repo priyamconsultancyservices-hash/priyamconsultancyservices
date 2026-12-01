@@ -568,22 +568,21 @@ html{scroll-behavior:auto}
   .pcs-mfg .hero-bg-track img{margin-bottom:14px;opacity:.55;filter:blur(1.5px) brightness(.85)}
   .pcs-mfg .hero-bg-overlay{background:linear-gradient(90deg,rgba(15,27,45,.88),rgba(24,39,62,.85))}
 }
-/* ── Who We Are ── */
-// .pcs-mfg{--brand-or:#F08A33}
-// .pcs-mfg .mfg-eyb{display:inline-flex;align-items:center;gap:14px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brand-or);margin-bottom:20px}
-// .pcs-mfg .mfg-eyb:before,.pcs-mfg .mfg-eyb:after{content:"";width:28px;height:2px;background:var(--brand-or);opacity:.8}
-// .pcs-mfg .mfg-about h2{font-size:clamp(28px,3.6vw,44px);font-weight:700;color:#000}
-// .pcs-mfg .mfg-about h2 em{font-style:italic;color:var(--brand-or)}
-// .pcs-mfg .mfg-about{background:#fff;position:relative;overflow:hidden}
-// .pcs-mfg .mfg-about:before{width:14px;height:14px;left:5%;bottom:28px}
-// .pcs-mfg .mfg-about:after{width:10px;height:10px;left:45%;bottom:36px;animation-delay:-3s}
-// .pcs-mfg .mfg-about .mfg-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;    max-width: 1350px;}
-// .pcs-mfg .mfg-about-p{font-size:16px;line-height:2;color:#1F2937;margin-top:24px}
-// .pcs-mfg .mfg-about-img img{width:100%;height:auto;display:block;border-radius:20px;object-fit:contain}
-// @media(max-width:900px){
-//   .pcs-mfg .mfg-about .mfg-wrap{grid-template-columns:1fr;gap:32px}
-//   .pcs-mfg .mfg-about-p{text-align:left}
-// }
+
+/* ── Who We Are (now enabled) ── */
+.pcs-mfg{--brand-or:#F08A33}
+.pcs-mfg .mfg-eyb{display:inline-flex;align-items:center;gap:14px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brand-or);margin-bottom:20px}
+.pcs-mfg .mfg-eyb:before,.pcs-mfg .mfg-eyb:after{content:"";width:28px;height:2px;background:var(--brand-or);opacity:.8}
+.pcs-mfg .mfg-about{background:#fff;position:relative;overflow:hidden}
+.pcs-mfg .mfg-about h2{font-size:clamp(28px,3.6vw,44px);font-weight:700;color:#000}
+.pcs-mfg .mfg-about h2 em{font-style:italic;color:var(--brand-or)}
+.pcs-mfg .mfg-about .mfg-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:1350px}
+.pcs-mfg .mfg-about-p{font-size:16px;line-height:2;color:#1F2937;margin-top:24px}
+.pcs-mfg .mfg-about-img img{width:100%;height:auto;display:block;border-radius:20px;object-fit:contain}
+@media(max-width:900px){
+  .pcs-mfg .mfg-about .mfg-wrap{grid-template-columns:1fr;gap:32px}
+  .pcs-mfg .mfg-about-p{text-align:left}
+}
 `}</style>
 );
 
@@ -904,10 +903,11 @@ export default function ManufacturingLandingPage() {
                         <HeroImageSlider />
                         <div className="mfg-wrap">
                             <div className="mfg-rv mfg-l">
-                                <span className="mfg-pill">FOR MANUFACTURERS & FACTORIES</span>
+                                <span className="mfg-pill">FOR BUSINESSES IN EVERY INDUSTRY</span>
                                 <h1>Complete Brand Kit + Digital Setup <em>All Under One Package.</em></h1>
-                                <p>Get a complete brand kit for your manufacturing company: logo, B2B website development, SEO, Google profile, brochure design for manufacturers and more. One Coimbatore team handles it all, with one point of contact.</p>
-<div className="mfg-ctas"><a className="mfg-btn mfg-btn-primary" href="#quote">Get Brand Kit Details</a><a className="mfg-btn mfg-btn-outline" href="tel:+919677444048">Book Free Consultation</a></div>                                <div className="mfg-stats">
+                                <p>Get a complete brand kit for your business: logo design, website development, SEO, Google profile, brochure design and more. One Coimbatore team handles it all, with one point of contact.</p>
+                                <div className="mfg-ctas"><a className="mfg-btn mfg-btn-primary" href="#quote">Get Brand Kit Details</a><a className="mfg-btn mfg-btn-outline" href="tel:+919677444048">Book Free Consultation</a></div>
+                                <div className="mfg-stats">
                                     <div><b>8-in-1</b><span>Brand &amp; Digital Services</span></div>
                                     <div><b>6 Key Stages</b><span>From Idea to Launch</span></div>
                                     <div><b>One Team</b><span>One Point of Contact</span></div>
@@ -920,22 +920,23 @@ export default function ManufacturingLandingPage() {
                         <span>Logo &amp; Brand Identity</span><span>Website Development</span><span>SEO &amp; Online Visibility</span><span>Google Business Profile</span><span>ChatGPT Search Visibility</span><span>Company Profile &amp; Brochure</span><span>Business Cards &amp; Letterhead</span><span>Social Media Kit</span>
                         <span aria-hidden="true">Logo &amp; Brand Identity</span><span aria-hidden="true">Website Development</span><span aria-hidden="true">SEO &amp; Online Visibility</span><span aria-hidden="true">Google Business Profile</span><span aria-hidden="true">ChatGPT Search Visibility</span><span aria-hidden="true">Company Profile &amp; Brochure</span><span aria-hidden="true">Business Cards &amp; Letterhead</span><span aria-hidden="true">Social Media Kit</span>
                     </div></div>
-{/* 
+
+
                     <section id="about" className="mfg-about">
-    <div className="mfg-wrap">
-        <div className="mfg-rv mfg-l">
-            <span className="mfg-eyb">Who We Are</span>
-            <h2>One Team Powering Your Industrial <em>Brand and Digital Growth. </em></h2>
-            <p className="mfg-about-p">
-We are one of the fastest-growing full-service business solutions companies, delivering cutting-edge, result-driven strategies across digital marketing, technology, branding and consulting. As a website company in Coimbatore, we help manufacturers with website development for manufacturers, industrial website development, B2B website development service, brochure design for manufacturers and digital marketing for manufacturers. Your manufacturing company gets every piece built together as one consistent brand, with one point of contact.
-            </p>
-        </div>
-        <div className="mfg-about-img mfg-rv mfg-r">
-            <img src="/img/who-we-are.webp" alt="Priyam Consultancy Services - all-in-one business partner" loading="lazy"
-                 onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = PH("Who we are image"); }} />
-        </div>
-    </div>
-</section> */}
+                        <div className="mfg-wrap">
+                            <div className="mfg-rv mfg-l">
+                                <span className="mfg-eyb">Who We Are</span>
+                                <h2>One Team Powering Your Industrial <em>Brand and Digital Growth.</em></h2>
+                                <p className="mfg-about-p">
+                                    We are one of the fastest-growing full-service business solutions companies, delivering cutting-edge, result-driven strategies across digital marketing, technology, branding and consulting. As a website company in Coimbatore and a full-service digital marketing company, we work as an ecommerce website development company and static website development company, with B2B website development service, logo design, brochure design and performance marketing. Your business gets every piece built together as one consistent brand, with one point of contact.
+                                </p>
+                            </div>
+                            <div className="mfg-about-img mfg-rv mfg-r">
+                                <img src="/img/who-we-are.webp" alt="Priyam Consultancy Services - all-in-one business partner" loading="lazy"
+                                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = PH("Who we are image"); }} />
+                            </div>
+                        </div>
+                    </section>
 
 
                     <section id="problems" className="mfg-prob">
@@ -963,8 +964,8 @@ We are one of the fastest-growing full-service business solutions companies, del
                             </div>
                             <div className="mfg-rv mfg-r">
                                 <span className="mfg-eyebrow">The problem</span>
-                                <h2>Why Good Manufacturers Still Lose Orders</h2>
-                                <p className="mfg-lead">Buyers judge your website, profile and brand before calling. Many manufacturers lose enquiries silently.</p>
+                                <h2>Why Good Businesses Still Lose Customers</h2>
+                                <p className="mfg-lead">Buyers judge your website, profile and brand before calling. Many businesses lose enquiries silently.</p>
                                 <ul className="mfg-plist">
                                     <li><span>01</span><div><b>No clear brand identity</b><p>Without a strong brand, customers compare you only on price.</p></div></li>
                                     <li><span>02</span><div><b>No website, or an outdated one</b><p>Customers can't verify your credentials, so they choose established-looking competitors.</p></div></li>
@@ -983,8 +984,8 @@ We are one of the fastest-growing full-service business solutions companies, del
                         <div className="mfg-wrap">
                             <div className="mfg-rv mfg-l">
                                 <span className="mfg-eyebrow">The solution</span>
-                                <h2 className="solution">One Complete Kit to Make Your Factory Look Credible, Get Found and Win Orders.</h2>
-                                <p className="mfg-lead">One team builds all eight pieces as one factory brand. Here's exactly why you need each one.</p>
+                                <h2 className="solution">One Complete Kit to Look Credible, Get Found and Win Enquiries.</h2>
+                                <p className="mfg-lead">One team builds all eight pieces as one consistent brand. Here's exactly why you need each one.</p>
                                 <ul className="mfg-slist" id="slist"></ul>
                             </div>
                             <div className="mfg-rv mfg-z">
@@ -1008,7 +1009,7 @@ We are one of the fastest-growing full-service business solutions companies, del
                             <button className="mfg-nv" id="nx" style={{ right: '4%' }} aria-label="Next project">›</button>
                         </div>
                         <div className="mfg-dts" id="dts"></div>
-                        {/* <div className="mfg-more"><a className="mfg-btn mfg-btn-dark" href="#quote">Request Full Portfolio</a></div> */}
+                        <div className="mfg-more"><a className="mfg-btn mfg-btn-dark" href="#quote">Request Full Portfolio</a></div>
                     </section>
 
 
@@ -1107,8 +1108,8 @@ We are one of the fastest-growing full-service business solutions companies, del
                                 <h2>Frequently Asked Questions</h2>
                                 <div style={{ marginTop: '28px' }}>
                                     {FAQS.map((f, i) => (
-<details key={i} name="mfg-faq" open={i === 0}><summary><span className="mfg-qn">{String(i + 1).padStart(2, '0')}</span><span className="mfg-qt">{f.q}</span><span className="mfg-pm" aria-hidden="true">+</span></summary><p className="mfg-ans">{f.a}</p></details>
-))}
+                                        <details key={i} name="mfg-faq" open={i === 0}><summary><span className="mfg-qn">{String(i + 1).padStart(2, '0')}</span><span className="mfg-qt">{f.q}</span><span className="mfg-pm" aria-hidden="true">+</span></summary><p className="mfg-ans">{f.a}</p></details>
+                                    ))}
                                 </div>
                                 <p className="mfg-more">Still have a question? <a href="#quote">Talk to us directly →</a></p>
                             </div>
@@ -1138,7 +1139,8 @@ We are one of the fastest-growing full-service business solutions companies, del
                                     <label>Phone / WhatsApp<input name="phone" type="tel" placeholder="+91" required /></label>
                                     <label>City<input name="city" placeholder="City" /></label>
                                 </div>
-<label>Industry<select name="industry" defaultValue=""><option value="" disabled>Select your industry</option><option>Manufacturing</option><option>Trading</option><option>Service Business</option><option>Retail</option><option>Healthcare</option><option>Education</option><option>Real Estate</option><option>Startup</option></select></label>                                <label>Anything specific you need? <span style={{ fontWeight: '400', color: 'var(--muted2)' }}>(optional)</span><input name="note" placeholder="e.g. we already have a logo, need a new website" /></label>
+                                <label>Industry<select name="industry" defaultValue=""><option value="" disabled>Select your industry</option><option>Manufacturing</option><option>Trading</option><option>Service Business</option><option>Retail</option><option>Healthcare</option><option>Education</option><option>Real Estate</option><option>Startup</option></select></label>
+                                <label>Anything specific you need? <span style={{ fontWeight: '400', color: 'var(--muted2)' }}>(optional)</span><input name="note" placeholder="e.g. we already have a logo, need a new website" /></label>
                                 <button id="sendBtn" className="mfg-btn mfg-btn-dark" type="submit" style={{ width: '100%' }}>Get Brand Kit Details + Free Audit</button>
                                 <p className="mfg-note">We respect your privacy. No spam, ever.</p>
                             </form>
@@ -1152,18 +1154,20 @@ We are one of the fastest-growing full-service business solutions companies, del
                             <div><a className="mfg-logo" href="#top" aria-label="Priyam Consultancy Services"><img src="/img/footer-logo.png" alt="PCS Logo" width="180" height="50" loading="lazy" decoding="async" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/img/priyam-consultancy-logo.png"; e.currentTarget.style.filter = "brightness(0) invert(1)"; }} /></a><p style={{ marginTop: '12px', fontSize: '14px' }}>Brand identity and digital growth for businesses in every industry. A website company in Coimbatore serving clients across India.</p></div>
                             <div><h4>Brand Kit</h4><ul><li><a href="#services">Logo &amp; Brand Identity</a></li><li><a href="#services">Company Profile &amp; Brochure</a></li><li><a href="#services">Business Cards &amp; Letterhead</a></li><li><a href="#services">Social Media Kit</a></li></ul></div>
                             <div><h4>Digital Setup</h4><ul><li><a href="#services">Website Development</a></li><li><a href="#services">SEO &amp; Online Visibility</a></li><li><a href="#services">Google Business Profile</a></li><li><a href="#services">ChatGPT Search Visibility</a></li></ul></div>
-                            <div> <h4>Contact</h4><ul><li><a href="tel:+919677444048">+91 96774 44048</a></li><li><a href="mailto:sales@priyamconsultancy.com">sales@priyamconsultancy.com</a></li><li> <a href="https://maps.app.goo.gl/Qh3YkXsp1nktfp9k9" target="_blank" rel="noopener noreferrer">  1st Floor, SF.11/4, Pooja Garden, Kalapatti Road, Civil Aerodrome Post, Coimbatore - 641014</a></li></ul></div>                        </div>
-<div className="mfg-fbot">
-    <span>© 2026 Priyam Consultancy Services. All rights reserved.</span>
-    <span>
-        {SOCIAL.map(([name, url], i) => (
-            <span key={name}>
-                {i > 0 && " · "}
-                <a className="mfg-social" href={url} target="_blank" rel="noopener noreferrer">{name}</a>
-            </span>
-        ))}
-    </span>
-</div>                    </div>
+                            <div><h4>Contact</h4><ul><li><a href="tel:+919677444048">+91 96774 44048</a></li><li><a href="mailto:sales@priyamconsultancy.com">sales@priyamconsultancy.com</a></li><li><a href="https://maps.app.goo.gl/Qh3YkXsp1nktfp9k9" target="_blank" rel="noopener noreferrer">1st Floor, SF.11/4, Pooja Garden, Kalapatti Road, Civil Aerodrome Post, Coimbatore - 641014</a></li></ul></div>
+                        </div>
+                        <div className="mfg-fbot">
+                            <span>© 2026 Priyam Consultancy Services. All rights reserved.</span>
+                            <span>
+                                {SOCIAL.map(([name, url], i) => (
+                                    <span key={name}>
+                                        {i > 0 && " · "}
+                                        <a className="mfg-social" href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+                                    </span>
+                                ))}
+                            </span>
+                        </div>
+                    </div>
                 </footer>
             </div>
         </Layout>
