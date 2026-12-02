@@ -524,7 +524,8 @@ html{scroll-behavior:auto}
 .pcs-mfg .hero-bg-col:nth-child(n+4){display:none}
 .pcs-mfg .hero-bg-track{display:flex;flex-direction:column;animation:heroBgUp 65s linear infinite;will-change:transform}
 .pcs-mfg .hero-bg-col:nth-child(even) .hero-bg-track{animation-name:heroBgDown}
-.pcs-mfg .hero-bg-track img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;margin-bottom:20px;border-radius:8px;background:#18273E;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+/* taller images (4/3) => one set of 5 images is longer than the visible hero, so no image appears twice at the same time */
+.pcs-mfg .hero-bg-track img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;margin-bottom:20px;border-radius:8px;background:#18273E;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 /* overlay: solid on the left (for the text), fades out so the right side is clearly visible (uses the hero navy #0F1B2D) */
 .pcs-mfg .hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#0F1B2D 0%,#0F1B2D 46%,rgba(15,27,45,.78) 60%,rgba(15,27,45,.2) 76%,rgba(15,27,45,0) 100%)}
 @keyframes heroBgUp{from{transform:translateY(0)}to{transform:translateY(-33.3333%)}}
@@ -549,7 +550,7 @@ html{scroll-behavior:auto}
 .pcs-mfg .mfg-titem:last-child{border-right:0}
 .pcs-mfg .mfg-tic{width:56px;height:56px;flex:none;border-radius:50%;background:#FDEBDD;color:var(--brand-or);display:grid;place-items:center;transition:background .3s,color .3s,transform .3s}
 .pcs-mfg .mfg-tic img{width:30px;height:30px;object-fit:contain;display:block}
-.pcs-mfg .mfg-titem:hover .mfg-tic{background:#f08a334f;color:#fff;transform:scale(1.08)}
+.pcs-mfg .mfg-titem:hover .mfg-tic{background:var(--brand-or);color:#fff;transform:scale(1.08)}
 .pcs-mfg .mfg-titem b{display:block;font-family:var(--f-head),sans-serif;font-size:38px;line-height:1.1;color:#0B4A6F;font-variant-numeric:tabular-nums}
 .pcs-mfg .mfg-titem small{display:block;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
 @media(max-width:900px){
@@ -597,7 +598,7 @@ function HeroImageSlider() {
                 {HERO_BG_COLUMNS.map((col, ci) => (
                     <div className="hero-bg-col" key={ci}>
                         <div className="hero-bg-track">
-                            {/* list is tripled so the loop is seamless and always covers the hero */}
+                            {/* list is tripled ONLY so the loop is seamless; one full set is taller than the hero, so the same image never shows twice on screen */}
                             {[...col, ...col, ...col].map((src, i) => (
                                 <img key={i} src={src} alt="" loading="eager" decoding="async" />
                             ))}
