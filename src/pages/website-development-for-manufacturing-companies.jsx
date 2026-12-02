@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 
@@ -539,7 +539,7 @@ html{scroll-behavior:auto}
 /* ── Problem section image ── */
 .pcs-mfg .mfg-pimg img{width:100%;height:auto;display:block;border-radius:24px;object-fit:cover}
 
-/* ── Trusted & Verified stats ── */
+/* ── Trusted & Verified stats (count-up) ── */
 .pcs-mfg .mfg-trust{background:#fff;padding:80px 0}
 .pcs-mfg .mfg-trust .mfg-eyb{margin-bottom:16px}
 .pcs-mfg .mfg-trust h2{font-size:clamp(28px,3.6vw,42px);font-weight:700;color:#000;margin-bottom:0}
@@ -548,8 +548,9 @@ html{scroll-behavior:auto}
 .pcs-mfg .mfg-titem{display:flex;align-items:center;gap:18px;padding:12px 28px;border-right:1px solid var(--border)}
 .pcs-mfg .mfg-titem:last-child{border-right:0}
 .pcs-mfg .mfg-tic{width:56px;height:56px;flex:none;border-radius:50%;background:#FDEBDD;color:var(--brand-or);display:grid;place-items:center;transition:background .3s,color .3s,transform .3s}
-.pcs-mfg .mfg-titem:hover .mfg-tic{background:var(--brand-or);color:#fff;transform:scale(1.08)}
-.pcs-mfg .mfg-titem b{display:block;font-family:var(--f-head),sans-serif;font-size:38px;line-height:1.1;color:#0B4A6F}
+.pcs-mfg .mfg-tic img{width:30px;height:30px;object-fit:contain;display:block}
+.pcs-mfg .mfg-titem:hover .mfg-tic{background:#f08a334f;color:#fff;transform:scale(1.08)}
+.pcs-mfg .mfg-titem b{display:block;font-family:var(--f-head),sans-serif;font-size:38px;line-height:1.1;color:#0B4A6F;font-variant-numeric:tabular-nums}
 .pcs-mfg .mfg-titem small{display:block;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
 @media(max-width:900px){
   .pcs-mfg .mfg-tcard{grid-template-columns:1fr 1fr;padding:16px 8px}
@@ -605,6 +606,92 @@ function HeroImageSlider() {
                 ))}
             </div>
             <div className="hero-bg-overlay" />
+        </div>
+    );
+}
+
+// ════════════════════════════════════════════
+//  TRUSTED & VERIFIED STATS (count-up)
+//  img = /static/img/icon/ folder-la irukkura webp icon.
+//  Image load aagalana, "icon" type-ku match aana inline SVG fallback varum.
+// ════════════════════════════════════════════
+const STATS = [
+    { value: "10+", label: "Years of Consulting Experience", icon: "award", img: "/img/icon/stat-experience.webp" },
+    { value: "15+", label: "Technologies & Platforms", icon: "chip", img: "/img/icon/stat-technologies.webp" },
+    { value: "10+", label: "Industries Served", icon: "industry", img: "/img/icon/stat-industries.webp" },
+    { value: "98%", label: "Client Retention", icon: "pin", img: "/img/icon/stat-retention.webp" },
+];
+
+function StatIcon({ type, src, label }) {
+    const [failed, setFailed] = useState(false);
+    if (src && !failed) {
+        return <img src={src} alt={label} width={30} height={30} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
+    }
+    const p = { width: 30, height: 30, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
+    if (type === "chip") return (<svg {...p}><rect x="7" y="7" width="10" height="10" rx="1.5" /><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" /></svg>);
+    if (type === "industry") return (<svg {...p}><path d="M3 21V10l6 3V10l6 3V6h6v15z" /><path d="M8 17h2M14 17h2" /></svg>);
+    if (type === "pin") return (<svg {...p}><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><path d="m9.5 12.5 5-5" /></svg>);
+    return (<svg {...p}><circle cx="12" cy="9" r="5" /><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5" /></svg>);
+}
+
+// Count-up hook: visible aana 0 → target, veliya poona reset (scroll up & down rendulayum work aagum)
+function useCountUp(target, start, duration = 1800) {
+    const [val, setVal] = useState(0);
+    useEffect(() => {
+        if (!start) { setVal(0); return; }
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setVal(target);
+            return;
+        }
+        let raf, t0;
+        const step = (t) => {
+            if (!t0) t0 = t;
+            const p = Math.min((t - t0) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3); // ease-out
+            setVal(Math.round(eased * target));
+            if (p < 1) raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+        return () => cancelAnimationFrame(raf);
+    }, [target, start, duration]);
+    return val;
+}
+
+function StatValue({ value, start }) {
+    const match = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/); // "98%" → 98 + "%"
+    const num = match ? parseFloat(match[1]) : 0;
+    const suffix = match ? match[2] : "";
+    const count = useCountUp(num, start);
+    return <b>{count}{suffix}</b>;
+}
+
+function StatsCard() {
+    const ref = useRef(null);
+    const [started, setStarted] = useState(false);
+
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        if (!("IntersectionObserver" in window)) { setStarted(true); return; }
+        const io = new IntersectionObserver(
+            ([entry]) => setStarted(entry.isIntersecting),
+            { threshold: 0.35 }
+        );
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+
+    return (
+        <div className="mfg-tcard mfg-rv mfg-z" ref={ref} aria-label="Key numbers">
+            {STATS.map((s) => (
+                <div className="mfg-titem" key={s.label}>
+                    <span className="mfg-tic"><StatIcon type={s.icon} src={s.img} label={s.label} /></span>
+                    <div>
+                        <StatValue value={s.value} start={started} />
+                        <small>{s.label}</small>
+                    </div>
+                </div>
+            ))}
         </div>
     );
 }
@@ -931,30 +1018,14 @@ export default function ManufacturingLandingPage() {
                         </div>
                     </section> */}
 
+                    {/* ── Trusted & Verified (count-up stats) ── */}
                     <section id="about" className="mfg-trust">
                         <div className="mfg-wrap">
                             <div className="mfg-center mfg-rv">
                                 <span className="mfg-eyb">Trusted &amp; Verified</span>
                                 <h2>Recognised by the Platforms <em>You Trust</em></h2>
                             </div>
-                            <div className="mfg-tcard mfg-rv mfg-z">
-                                <div className="mfg-titem">
-                                    <span className="mfg-tic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5" /><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5" /></svg></span>
-                                    <div><b>10+</b><small>Years of Consulting Experience</small></div>
-                                </div>
-                                <div className="mfg-titem">
-                                    <span className="mfg-tic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" /><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" /></svg></span>
-                                    <div><b>15+</b><small>Technologies &amp; Platforms</small></div>
-                                </div>
-                                <div className="mfg-titem">
-                                    <span className="mfg-tic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 21V10l6 3V10l6 3V6h6v15z" /><path d="M8 17h2M14 17h2" /></svg></span>
-                                    <div><b>10+</b><small>Industries Served</small></div>
-                                </div>
-                                <div className="mfg-titem">
-                                    <span className="mfg-tic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><path d="m9.5 12.5 5-5" /></svg></span>
-                                    <div><b>98%</b><small>Client Retention</small></div>
-                                </div>
-                            </div>
+                            <StatsCard />
                         </div>
                     </section>
 
