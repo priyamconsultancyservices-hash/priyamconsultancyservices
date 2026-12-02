@@ -169,26 +169,6 @@ h2.solution {font-size: clamp(27px, 3vw, 35px);
 .pcs-mfg .mfg-mq span{font-size:15px;font-weight:600;color:#3A4A60;display:inline-flex;align-items:center;gap:10px}
 .pcs-mfg .mfg-mq span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .pcs-mfg .mfg-prob .mfg-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.pcs-mfg .mfg-pvis{position:relative;height:540px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#1B3355,var(--navy) 70%)}
-.pcs-mfg .mfg-pvis .mfg-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
-.pcs-mfg .mfg-pvis .mfg-orbit{position:absolute;left:50%;top:55%;width:340px;height:340px;margin:-170px 0 0 -170px;border:1px dashed rgba(255,138,76,.35);border-radius:50%;animation:spin 30s linear infinite}
-.pcs-mfg .mfg-pvis .mfg-orbit:before{content:"";position:absolute;top:50%;left:-6px;width:12px;height:12px;border-radius:50%;background:var(--accent-light);box-shadow:0 0 16px var(--accent-light)}
-.pcs-mfg .mfg-factory{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:220px}
-.pcs-mfg .mfg-smoke{position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.35);animation:smoke 4s ease-out infinite;opacity:0}
-.pcs-mfg .mfg-smoke.mfg-s1{left:52px;top:-6px}
-.pcs-mfg .mfg-smoke.mfg-s2{left:52px;top:-6px;animation-delay:1.3s}
-.pcs-mfg .mfg-smoke.mfg-s3{left:112px;top:14px;animation-delay:.7s}
-.pcs-mfg .mfg-smoke.mfg-s4{left:112px;top:14px;animation-delay:2.2s}
-@keyframes smoke{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(18px,-70px) scale(2.2)}}
-.pcs-mfg .mfg-pchip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.3);animation:float 6s ease-in-out infinite;white-space:nowrap}
-.pcs-mfg .mfg-pchip svg{flex:none}
-.pcs-mfg .mfg-pc1{left:6%;top:9%}
-.pcs-mfg .mfg-pc2{right:6%;top:15%;animation-delay:-1s}
-.pcs-mfg .mfg-pc3{left:3%;top:43%;animation-delay:-2s}
-.pcs-mfg .mfg-pc4{right:3%;top:50%;animation-delay:-3s}
-.pcs-mfg .mfg-pc5{left:9%;bottom:9%;animation-delay:-4s}
-.pcs-mfg .mfg-pc6{right:8%;bottom:14%;animation-delay:-5s}
-.pcs-mfg .mfg-pvis .mfg-tag{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft2);font-weight:600}
 .pcs-mfg .mfg-plist{list-style:none;padding:0;margin-top:28px}
 .pcs-mfg .mfg-plist li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
 .pcs-mfg .mfg-plist li:first-child{border-top:1px solid var(--border)}
@@ -486,7 +466,6 @@ h2.solution {font-size: clamp(27px, 3vw, 35px);
 .pcs-mfg .mfg-burger{display:block}
 .pcs-mfg .mfg-hero .mfg-wrap,.pcs-mfg .mfg-prob .mfg-wrap,.pcs-mfg .mfg-sol .mfg-wrap,.pcs-mfg .mfg-stories .mfg-wrap,.pcs-mfg .mfg-faq .mfg-wrap{grid-template-columns:1fr;gap:40px}
 .pcs-mfg .mfg-mock{height:420px;max-width:520px;width:100%;margin:auto}
-.pcs-mfg .mfg-pvis{height:460px}
 .pcs-mfg .mfg-fimg{height:440px}
 .pcs-mfg .mfg-g3{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
 .pcs-mfg .mfg-fcols{grid-template-columns:1fr 1fr}
@@ -495,8 +474,6 @@ h2.solution {font-size: clamp(27px, 3vw, 35px);
 .pcs-mfg .mfg-fgrid,.pcs-mfg .mfg-checks{grid-template-columns:1fr}
 .pcs-mfg .mfg-mock .mfg-ring,.pcs-mfg .mfg-hb{display:none}
 .pcs-mfg .mfg-mock{height:360px}
-.pcs-mfg .mfg-pchip{font-size:12px;padding:7px 12px 7px 8px}
-.pcs-mfg .mfg-pc3,.pcs-mfg .mfg-pc4{display:none}
 .pcs-mfg .mfg-onode{width:48px;height:48px;margin:-24px 0 0 -24px}
 .pcs-mfg .mfg-onode svg{width:20px;height:20px}
 .pcs-mfg .mfg-hub .mfg-hi svg{width:30px;height:30px}
@@ -516,16 +493,6 @@ html{scroll-behavior:auto}
 .pcs-mfg .mfg-type1{width:75%}
 .pcs-mfg .mfg-type2{width:55%}}
 .pcs-mfg .mfg-fimg img,.pcs-mfg .mfg-cd .mfg-art img{width:100%;height:100%;object-fit:cover;display:block}
-/* ── Problem section graphic: mobile ── */
-@media(max-width:640px){
-.pcs-mfg .mfg-pvis{height:480px;min-height:480px}
-.pcs-mfg .mfg-pchip{animation:none;font-size:12px;max-width:calc(100% - 24px)}
-.pcs-mfg .mfg-pc1{left:12px;right:auto;top:18px;bottom:auto}
-.pcs-mfg .mfg-pc2{right:12px;left:auto;top:66px;bottom:auto}
-.pcs-mfg .mfg-pc5{left:12px;right:auto;bottom:100px;top:auto}
-.pcs-mfg .mfg-pc6{right:12px;left:auto;bottom:52px;top:auto}
-.pcs-mfg .mfg-pvis .mfg-tag{width:100%;text-align:center;bottom:18px;font-size:11px}
-}
 /* ── Services list + FAQ answer: mobile padding ── */
 @media(max-width:640px){
 .pcs-mfg .mfg-sdet>div{padding-left:0}
@@ -569,6 +536,33 @@ html{scroll-behavior:auto}
   .pcs-mfg .hero-bg-overlay{background:linear-gradient(90deg,rgba(15,27,45,.88),rgba(24,39,62,.85))}
 }
 
+/* ── Problem section image ── */
+.pcs-mfg .mfg-pimg img{width:100%;height:auto;display:block;border-radius:24px;object-fit:cover}
+
+/* ── Trusted & Verified stats ── */
+.pcs-mfg .mfg-trust{background:#fff;padding:80px 0}
+.pcs-mfg .mfg-trust .mfg-eyb{margin-bottom:16px}
+.pcs-mfg .mfg-trust h2{font-size:clamp(28px,3.6vw,42px);font-weight:700;color:#000;margin-bottom:0}
+.pcs-mfg .mfg-trust h2 em{font-style:italic;color:var(--brand-or)}
+.pcs-mfg .mfg-tcard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;background:#fff;border:1px solid var(--border);border-bottom:5px solid var(--brand-or);border-radius:28px;padding:28px 12px;box-shadow:0 20px 50px rgba(15,27,45,.08)}
+.pcs-mfg .mfg-titem{display:flex;align-items:center;gap:18px;padding:12px 28px;border-right:1px solid var(--border)}
+.pcs-mfg .mfg-titem:last-child{border-right:0}
+.pcs-mfg .mfg-tic{width:56px;height:56px;flex:none;border-radius:50%;background:#FDEBDD;color:var(--brand-or);display:grid;place-items:center;transition:background .3s,color .3s,transform .3s}
+.pcs-mfg .mfg-titem:hover .mfg-tic{background:var(--brand-or);color:#fff;transform:scale(1.08)}
+.pcs-mfg .mfg-titem b{display:block;font-family:var(--f-head),sans-serif;font-size:38px;line-height:1.1;color:#0B4A6F}
+.pcs-mfg .mfg-titem small{display:block;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+@media(max-width:900px){
+  .pcs-mfg .mfg-tcard{grid-template-columns:1fr 1fr;padding:16px 8px}
+  .pcs-mfg .mfg-titem{padding:18px 16px}
+  .pcs-mfg .mfg-titem:nth-child(2){border-right:0}
+  .pcs-mfg .mfg-titem:nth-child(-n+2){border-bottom:1px solid var(--border)}
+}
+@media(max-width:560px){
+  .pcs-mfg .mfg-tcard{grid-template-columns:1fr}
+  .pcs-mfg .mfg-titem{border-right:0;border-bottom:1px solid var(--border)}
+  .pcs-mfg .mfg-titem:last-child{border-bottom:0}
+}
+
 /* ── Who We Are (now enabled) ── */
 .pcs-mfg{--brand-or:#F08A33}
 .pcs-mfg .mfg-eyb{display:inline-flex;align-items:center;gap:14px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brand-or);margin-bottom:20px}
@@ -590,9 +584,9 @@ html{scroll-behavior:auto}
 // 3 columns - ovvoru column-kum thani images (total 12, repeat illa)
 const heroImg = (n) => `/img/landing-page/manufacturing/landing-site-${n}.webp`;
 const HERO_BG_COLUMNS = [
-    [1,2,3,4,5].map(heroImg),     // left side
-    [11,12,13,14,15].map(heroImg),     // middle
-    [6,7,8,9,10].map(heroImg),  // right side
+    [1, 2, 3, 4, 5].map(heroImg),     // left side
+    [11, 12, 13, 14, 15].map(heroImg),     // middle
+    [6, 7, 8, 9, 10].map(heroImg),  // right side
 ];
 
 function HeroImageSlider() {
@@ -807,7 +801,7 @@ export default function ManufacturingLandingPage() {
             ["E-Commerce Logo Design", "Package Portfolio", "linear-gradient(150deg,#14532d,#ca8a04)", "/img/ecommerce-logo.webp"],
             ["Logo Design", "Logo Portfolio", "linear-gradient(150deg,#064e3b,#0f172a)", "/img/logo-portfolio.webp"],
             ["E-Commerce", "E-Commerce Portfolio", "linear-gradient(150deg,var(--d1),#7c3aed)", "/img/ecommerce-portfolio.webp"],
-            ["Website Design", "Website Portfolio", "linear-gradient(150deg,#0c4a6e,var(--a3))", "/img/website-portfolio.webp"],
+            ["Website Design", "Website Portfolio", "linear-gradient(150deg,#0c4a6e,var(--a3))", "/img/website-designs-portfolio-tgcc.webp"],
             ["Brochure Design", "Brochure Portfolio", "linear-gradient(150deg,#1e293b,#475569)", "/img/brochure-portfolio-designs.webp"]
         ];
 
@@ -898,7 +892,6 @@ export default function ManufacturingLandingPage() {
 
                 <div id="top">
 
-
                     <section className="mfg-hero mfg-dark">
                         <HeroImageSlider />
                         <div className="mfg-wrap">
@@ -922,7 +915,7 @@ export default function ManufacturingLandingPage() {
                     </div></div>
 
 
-                    <section id="about" className="mfg-about">
+                    {/* <section id="about" className="mfg-about">
                         <div className="mfg-wrap">
                             <div className="mfg-rv mfg-l">
                                 <span className="mfg-eyb">Who We Are</span>
@@ -936,31 +929,45 @@ export default function ManufacturingLandingPage() {
                                     onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = PH("Who we are image"); }} />
                             </div>
                         </div>
+                    </section> */}
+
+                    <section id="about" className="mfg-trust">
+                        <div className="mfg-wrap">
+                            <div className="mfg-center mfg-rv">
+                                <span className="mfg-eyb">Trusted &amp; Verified</span>
+                                <h2>Recognised by the Platforms <em>You Trust</em></h2>
+                            </div>
+                            <div className="mfg-tcard mfg-rv mfg-z">
+                                <div className="mfg-titem">
+                                    <span className="mfg-tic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5" /><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5" /></svg></span>
+                                    <div><b>10+</b><small>Years of Consulting Experience</small></div>
+                                </div>
+                                <div className="mfg-titem">
+                                    <span className="mfg-tic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" /><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" /></svg></span>
+                                    <div><b>15+</b><small>Technologies &amp; Platforms</small></div>
+                                </div>
+                                <div className="mfg-titem">
+                                    <span className="mfg-tic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 21V10l6 3V10l6 3V6h6v15z" /><path d="M8 17h2M14 17h2" /></svg></span>
+                                    <div><b>10+</b><small>Industries Served</small></div>
+                                </div>
+                                <div className="mfg-titem">
+                                    <span className="mfg-tic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><path d="m9.5 12.5 5-5" /></svg></span>
+                                    <div><b>98%</b><small>Client Retention</small></div>
+                                </div>
+                            </div>
+                        </div>
                     </section>
 
 
                     <section id="problems" className="mfg-prob">
                         <div className="mfg-wrap">
-                            <div className="mfg-pvis mfg-rv mfg-l" aria-hidden="true">
-                                <div className="mfg-grid-bg"></div>
-                                <div className="mfg-orbit"></div>
-                                <div className="mfg-factory">
-                                    <span className="mfg-smoke mfg-s1"></span><span className="mfg-smoke mfg-s2"></span><span className="mfg-smoke mfg-s3"></span><span className="mfg-smoke mfg-s4"></span>
-                                    <svg viewBox="0 0 220 170" width="220" height="170">
-                                        <rect x="48" y="10" width="20" height="70" rx="2" fill="#4A5F80" /><rect x="108" y="30" width="20" height="50" rx="2" fill="#4A5F80" />
-                                        <path d="M10 80 L70 50 L70 80 L130 50 L130 80 L190 50 L190 160 L10 160 Z" fill="#2A3B55" />
-                                        <path d="M10 80 L70 50 L70 80 L130 50 L130 80 L190 50" fill="none" stroke="#FF8A4C" strokeWidth="3" strokeLinejoin="round" />
-                                        <g fill="#FFB48A" opacity=".85"><rect x="28" y="100" width="22" height="16" rx="2" /><rect x="62" y="100" width="22" height="16" rx="2" /><rect x="96" y="100" width="22" height="16" rx="2" /><rect x="130" y="100" width="22" height="16" rx="2" /></g>
-                                        <rect x="160" y="112" width="24" height="48" rx="2" fill="#0F1B2D" /><rect x="0" y="158" width="220" height="4" rx="2" fill="#4A5F80" />
-                                    </svg>
-                                </div>
-                                <div className="mfg-pchip mfg-pc1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>No clear brand identity</div>
-                                <div className="mfg-pchip mfg-pc2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>Outdated or no website</div>
-                                <div className="mfg-pchip mfg-pc3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>Not visible on Google</div>
-                                <div className="mfg-pchip mfg-pc4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>Missing from AI search</div>
-                                <div className="mfg-pchip mfg-pc5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>No professional brochure</div>
-                                <div className="mfg-pchip mfg-pc6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>Inconsistent branding</div>
-                                <span className="mfg-tag">Your business today</span>
+                            <div className="mfg-pimg mfg-rv mfg-l">
+                                <img
+                                    src="/img/problems-image.webp"
+                                    alt="Common brand and visibility problems for businesses"
+                                    loading="lazy"
+                                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = PH("Problems image"); }}
+                                />
                             </div>
                             <div className="mfg-rv mfg-r">
                                 <span className="mfg-eyebrow">The problem</span>
@@ -1009,7 +1016,7 @@ export default function ManufacturingLandingPage() {
                             <button className="mfg-nv" id="nx" style={{ right: '4%' }} aria-label="Next project">›</button>
                         </div>
                         <div className="mfg-dts" id="dts"></div>
-                        <div className="mfg-more"><a className="mfg-btn mfg-btn-dark" href="#quote">Request Full Portfolio</a></div>
+                        {/* <div className="mfg-more"><a className="mfg-btn mfg-btn-dark" href="#quote">Request Full Portfolio</a></div> */}
                     </section>
 
 
