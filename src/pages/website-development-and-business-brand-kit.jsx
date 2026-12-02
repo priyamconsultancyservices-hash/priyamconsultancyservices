@@ -3,14 +3,14 @@ import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 
 // ── SEO ──
-const SEO_TITLE = "Website Development for Manufacturing Companies | Brand Kit";
-const SEO_DESC = "Website development for manufacturing companies plus logo, SEO, Google profile & brochure in one brand kit. One Coimbatore team. Book a free consultation. ";
+const SEO_TITLE = "Complete Brand Kit for Businesses in Coimbatore | PCS";
+const SEO_DESC = "Build a strong business brand with our complete brand kit. Get logo design, website development, SEO, Google Business Profile, brochures and more from one team in Coimbatore.";
 // Dummy placeholder image (inline SVG). Replace with real image paths, e.g. "/img/portfolio-1.webp"
 const PH = (label) => "data:image/svg+xml;utf8," + encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'><rect width='800' height='600' fill='#3b5273'/><g fill='none' stroke='#9fb0c6' stroke-width='6' stroke-linejoin='round'><rect x='290' y='190' width='220' height='160' rx='14'/><circle cx='350' cy='245' r='18'/><path d='M300 340l70-70 45 45 35-35 60 60'/></g><text x='400' y='410' font-family='sans-serif' font-size='28' fill='#cbd5e1' text-anchor='middle'>${label}</text></svg>`
 );
 
-const PAGE_URL = "https://www.priyamconsultancy.com/website-development-for-manufacturing-companies";
+const PAGE_URL = "https://www.priyamconsultancy.com/website-development-and-business-brand-kit";
 
 // ── EmailJS (enquiry form) ──
 // Dashboard: https://dashboard.emailjs.com  →  Email Services (Service ID), Email Templates (Template ID), Account > General (Public Key)
@@ -24,8 +24,8 @@ function SEOHead() {
     return (
         <Head>
             <title>{SEO_TITLE}</title>
-            <meta name="robots" content="noindex, nofollow" />
-            <meta name="keywords" content="Digital marketing for manufacturers, website design for manufacturing companies, websites for manufacturing companies, Industrial Website Development, manufacturing company, broacher design, Website development, Brochure design for manufacturers, B2B Website development service, Manufacturing Website Development services, website design for manufacturing companies,website development for manufacturers, Website company in coimbatore, Brochure design for manufacturers, manufacturing company website development." />
+            <meta name="robots" content="index, follow" />
+            <meta name="keywords" content="Website development company in coimbatore, digital marketing for manufacturers, ecommerce website development company, static website development company, B2B Website development service, Digital marketing company, Industrial Website Development." />
             <meta name="description" content={SEO_DESC} />
             <link rel="canonical" href={PAGE_URL} />
             <link rel="preconnect" href="https://fonts.googleapis.com" />
