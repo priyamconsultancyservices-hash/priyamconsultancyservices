@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 
@@ -873,6 +873,58 @@ html{scroll-padding-top:90px}
 }
 @media(max-width:420px){.pcs-growth .vw{zoom:.54}}
 @media(max-width:359px){.pcs-growth .vw{zoom:.47}.pcs-growth header.hd .btn{display:none}.pcs-growth .ox3-t{grid-template-columns:1fr}}
+.pcs-growth .tm{padding:10px 0}
+.pcs-growth .tm figure{margin:0}
+.pcs-growth .tm-st{color:#ed8337;letter-spacing:3px;font-size:18px;margin-top:12px}
+.pcs-growth .tm-who{display:flex;align-items:center;gap:12px;text-align:left}
+.pcs-growth .tm-who i{flex:none;width:46px;height:46px;border-radius:50%;background:#004168;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.pcs-growth .tm-who b{display:block;color:#004168;font-size:15px}
+.pcs-growth .tm-who span{color:#5b7385;font-size:13px}
+.pcs-growth .tm blockquote{margin:14px 0 22px;font-size:15px;line-height:1.7;color:#42586a}
+.pcs-growth .tm-c{background:#fff;border:1px solid #dbe5ec;border-radius:20px;padding:28px;text-align:left;display:flex;flex-direction:column}
+.pcs-growth .tm-c .tm-st{margin-top:0}
+.pcs-growth .tm-c .tm-who{margin-top:auto}
+.pcs-growth .tm-mq{overflow:hidden;margin-bottom:56px}
+.pcs-growth .tm-tr{display:flex;width:max-content;animation:tmx 30s linear infinite}
+.pcs-growth .tm-tr .tm-c{width:340px;margin:0 22px 0 0;flex:none}
+.pcs-growth .tm-dup{display:flex}
+.pcs-growth .tm-mq:hover .tm-tr{animation-play-state:paused}
+@keyframes tmx{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+.pcs-growth .tm-tr{animation:none}
+.pcs-growth .tm-mq{overflow-x:auto}
+.pcs-growth .tm-dup{display:none}
+}
+.pcs-growth .pfo{padding:70px 0;background:#fff}
+.pcs-growth .pfo .w{display:block;height:auto;min-width:0;max-width:1240px;width:100%;margin:0 auto;padding:0 24px}
+.pcs-growth .pfx{max-width:100%;overflow-x:clip}
+.pcs-growth .pf-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:34px}
+.pcs-growth .pf-tabs button{border:2px solid #dbe5ec;background:#fff;color:#004168;border-radius:99px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s}
+.pcs-growth .pf-tabs button.on{background:#ed8337;border-color:#ed8337;color:#fff}
+.pcs-growth .pf-tabs button:hover:not(.on){border-color:#ed8337}
+.pcs-growth .pi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;overflow:hidden;color:#004168;text-align:center;padding:14px;animation:pfin .45s both}
+@keyframes pfin{from{opacity:0;transform:translateY(10px)}}
+.pcs-growth .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.pcs-growth .pf-car{display:flex;gap:18px;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pcs-growth .pf-car::-webkit-scrollbar{display:none}
+.pcs-growth .pf-car .pi{flex:0 0 480px;height:520px;scroll-snap-align:start}
+.pcs-growth .pf-nav{display:flex;justify-content:center;gap:12px;margin-top:26px}
+.pcs-growth .pf-nav button{width:48px;height:48px;border-radius:50%;border:2px solid #ed8337;background:#fff;color:#b85a12;font-size:20px;cursor:pointer}
+.pcs-growth .pf-nav button:hover{background:#ed8337;color:#fff}
+@media(max-width:860px){
+.pcs-growth .pf-car .pi{flex-basis:85%;height:420px}
+}
+@media(max-width:520px){
+.pcs-growth .pf-car .pi{flex-basis:80%}
+}
+@media(prefers-reduced-motion:reduce){
+.pcs-growth .pi{animation:none}
+}
+.pcs-growth section#how.hw2{position:relative;overflow:hidden;background:linear-gradient(180deg,#f4f8fb 0%,#e8f1f7 100%)}
+.pcs-growth section#how.hw2::before{content:"";position:absolute;left:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:rgba(237,131,55,.10);filter:blur(70px);pointer-events:none}
+.pcs-growth section#how.hw2 .w{position:relative;z-index:1}
+.pcs-growth section#how.hw2 .hiw-i{border-left-color:#cfdde8}
+.pcs-growth section#how.hw2 .hiw-i.on{border-left-color:#ed8337}
 `}</style>
 );
 
@@ -929,6 +981,108 @@ function FourOffers() {
     );
 }
 
+// ── Portfolio (sliding carousel: infinite loop + auto slide, photos only) ──
+const PORTFOLIO = [
+    { n: "Business Launch Kit", hue: 210, c: ["Logo design", "Website", "Google profile", "Visiting card", "Social profile", "Brochure"], kw: ["logo,branding", "website,laptop", "map,storefront", "business,card", "instagram,phone", "brochure,print"] },
+    { n: "Lead Generation System", hue: 24, c: ["Google ads", "Meta ads", "WhatsApp leads", "Landing page", "Monthly report", "Lead dashboard"], kw: ["advertising,marketing", "social,media", "smartphone,chat", "landing,webdesign", "analytics,report", "dashboard,data"] },
+    { n: "Sell Online Launch", hue: 155, c: ["Amazon listing", "Flipkart listing", "Meesho store", "Product photos", "A+ content", "Catalog"], kw: ["amazon,parcel", "shopping,online", "market,store", "product,photography", "ecommerce,packaging", "catalog,products"] },
+    { n: "Brand Upgrade", hue: 18, c: ["New logo", "Colours and fonts", "Social posts", "Packaging", "Signboard", "Stationery"], kw: ["design,logo", "color,palette", "social,content", "packaging,box", "shop,signboard", "stationery,office"] },
+];
+const SLIDE_MS = 3000; // auto slide gap (milliseconds)
+
+function PortfolioPhoto({ p, i }) {
+    const [k, setK] = useState(0);
+    const n = p * 6 + i;
+    const sources = [
+        `https://loremflickr.com/900/675/${PORTFOLIO[p].kw[i]}?lock=${n + 11}`,
+        `https://picsum.photos/seed/pcs${n}/900/675`,
+    ];
+    if (k >= sources.length) return null;
+    return <img className="pimg" src={sources[k]} alt={PORTFOLIO[p].c[i]} referrerPolicy="no-referrer" decoding="async" onError={() => setK(k + 1)} />;
+}
+
+function PortfolioSlide({ p, i, hidden }) {
+    const h = (PORTFOLIO[p].hue + i * 37) % 360;
+    return (
+        <div className="pi" aria-hidden={hidden ? "true" : undefined}
+            style={{ background: `linear-gradient(135deg,hsl(${h},55%,88%),hsl(${(h + 40) % 360},60%,78%))` }}>
+            <PortfolioPhoto p={p} i={i} />
+        </div>
+    );
+}
+
+function PortfolioCarousel() {
+    const [cur, setCur] = useState(0);
+    const carRef = useRef(null);
+    const pausedRef = useRef(false);
+    const count = PORTFOLIO[cur].c.length;
+
+    // Infinite loop + auto slide. Three identical sets are rendered; we always sit on the middle set
+    // and silently jump by one set width whenever we drift into the first or last set.
+    useEffect(() => {
+        const car = carRef.current;
+        if (!car) return;
+        const step = () => (car.children.length > 1 ? car.children[1].offsetLeft - car.children[0].offsetLeft : 0);
+        const setWidth = () => step() * count;
+        const jump = (d) => {
+            car.style.scrollSnapType = "none";
+            car.scrollLeft += d;
+            requestAnimationFrame(() => { car.style.scrollSnapType = ""; });
+        };
+        car.scrollLeft = setWidth();
+        let settle;
+        const onScroll = () => {
+            clearTimeout(settle);
+            settle = setTimeout(() => {
+                const w = setWidth();
+                if (!w) return;
+                if (car.scrollLeft >= 2 * w - 1) jump(-w);
+                else if (car.scrollLeft < w - 1) jump(w);
+            }, 140);
+        };
+        car.addEventListener("scroll", onScroll);
+        let timer;
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            timer = setInterval(() => {
+                if (!pausedRef.current) car.scrollBy({ left: step(), behavior: "smooth" });
+            }, SLIDE_MS);
+        }
+        return () => {
+            car.removeEventListener("scroll", onScroll);
+            clearTimeout(settle);
+            clearInterval(timer);
+        };
+    }, [cur, count]);
+
+    const nudge = (dir) => {
+        const car = carRef.current;
+        if (!car || car.children.length < 2) return;
+        const s = car.children[1].offsetLeft - car.children[0].offsetLeft;
+        car.scrollBy({ left: dir * s, behavior: "smooth" });
+    };
+    const pause = () => { pausedRef.current = true; };
+    const resume = () => { pausedRef.current = false; };
+
+    return (
+        <div className="pfx" onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume} onTouchStart={pause} onTouchEnd={resume}>
+            <div className="pf-tabs" role="tablist">
+                {PORTFOLIO.map((k, i) => (
+                    <button key={k.n} type="button" role="tab" aria-selected={i === cur} className={i === cur ? "on" : ""} onClick={() => setCur(i)}>{k.n}</button>
+                ))}
+            </div>
+            <div className="pf-car" ref={carRef} key={cur}>
+                {[0, 1, 2].map((set) => PORTFOLIO[cur].c.map((_, i) => (
+                    <PortfolioSlide key={set + "-" + i} p={cur} i={i} hidden={set > 0} />
+                )))}
+            </div>
+            <div className="pf-nav">
+                <button type="button" aria-label="Previous" onClick={() => nudge(-1)}>←</button>
+                <button type="button" aria-label="Next" onClick={() => nudge(1)}>→</button>
+            </div>
+        </div>
+    );
+}
+
 // ── How it works (auto highlight) ──
 const STEPS = [
     ["Share Your Details", "Fill the short form or message us on WhatsApp. It takes two minutes.",
@@ -967,8 +1121,39 @@ function HowSteps() {
     );
 }
 
+// ── Testimonials (auto-scrolling marquee) ──
+// TODO: placeholder text-a mathi, unga real client reviews podunga
+const TESTIMONIALS = [
+    { text: "Your client's feedback goes here. Mention the problem they had and how your team solved it.", name: "Client Name 1", biz: "Business name, City", initial: "A" },
+    { text: "Add a real review here. Talk about the website, ads or listing work and what changed after it.", name: "Client Name 2", biz: "Business name, City", initial: "B" },
+    { text: "Paste your client's words here. Two or three short sentences read best.", name: "Client Name 3", biz: "Business name, City", initial: "C" },
+];
+
+function TestimonialCard({ t }) {
+    return (
+        <figure className="tm-c">
+            <div className="tm-st" aria-label="Star rating">★★★★★</div>
+            <blockquote>{t.text}</blockquote>
+            <div className="tm-who"><i>{t.initial}</i><div><b>{t.name}</b><span>{t.biz}</span></div></div>
+        </figure>
+    );
+}
+
+function Testimonials() {
+    return (
+        <div className="tm-mq">
+            <div className="tm-tr">
+                {TESTIMONIALS.map((t) => <TestimonialCard key={t.name} t={t} />)}
+                <div className="tm-dup" aria-hidden="true">
+                    {TESTIMONIALS.map((t) => <TestimonialCard key={t.name} t={t} />)}
+                </div>
+            </div>
+        </div>
+    );
+}
+
 // ── Header menu (mobile-la burger) ──
-const MENU = [["Problem", "#problem"], ["Solution", "#solution-b"], ["Offers", "#offers"], ["Process", "#process"], ["FAQ", "#faq"]];
+const MENU = [["Problem", "#problem"], ["Solution", "#solution-b"], ["Offers", "#offers"], ["Portfolio", "#portfolio"], ["How it works", "#how"], ["Testimonials", "#testimonials"], ["FAQ", "#faq"]];
 
 function SiteMenu() {
     const [open, setOpen] = useState(false);
@@ -1133,16 +1318,14 @@ export default function GrowthPackageLandingPage() {
             <h2>The Four Offers</h2>
             <FourOffers />
             </div></section>
-            {/* 7 PROCESS */}
-            <section className="lt" id="process" style={{ background: "var(--tint)" }}><div className="w">
-            <div className="ot">Our process</div>
-            <h2 className="tt">From first call to <span>steady enquiries</span></h2>
-            <p className="s">Four clear stages. No confusion, no delays.</p>
-            <div className="c2"><div className="c2i"><em>01</em><span className="c2ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><h3>Audit</h3><p>We review your site, profile and ads, and find what blocks leads.</p></div>
-            <div className="c2i"><em>02</em><span className="c2ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" /></svg></span><h3>Build</h3><p>Brand, website and Google Business Profile set up with tracking.</p></div>
-            <div className="c2i"><em>03</em><span className="c2ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" /><path d="M15 9a4 4 0 0 1 0 6" /><path d="M18 6a8 8 0 0 1 0 12" /></svg></span><h3>Promote</h3><p>Google and Meta ads send enquiries straight to your WhatsApp.</p></div>
-            <div className="c2i"><em>04</em><span className="c2ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg></span><h3>Grow</h3><p>Monthly reports, marketplaces and support as you scale.</p></div></div></div></section>
-            {/* 8 HOW IT WORKS */}
+            {/* 6 PORTFOLIO */}
+            <section className="lt pfo" id="portfolio"><div className="w">
+            <div className="ot">Our work</div>
+            <h2 className="tt">Our <span>portfolio</span></h2>
+            <p className="s">Pick a package to see the kind of work you get.</p>
+            <PortfolioCarousel />
+            </div></section>
+            {/* 7 HOW IT WORKS */}
             <section className="lt hw2" id="how" style={{ paddingTop: "0" }}><div className="w">
             <div className="ot">Simple steps</div>
             <h2 className="tt">How <span>it works</span></h2>
@@ -1151,6 +1334,13 @@ export default function GrowthPackageLandingPage() {
             <div className="hiw-v" aria-hidden="true"><div className="hiw-img"><svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice"><rect width="400" height="440" fill="#e6f0f6" /><circle cx="320" cy="90" r="60" fill="#cfe0ec" /><path d="M0 440V330l110-90 90 70 70-50 130 100v80z" fill="#c3d8e6" /><g fill="none" stroke="#7fa3bb" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"><rect x="150" y="170" width="100" height="80" rx="12" /><circle cx="182" cy="198" r="9" /><path d="M158 240l30-26 22 18 16-12 26 20" /></g></svg></div></div>
             <HowSteps />
             </div></div></section>
+            {/* 8 TESTIMONIALS */}
+            <section className="lt tm" id="testimonials"><div className="w">
+            <div className="ot">Testimonials</div>
+            <h2 className="tt">What our <span>clients say</span></h2>
+            <p className="s">Real words from the businesses we work with.</p>
+            <Testimonials />
+            </div></section>
             {/* 9 FAQ */}
             <section className="fq2" id="faq"><div className="w">
             <div className="ot">Frequently Asked Questions</div>
@@ -1170,7 +1360,7 @@ export default function GrowthPackageLandingPage() {
             <footer className="ft"><div className="w"><div className="fg4">
             <div><a className="lg" href="#top"><img src={FOOTER_LOGO} alt="Priyam Consultancy Services" /></a><p>We build it, promote it and grow it. One package for businesses online or offline.</p></div>
             <div><h5>Offers</h5><a href="#offers">Business Launch Kit</a><a href="#offers">Lead Generation System</a><a href="#offers">Sell Online Launch</a><a href="#offers">Brand Upgrade</a></div>
-            <div><h5>Company</h5><a href="#process">Process</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
+            <div><h5>Company</h5><a href="#portfolio">Portfolio</a><a href="#how">How it works</a><a href="#testimonials">Testimonials</a><a href="#faq">FAQ</a></div>
             <div><h5>Contact</h5><a href={WHATSAPP_URL}>WhatsApp: {PHONE}</a><a href={"mailto:" + EMAIL}>{EMAIL}</a><a href="#audit">Free website growth audit</a></div>
             </div>
             <div className="bt"><span>© Priyam Consultancy Services. All rights reserved.</span><span>Reply within 24 hours</span></div></div></footer>
