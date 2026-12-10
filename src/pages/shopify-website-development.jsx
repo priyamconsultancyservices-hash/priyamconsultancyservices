@@ -6,227 +6,19 @@ import Layout from '@theme/Layout';
 const banner = "/img/shopify-website.webp";
 import Head from '@docusaurus/Head';
 
-function SEOHead() {
-  const pageUrl = "https://www.priyamconsultancy.com/shopify-website-development/";
-  const imageUrl = "https://www.priyamconsultancy.com/img/static-website.png";
+const PAGE_URL = "https://www.priyamconsultancy.com/shopify-website-development/";
+const IMAGE_URL = "https://www.priyamconsultancy.com/img/shopify.png";
+const META_TITLE = "Shopify Development Company in Coimbatore | Priyam Consultancy";
+const META_DESC = "Turn your e-commerce idea into a successful online store! Expert Shopify website development in Coimbatore with custom designs and seamless shopping experiences.";
+const META_KEYWORDS = "shopify website design, shopify website development services, shopify website design services, shopify ecommerce website development, shopify website development company india, shopify website development company coimbatore, Static website, business website, Website Development";
 
-  return (
-    <Head>
-      {/* ── Primary Meta ── */}
-      <title>Shopify Website Design Company | Build Powerful Online Stores   </title>
-      <meta name="description" content="shopify website design services to create stunning, and high-converting online stores that enhance user experience and drive more sales. " />
-      <meta name="keywords" content=" shopify website design, shopify website development services, shopify website design services, shopify ecommerce website development, shopify website development company india, shopify website development company coimbatore, shopify website development cost, Shopify SEO services, Shopify store setup " />
-      <link rel="canonical" href="https://www.priyamconsultancy.com/shopify-website-development/" />
-
-      {/* ── Open Graph ── */}
-      <meta property="og:type" content="website" />
-      <meta property="og:title" content="Shopify Website Design Company | Build Powerful Online Stores   " />
-      <meta property="og:description" content="shopify website design services to create stunning, and high-converting online stores that enhance user experience and drive more sales. " />
-      <meta property="og:url" content="https://www.priyamconsultancy.com/shopify-website-development/" />
-      <meta property="og:image" content={imageUrl} />
-      <meta property="og:site_name" content="PCS Business Solution" />
-
-      {/* ── Twitter Card ── */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Shopify Website Design Company | Build Powerful Online Stores   " />
-      <meta name="twitter:description" content="shopify website design services to create stunning, and high-converting online stores that enhance user experience and drive more sales. " />
-      <meta name="twitter:image" content={imageUrl} />
-
-      {/* ── Breadcrumb List Schema ── */}
-      <script type="application/ld+json">{`
-    {
- "@context":"https://schema.org",
- "@type":"BreadcrumbList",
- "itemListElement":[
-   {
-     "@type":"ListItem",
-     "position":1,
-     "item":{
-       "@id":"https://www.priyamconsultancy.com/",
-       "name":"Home"
-     }
-   },
-   {
-     "@type":"ListItem",
-     "position":2,
-     "item":{
-       "@id":"https://www.priyamconsultancy.com/shopify-website-development/",
-       "name":"shopify-website-development"
-     }
-   }
- ]
-}
-
-
-      `}</script>
-
-      {/* ── Organization Schema ── */}
-      <script type="application/ld+json">{`
-    {
- "@context": "https://schema.org",
- "@type": "Organization",
- "name": "Priyam Consultancy Services",
- "url": "https://www.priyamconsultancy.com/",
- "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
- "contactPoint": [
-   {
-     "@type": "ContactPoint",
-     "telephone": "+91 96774 44048",
-     "contactType": "customer support"
-   }
- ],
- "sameAs": [
-   "https://www.facebook.com/profile.php?id=61577125709962",
-   "https://www.linkedin.com/company/priyam-consultancy-services/",
-   "https://www.instagram.com/priyam_consultancy_services/",
-   "https://x.com/services91032",
-   "https://g.co/kgs/rdTYdi6"
- ]
-}
-
-
-      `}</script>
-
-      {/* ── Service Schema ── */}
-      <script type="application/ld+json">{`
-  {
-  "@context":"https://schema.org",
-  "@type":"Service",
-  "@id":"https://www.priyamconsultancy.com/shopify-website-development/#service",
-  "name":"Shopify Website Development",
-  "serviceType":"Shopify Website Development Services",
-  "url":"https://www.priyamconsultancy.com/shopify-website-development/",
-  "description":"Priyam Consultancy provides professional Shopify website development services including custom Shopify store setup, ecommerce website design, Shopify theme customization, payment gateway integration, product management and scalable online store solutions across India.",
-  "provider":{
-    "@type":"Organization",
-    "name":"Priyam Consultancy Services",
-    "url":"https://www.priyamconsultancy.com/",
-    "logo":{
-      "@type":"ImageObject",
-      "url":"https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-    }
-  },
-  "areaServed":{
-    "@type":"Country",
-    "name":"India"
-  }
-      }
-
-
-      `}</script>
-
-      {/* ── Product Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
-   {
-"@context": "https://schema.org/",
-"@type": "Product",
-"name": "shopify-website-development",
-"image": ["https://www.priyamconsultancy.com/img/shopify.png"],
-"description": "Best Shopify website development services in Coimbatore offering Shopify store setup, custom ecommerce website development, Shopify theme customization, payment gateway integration, product management and scalable online store solutions.",
-"brand": {
-"@type": "Brand",
-"name": "Priyam Consultancy Services"
-},
-"review": {
-"@type": "Review",
-"reviewRating": {
-"@type": "Rating",
-"ratingValue": "4.9",
-"bestRating": "5",
-"worstRating": "1"
-},
-"author": {
-"@type": "Person",
-"name": "Admin"
-}
-},
-"aggregateRating": {
-"@type": "AggregateRating",
-"ratingValue": "4.9",
-"reviewCount": "4718"
-},
-"offers": {
-"@type": "Offer",
-"url": "https://www.priyamconsultancy.com/shopify-website-development/",
-"priceCurrency": "USD",
-"price": "00.00",
-"priceValidUntil": "2026-12-31",
-"itemCondition": "https://schema.org/UsedCondition",
-"availability": "https://schema.org/InStock",
-"seller": {
-"@type": "Organization",
-"name": "priyamconsultancy.com"
-}
-}
-}
-
-
-      `}</script>
-
-      {/* ── FAQ Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
- { 
-  "@context": "https://schema.org", 
-  "@type": "FAQPage", 
-  "mainEntity": [{ 
-    "@type": "Question", 
-    "name": "What is Shopify website design?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Shopify website design is the process of creating a visually appealing, user-friendly, and conversion-focused online store on the Shopify platform.
-" 
-    } 
-  },{ 
-    "@type": "Question", 
-    "name": "Do you provide custom Shopify store design?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, we provide fully customized Shopify store design services tailored to your branding, products, and customer journey." 
-    }
-  },{ 
-    "@type": "Question", 
-    "name": "Is Shopify good for small businesses?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, Shopify is a strong choice for small and growing businesses because it is easy to manage, secure, and scalable." 
-    } 
-  },{ 
-    "@type": "Question", 
-    "name": "Do you provide Shopify SEO services?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, our Shopify SEO services include on-page optimization, speed improvement, structured data implementation, and analytics tracking." 
-    } 
- },{ 
-    "@type": "Question", 
-    "name": "Do you provide support after website launch?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, we offer ongoing maintenance, updates, monitoring, and performance optimization after launch." 
-    } 
- },{ 
-    "@type": "Question", 
-    "name": "How long does it take to build a Shopify website?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "The timeline depends on the project scope, design complexity, and product volume. Standard Shopify website development usually takes 2–6 weeks." 
-    } 
-    }] 
-}
-
-      `}</script>
-    </Head>
-  );
-}
-
-
-
+// ─── Data ────────────────────────────────────────────────────────────────────
 const offerData = [
-  { img: "/img/icon/shopify-seo.webp", label: "SEO Services", title: "SEO Services & Optimization", desc: "We implement technical SEO, structured metadata, speed optimization, schema configuration, and analytics integration to improve search visibility and organic growth.", tags: ["Visible", "Optimized", "Structured", "SearchFriendly"] },
-  { img: "/img/icon/shopify-store.webp", label: " Store Setup", title: "Complete Store Setup", desc: "From domain configuration to product uploads, collections, payment gateway integration, and shipping setup, we provide end-to-end Shopify store setup services for a seamless launch.", tags: ["Configured ", "Integrated", "Organized", "LaunchReady"] },
-  { img: "/img/icon/shopify-maintenance.webp", label: " Maintenance", title: "Ongoing Support & Maintenance", desc: "As a reliable Shopify website development company in India, we offer continuous updates, troubleshooting, performance monitoring, and strategic improvements for long-term business scalability.", tags: ["Reliable", "Consistent", "Supportive", "Maintained"] },
   { img: "/img/icon/shopify-design.webp", label: "Responsive Design", title: "Professional Shopify Website Design", desc: "We create high-performing Shopify website design solutions customized to your products, brand positioning, and customer journey — ensuring strong visual appeal and higher conversion rates.", tags: ["Customized", "Engaging", "Branded", "ConversionFocused"] },
-  { img: "/img/icon/shopify-ecommerce.webp", label: " Ecommerce", title: "Shopify Ecommerce Website Development", desc: "Our Shopify ecommerce website development approach supports all models with custom pricing structures, app integrations, automation workflows, and scalable architecture.", tags: ["Optimized", "Flexible", "Automated", "Scalable"] },
+  { img: "/img/icon/shopify-store.webp", label: "Store Setup", title: "Complete Store Setup", desc: "From domain configuration to product uploads, collections, payment gateway integration, and shipping setup, we provide end-to-end Shopify store setup services for a seamless launch.", tags: ["Configured", "Integrated", "Organized", "LaunchReady"] },
+  { img: "/img/icon/shopify-ecommerce.webp", label: "Ecommerce", title: "Shopify Ecommerce Website Development", desc: "Our Shopify development company approach supports all models with custom pricing structures, app integrations, automation workflows, and scalable architecture.", tags: ["Scalable", "Automated", "Flexible", "Optimized"] },
+  { img: "/img/icon/shopify-seo.webp", label: "SEO Services", title: "SEO Services & Optimization", desc: "We implement technical SEO, structured metadata, speed optimization, schema configuration, and analytics integration to improve search visibility and organic growth.", tags: ["Visible", "Optimized", "Structured", "SearchFriendly"] },
+  { img: "/img/icon/shopify-maintenance.webp", label: "Maintenance", title: "Ongoing Support & Maintenance", desc: "As a reliable Shopify development company in Coimbatore, we offer continuous updates, troubleshooting, performance monitoring, and strategic improvements for long-term business scalability.", tags: ["Reliable", "Consistent", "Supportive", "Maintained"] },
 ];
 
 const nodePositions = [
@@ -240,37 +32,152 @@ const nodePositions = [
 const connectorAngles = [-90, -18, 54, 126, 198];
 
 const includedData = [
-  { num: "01", icon: "/img/icon/shopify-strategy.webp", title: "Business Strategy & Planning", desc: "We analyze your products, target audience, revenue model, and competition to define a conversion-focused Shopify architecture aligned with measurable growth goals.", tags: [{ t: "UI Design", c: "t-orange" }, { t: "UX Strategy", c: "t-blue" }, { t: "Brand Alignment", c: "t-orange" }, { t: "Typography", c: "t-blue" }] },
-  { num: "02", icon: "/img/icon/shopify-store-design.webp", title: "Custom Shopify Store Design", desc: "Structured collections, intelligent navigation systems, optimized product pages, mobile-responsive layouts, and conversion-driven checkout flow enhance user experience and purchasing efficiency.", tags: [{ t: "Content Hierarchy", c: "t-orange" }, { t: "Info Architecture", c: "t-blue" }, { t: "CTA Placement", c: "t-orange" }, { t: "Navigation Flow", c: "t-blue" }] },
-  { num: "03", icon: "/img/icon/shopify-payment.webp", title: "Secure Payment & App Integration", desc: "We integrate trusted payment gateways, shipping solutions, CRM tools, marketing apps, and third-party integrations to streamline operations.", tags: [{ t: "Mobile-First", c: "t-orange" }, { t: "Cross-Device", c: "t-blue" }, { t: "Fluid Layouts", c: "t-orange" }, { t: "Touch UX", c: "t-blue" }] },
-  { num: "04", icon: "/img/icon/shopify-seo-services.webp", title: "SEO Services", desc: "On-page SEO configuration, structured data implementation, speed enhancement, keyword mapping, and analytics setup improve search rankings and performance tracking.", tags: [{ t: "Brand Guidelines", c: "t-orange" }, { t: "Colour System", c: "t-blue" }, { t: "Visual Identity", c: "t-orange" }, { t: "Brand Voice", c: "t-blue" }] },
-  { num: "05", icon: "/img/icon/shopify-performance.webp", title: "Performance & Scalability Optimization", desc: "Database structuring, app performance audits, cloud scalability readiness, and checkout optimization ensure long-term operational efficiency and reliability.", tags: [{ t: "Page Speed", c: "t-orange" }, { t: "Core Web Vitals", c: "t-blue" }, { t: "SEO Architecture", c: "t-orange" }, { t: "Conversion Rate", c: "t-blue" }] },
+  { num: "01", icon: "/img/icon/shopify-strategy.webp", title: "Business Strategy & Planning", desc: "We analyze your products, target audience, revenue model, and competition to define a conversion-focused Shopify architecture aligned with measurable growth goals, so every decision supports real sales." },
+  { num: "02", icon: "/img/icon/shopify-store-design.webp", title: "Custom Shopify Store Design", desc: "Structured collections, intelligent navigation systems, optimized product pages, mobile-responsive layouts, and conversion-driven checkout flow enhance user experience and purchasing efficiency, helping browsing visitors become loyal buyers." },
+  { num: "03", icon: "/img/icon/shopify-payment.webp", title: "Secure Payment & App Integration", desc: "We integrate trusted payment gateways, shipping solutions, CRM tools, marketing apps, and third-party integrations to streamline operations for a safe and smooth checkout." },
+  { num: "04", icon: "/img/icon/shopify-seo-services.webp", title: "SEO Services", desc: "On-page SEO configuration, structured data implementation, speed enhancement, keyword mapping, and analytics setup improve search rankings and performance tracking, so your store attracts qualified buyers." },
+  { num: "05", icon: "/img/icon/shopify-performance.webp", title: "Performance & Scalability Optimization", desc: "Database structuring, app performance audits, cloud scalability readiness, and checkout optimization ensure long-term operational efficiency and reliability as your catalog and traffic grow." },
 ];
 
 const processSteps = [
-  { num: "01", icon: "/img/icon/shopify-planning.webp", title: "Requirement Analysis & Planning", desc: "We understand your brand positioning, operational requirements, competitors, and business objectives to define a scalable Shopify development roadmap", tags: ["Business Goals", "Audience Research", "Competitor Analysis"], last: false },
-  { num: "02", icon: "/img/icon/shopify-architecture.webp", title: "Store Architecture & Wireframing", desc: "Structured layouts and customer-focused navigation flows are designed to enhance engagement and maximize conversions.", tags: ["Wireframes", "Site Architecture", "Content Planning"], last: false },
-  { num: "03", icon: "/img/icon/shopify-web-store-design.webp", title: "Shopify Website Design & Development", desc: "Structured layouts and customer-focused navigation flows are designed to enhance engagement and maximize conversions.", tags: ["Visual Design", "Brand System", "UX Prototyping"], last: false },
-  { num: "04", icon: "/img/icon/shopify-payment-gateway.webp", title: "App & Integration Setup", desc: "Payment gateways, shipping systems, CRM tools, marketing automation platforms, and analytics integrations are configured seamlessly.", tags: ["Responsive Code", "SEO Structure", "Performance"], last: false },
-  { num: "05", icon: "/img/icon/shopify-testing.webp", title: "Testing & Optimization", desc: "Comprehensive testing ensures checkout performance, mobile responsiveness, speed optimization, and secure transaction validation.", tags: ["Cross-Browser", "Speed Testing", "QA Review"], last: false },
-  { num: "06", icon: "/img/icon/shopify-launch.webp", title: "Launch & Post-Launch Support", desc: "Ongoing SEO services, updates, monitoring, and maintenance ensure consistent growth and operational stability.", tags: ["Go Live", "Monitoring", "Ongoing Support"], last: true },
+  { num: "01", icon: "/img/icon/shopify-planning.webp", title: "Requirement Analysis & Planning", desc: "We understand your brand positioning, operational requirements, competitors, and business objectives to define a scalable Shopify development roadmap." },
+  { num: "02", icon: "/img/icon/shopify-architecture.webp", title: "Store Architecture & Wireframing", desc: "Structured layouts and customer-focused navigation flows are designed to enhance engagement and maximize conversions." },
+  { num: "03", icon: "/img/icon/shopify-web-store-design.webp", title: "Shopify Website Design & Development", desc: "We develop responsive Shopify websites using clean code customization, theme optimization, and scalable integrations." },
+  { num: "04", icon: "/img/icon/shopify-payment-gateway.webp", title: "App & Integration Setup", desc: "Payment gateways, shipping systems, CRM tools, marketing automation platforms, and analytics integrations are configured seamlessly." },
+  { num: "05", icon: "/img/icon/shopify-testing.webp", title: "Testing & Optimization", desc: "Comprehensive testing ensures checkout performance, mobile responsiveness, speed optimization, and secure transaction validation." },
+  { num: "06", icon: "/img/icon/shopify-launch.webp", title: "Launch & Post-Launch Support", desc: "Ongoing SEO services, updates, monitoring, and maintenance ensure consistent growth and operational stability." },
 ];
 
 const whyData = [
-  { cls: "pcs-fb-box-tl", icon: "/img/icon/shopify-feat1.webp", title: "Custom Shopify Website Design", desc: "Strategic, conversion-focused Shopify website design services tailored to your brand identity, product structure, and target audience behavior." },
-  { cls: "pcs-fb-box-tr", icon: "/img/icon/shopify-feat2.webp", title: "Complete Store Setup", desc: "End-to-end Shopify store setup including theme customization, product configuration, collections structuring, tax setup, and payment integration." },
-  { cls: "pcs-fb-box-bl", icon: "/img/icon/shopify-feat3.webp", title: "Scalable Architecture", desc: "Flexible Shopify ecommerce website development supporting B2B, B2C, and D2C business models with automation capabilities and growth-ready infrastructure." },
-  { cls: "pcs-fb-box-br", icon: "/img/icon/shopify-feat4.webp", title: "Advanced SEO Services", desc: "Technical SEO implementation, speed optimization, structured metadata, analytics tracking, and performance monitoring for improved visibility and sustainable traffic growth." },
+  { icon: "/img/icon/shopify-feat1.webp", title: "Custom Shopify Website Design", desc: "Strategic, conversion-focused Shopify website design services tailored to your brand identity, product structure, and target audience behavior." },
+  { icon: "/img/icon/shopify-feat2.webp", title: "Complete Store Setup", desc: "End-to-end Shopify store setup including theme customization, product configuration, collections structuring, tax setup, and payment integration." },
+  { icon: "/img/icon/shopify-feat3.webp", title: "Scalable Architecture", desc: "As a flexible Shopify development company, we support B2B, B2C, and D2C business models with automation capabilities and growth-ready infrastructure." },
+  { icon: "/img/icon/shopify-feat4.webp", title: "Advanced SEO Services", desc: <>Technical <a className="pg-wd-link" href="/search-engine-optimization/">SEO</a> implementation, speed optimization, structured metadata, analytics tracking, and performance monitoring for improved visibility and sustainable traffic growth.</> },
 ];
 
+// FAQ data is used for both the UI and the FAQ schema
 const faqData = [
-  { q: "What is Shopify website design?", a: "Shopify website design is the process of creating a visually appealing, user-friendly, and conversion-focused online store on the Shopify platform." },
-  { q: "Do you provide custom Shopify store design?", a: "Yes, we provide fully customized Shopify store design services tailored to your branding, products, and customer journey." },
-  { q: "Is Shopify good for small businesses?", a: "Yes, Shopify is a strong choice for small and growing businesses because it is easy to manage, secure, and scalable." },
-  { q: "Do you provide Shopify SEO services?", a: "Yes, our Shopify SEO services include on-page optimization, speed improvement, structured data implementation, and analytics tracking." },
-  { q: "Do you provide support after website launch?", a: "Yes, we offer ongoing maintenance, updates, monitoring, and performance optimization after launch." },
-  { q: "How long does it take to build a Shopify website?", a: "The timeline depends on the project scope, design complexity, and product volume. Standard Shopify website development usually takes 2–6 weeks." },
+  { q: "What is Shopify website design?", a: "Shopify website design refers to creating a visually appealing, user-friendly, and conversion-focused online store using the Shopify platform." },
+  { q: "How do I choose the right Shopify development company?", a: "Look for a Shopify development company with proven store design experience, clear project timelines, and strong SEO and integration skills. Check its portfolio, ask about post-launch support, and make sure it understands your products and customers so the store is built to convert." },
+  { q: "Do you provide custom Shopify store design?", a: "Yes. We offer fully customized Shopify website design services tailored to your branding, products, and customer journey." },
+  { q: "Is Shopify good for small businesses?", a: "Yes. Shopify is highly suitable for small and growing businesses due to its scalability, security, and ease of management." },
+  { q: "Do you provide Shopify SEO services?", a: "Yes. Our Shopify SEO services include on-page optimization, speed enhancement, structured data implementation, and analytics tracking." },
+  { q: "What does a Shopify development company in Coimbatore do?", a: "A Shopify development company in Coimbatore handles the full store build, including custom design, store setup, payment and shipping integrations, app configuration, SEO, and ongoing maintenance. This gives local businesses one team to manage everything from launch to long-term growth." },
 ];
+
+// ─── Schema ──────────────────────────────────────────────────────────────────
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": { "@id": "https://www.priyamconsultancy.com/", "name": "Home" } },
+    { "@type": "ListItem", "position": 2, "item": { "@id": PAGE_URL, "name": "Shopify Website Development" } },
+  ],
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Priyam Consultancy Services",
+  "url": "https://www.priyamconsultancy.com/",
+  "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
+  "contactPoint": [
+    { "@type": "ContactPoint", "telephone": "+91 96774 44048", "contactType": "customer support" },
+  ],
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61577125709962",
+    "https://www.linkedin.com/company/priyam-consultancy-services/",
+    "https://www.instagram.com/priyam_consultancy_services/",
+    "https://x.com/services91032",
+    "https://g.co/kgs/rdTYdi6",
+  ],
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${PAGE_URL}#service`,
+  "name": "Shopify Website Development",
+  "serviceType": "Shopify Website Development Services",
+  "url": PAGE_URL,
+  "description": "Priyam Consultancy provides professional Shopify website development services including custom Shopify store setup, ecommerce website design, Shopify theme customization, payment gateway integration, product management and scalable online store solutions across India.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": { "@type": "ImageObject", "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png" },
+  },
+  "areaServed": { "@type": "Country", "name": "India" },
+};
+
+const productSchema = {
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Shopify Website Development",
+  "image": [IMAGE_URL],
+  "description": "Best Shopify website development services in Coimbatore offering Shopify store setup, custom ecommerce website development, Shopify theme customization, payment gateway integration, product management and scalable online store solutions.",
+  "brand": { "@type": "Brand", "name": "Priyam Consultancy Services" },
+  "review": {
+    "@type": "Review",
+    "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" },
+    "author": { "@type": "Person", "name": "Admin" },
+  },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "4718" },
+  "offers": {
+    "@type": "Offer",
+    "url": PAGE_URL,
+    "priceCurrency": "USD",
+    "price": "0.00",
+    "priceValidUntil": "2027-12-31",
+    "itemCondition": "https://schema.org/NewCondition",
+    "availability": "https://schema.org/InStock",
+    "seller": { "@type": "Organization", "name": "Priyam Consultancy Services" },
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqData.map(({ q, a }) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": a },
+  })),
+};
+
+function SEOHead() {
+  return (
+    <Head>
+      {/* ── Primary Meta ── */}
+      <title>{META_TITLE}</title>
+      <meta name="description" content={META_DESC} />
+      <meta name="keywords" content={META_KEYWORDS} />
+      <meta name="robots" content="index, follow" />
+      <link rel="canonical" href={PAGE_URL} />
+
+      {/* ── Open Graph ── */}
+      <meta property="og:type" content="website" />
+      <meta property="og:title" content={META_TITLE} />
+      <meta property="og:description" content={META_DESC} />
+      <meta property="og:url" content={PAGE_URL} />
+      <meta property="og:image" content={IMAGE_URL} />
+      <meta property="og:site_name" content="Priyam Consultancy Services" />
+
+      {/* ── Twitter Card ── */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={META_TITLE} />
+      <meta name="twitter:description" content={META_DESC} />
+      <meta name="twitter:image" content={IMAGE_URL} />
+
+      {/* ── Schema ── */}
+      <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+    </Head>
+  );
+}
 
 export default function PCSWebsite() {
   const [activeOffer, setActiveOffer] = useState(0);
@@ -332,10 +239,32 @@ export default function PCSWebsite() {
   const toggle = (index) => {
     setActive(active === index ? null : index);
   };
+
   return (
     <Layout>
       <>
-      <SEOHead />
+        <SEOHead />
+        <style>{`
+          .pg-wd-link,
+          .pg-wd-link span,
+          .pg-wd-link i {
+            color: #f47c2c !important;
+          }
+          .pg-wd-link {
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: opacity .2s ease;
+          }
+          .pg-wd-link:hover { opacity: .8; text-decoration: none !important; }
+          .pg-offer-intro {
+            max-width: 780px;
+            margin: 35px auto 80px;
+            text-align: center;
+            line-height: 1.7;
+            font-size: 1rem;
+          }
+        `}</style>
+
         {/* SECTION 1: HERO */}
         <section className="wd-hero">
           <div className="wd-hero-bg-radial" />
@@ -345,15 +274,13 @@ export default function PCSWebsite() {
           <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column" }}>
             <div className="badge"><div className="badge-dot" />Shopify Website</div>
             <h1 className="wd-hero-heading">
-              Build a High-Performance
-              <span className="orange lined" style={{ marginLeft: "12px" }}>Shopify</span> Ecommerce Website
-
+              <span className="orange lined">Shopify</span> Development Company for High-Performance Ecommerce Websites
             </h1>
             <p className="wd-hero-sub">
-              Your Shopify store should attract, engage, and convert customers effortlessly. As an experienced Shopify website development company in Coimbatore, we design and develop scalable Shopify ecommerce solutions focused on performance, security, and measurable business growth..
+              A well-structured Shopify website should attract visitors, engage customers, and convert consistently. As an experienced Shopify development company in Coimbatore, we create scalable Shopify ecommerce solutions focused on performance, security, and sustainable business growth.
             </p>
             <div className="wd-hero-actions">
-              <a className="wd-btn-fill" href="/contact-us">Get a Free Quote <span className="wd-btn-arrow">›</span></a>
+              <a className="wd-btn-fill" href="/contact-us">Connect Now <span className="wd-btn-arrow">›</span></a>
             </div>
           </div>
 
@@ -368,16 +295,15 @@ export default function PCSWebsite() {
         </section>
 
         {/* SECTION 2: OUR APPROACH */}
-        <section className="wd-approach" id="approach" style={{background: '#fff'}}>
+        <section className="wd-approach" id="approach" style={{ background: '#fff' }}>
           <div className="wd-ap-inner">
 
             {/* LEFT CONTENT */}
             <div>
               <div className="partners-header1">
-                <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Our Strategy for Shopify Website Development
-                </div>
+                <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Our Strategy for Shopify Website Development</h2>
               </div>
-              <h2 className="wd-ap-heading">Strategic,  <span>Conversion-Driven  </span> Shopify Solutions</h2>
+              <h3 className="wd-ap-heading">Strategic, <span>Conversion-Driven</span> Shopify Solutions</h3>
               <p className="wd-ap-intro">
                 Successful Shopify ecommerce website development requires structured store architecture, smooth navigation, secure checkout systems, and performance-focused design that enhances user experience and business scalability.
               </p>
@@ -386,7 +312,6 @@ export default function PCSWebsite() {
               </p>
               <p className="wd-ap-intro">
                 From Shopify store setup to advanced customization, we build flexible and scalable ecommerce websites aligned with your workflow, operational goals, and digital growth strategy.
-
               </p>
             </div>
 
@@ -450,14 +375,16 @@ export default function PCSWebsite() {
           </div>
         </section>
 
-        {/* SECTION 3: WHAT WE OFFER — ORBIT */}
+        {/* SECTION 3: KEY UNIQUENESS — ORBIT */}
         <section className="pcs-offer-section">
           <div className="pcs-offer-inner">
             <div className="partners-header1" style={{ marginBottom: '20px', textAlign: 'center' }}>
-              <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>
-                Key Uniqueness</h2>
+              <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Key Uniqueness</h2>
             </div>
-            <h3 className="pcs-offer-heading">Why Should You Choose us for <span><i>Shopify Website Design?</i></span></h3>
+            <h3 className="pcs-offer-heading">Why Invest in our <span><i>Strategic Shopify Website Development?</i></span></h3>
+            <p className="pg-offer-intro">
+              We create high-performing Shopify <a className="pg-wd-link" href="/website-design/">website design</a> solutions customized to your products, brand positioning, and customer journey — ensuring strong visual appeal, enhanced user experience, and higher conversion rates.
+            </p>
             <div className="pcs-offer-body">
               <div className="pcs-offer-left">
                 <div className="pcs-orbit-wrap">
@@ -469,7 +396,7 @@ export default function PCSWebsite() {
                   ))}
                   <div className="pcs-orbit-center">
                     <div className="pcs-orbit-center-name">PCS</div>
-                    <div className="pcs-orbit-center-sub">Web Design</div>
+                    <div className="pcs-orbit-center-sub">Shopify</div>
                   </div>
                   {offerData.map((item, i) => (
                     <div key={i} className="pcs-orbit-node" style={{ top: nodePositions[i].top, left: nodePositions[i].left }} onClick={() => handleOfferSelect(i)}>
@@ -482,12 +409,6 @@ export default function PCSWebsite() {
                 </div>
               </div>
               <div className="pcs-offer-right">
-                {activeOffer === -1 && (
-                  <div className="pcs-offer-placeholder">
-                    <div className="pcs-offer-placeholder-icon"><img src="/img/click-pointer.png" alt="click" style={{ width: "44px", height: "44px", objectFit: "contain", opacity: 0.35 }} /></div>
-                    <div className="pcs-offer-placeholder-text">Click any box to view details</div>
-                  </div>
-                )}
                 {offerData.map((item, i) => (
                   <div key={i} className={`pcs-offer-panel${activeOffer === i ? " active" : ""}`}>
                     <div className="pcs-offer-panel-bar"></div>
@@ -511,12 +432,11 @@ export default function PCSWebsite() {
         <section className="pcs-wi5-section">
           <div className="pcs-wi5-inner">
             <div className="pcs-offer-inner">
-              <h2 className="partners-header1" style={{ marginBottom: '10px', textAlign: 'center' }}>
-                <div className="partners-eyebrow" style={{ textAlign: 'center' }}>Our Expertise
-                </div>
-              </h2>
+              <div className="partners-header1" style={{ marginBottom: '10px', textAlign: 'center' }}>
+                <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Our Expertise</h2>
+              </div>
             </div>
-            <h3 className="pcs-wi5-heading">What’s Included in Our  <span><i>Shopify Website</i></span> Development Services?</h3>
+            <h3 className="pcs-wi5-heading">What’s Included in Our <span><i>Shopify Website</i></span> Development Services?</h3>
             <div className="pcs-wi5-tabs">
               {includedData.map((tab, i) => (
                 <div key={i} className={`pcs-wi5-tab${openTab === i ? " open" : ""}`}>
@@ -534,9 +454,6 @@ export default function PCSWebsite() {
                   <div className="pcs-wi5-tab-body">
                     <div className="pcs-wi5-tab-content">
                       <div className="pcs-wi5-tab-desc">{tab.desc}</div>
-                      {/* <div className="pcs-wi5-tab-tags">
-                      {tab.tags.map((t, j) => <span key={j} className={`pcs-wi5-tab-tag ${t.c}`}>{t.t}</span>)}
-                    </div> */}
                     </div>
                     <div className="pcs-wi5-tab-progress"></div>
                   </div>
@@ -552,8 +469,7 @@ export default function PCSWebsite() {
             <div className="pcs-proc-header">
               <div className="pcs-offer-inner">
                 <div className="partners-header1" style={{ marginBottom: '10px', textAlign: 'center' }}>
-                  <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Workflow Process
-                  </h2>
+                  <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Workflow Process</h2>
                 </div>
               </div>
               <h3 className="pcs-proc-title">Our <span><i>Shopify Website</i></span> Development Process</h3>
@@ -567,30 +483,27 @@ export default function PCSWebsite() {
                   </div>
                   <h4 className="pcs-proc-gc-title">{step.title}</h4>
                   <div className="pcs-proc-gc-desc">{step.desc}</div>
-                  {/* <div className="pcs-proc-gc-tags">
-                  {step.tags.map((t, j) => <span key={j}>{t}</span>)}
-                </div> */}
                 </div>
               ))}
             </div>
           </div>
         </section>
- 
-        {/* SECTION 6: WHY */}
+
+        {/* SECTION 6: KEY SERVICE FEATURES */}
         <section className="pcs-fb-section">
           <div className="pcs-fb-inner">
             <div className="pcs-fb-header">
               <div className="pcs-offer-inner">
                 <div className="partners-header1" style={{ marginBottom: '10px', textAlign: 'center' }}>
-                  <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Key Service Features
-                  </h2>
+                  <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Key Service Features</h2>
                 </div>
-              </div>            <h3 className="pcs-fb-title">Features of our <span><i>Shopify Website</i></span> Development Services</h3>
+              </div>
+              <h3 className="pcs-fb-title">Features of Our <span><i>Shopify Website</i></span> Development Services</h3>
             </div>
             <div className="pcs-fb-grid">
               <div className="pcs-fb-vline"></div>
               <div className="pcs-fb-hline"></div>
-              <div className={`pcs-fb-box pcs-fb-box-tl`}>
+              <div className="pcs-fb-box pcs-fb-box-tl">
                 <div className="pcs-fb-icon"><img src={whyData[0].icon} alt={whyData[0].title} style={{ width: "28px", height: "28px", objectFit: "contain" }} /></div>
                 <h4 className="pcs-fb-box-title">{whyData[0].title}</h4>
                 <div className="pcs-fb-box-desc">{whyData[0].desc}</div>
@@ -602,17 +515,17 @@ export default function PCSWebsite() {
                   </div>
                 </div>
               </div>
-              <div className={`pcs-fb-box pcs-fb-box-tr`}>
+              <div className="pcs-fb-box pcs-fb-box-tr">
                 <div className="pcs-fb-icon"><img src={whyData[1].icon} alt={whyData[1].title} style={{ width: "28px", height: "28px", objectFit: "contain" }} /></div>
                 <h4 className="pcs-fb-box-title">{whyData[1].title}</h4>
                 <div className="pcs-fb-box-desc">{whyData[1].desc}</div>
               </div>
-              <div className={`pcs-fb-box pcs-fb-box-bl`}>
+              <div className="pcs-fb-box pcs-fb-box-bl">
                 <div className="pcs-fb-icon"><img src={whyData[2].icon} alt={whyData[2].title} style={{ width: "28px", height: "28px", objectFit: "contain" }} /></div>
                 <h4 className="pcs-fb-box-title">{whyData[2].title}</h4>
                 <div className="pcs-fb-box-desc">{whyData[2].desc}</div>
               </div>
-              <div className={`pcs-fb-box pcs-fb-box-br`}>
+              <div className="pcs-fb-box pcs-fb-box-br">
                 <div className="pcs-fb-icon"><img src={whyData[3].icon} alt={whyData[3].title} style={{ width: "28px", height: "28px", objectFit: "contain" }} /></div>
                 <h4 className="pcs-fb-box-title">{whyData[3].title}</h4>
                 <div className="pcs-fb-box-desc">{whyData[3].desc}</div>
@@ -621,10 +534,10 @@ export default function PCSWebsite() {
           </div>
         </section>
 
-        {/* faq section */}
+        {/* SECTION 7: FAQ */}
         <section className="faq-section" style={{ padding: '80px 0 0' }}>
           <div className="partners-header2" style={{ textAlign: 'center', marginTop: '20px' }}>
-            <h2 className="partners-eyebrow" >Frequently Asked Questions</h2>
+            <h2 className="partners-eyebrow">Frequently Asked Questions</h2>
           </div>
           <div className="container">
             {/* TITLE */}
@@ -671,9 +584,8 @@ export default function PCSWebsite() {
           </div>
         </section>
 
-       {/* blog section */}
+        {/* blog section */}
         <BlogSection />
-
 
         {/* cta section */}
         <CTASection />

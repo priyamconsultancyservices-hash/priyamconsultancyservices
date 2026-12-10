@@ -8,222 +8,137 @@ import Head from '@docusaurus/Head';
 
 
 
+const linkStyle = { color: "#ed8337", textDecoration: "none" };
+
 function SEOHead() {
   const pageUrl = "https://www.priyamconsultancy.com/static-website-development/";
   const imageUrl = "https://www.priyamconsultancy.com/img/static-website.png";
+  const metaTitle = "Static Website Development in Coimbatore | Priyam Consultancy";
+  const metaDescription = "Priyam consultancy services offers static website development in Coimbatore starting at ₹7,500. Get SEO-friendly websites tailored for startups & growing businesses.";
+  const metaKeywords = "Static Website Development Company in Coimbatore, Static Website Development Services, Static website design, Static website, business website";
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@id": "https://www.priyamconsultancy.com/", "name": "Home" } },
+      { "@type": "ListItem", "position": 2, "item": { "@id": pageUrl, "name": "static-website-development" } }
+    ]
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
+    "contactPoint": [
+      { "@type": "ContactPoint", "telephone": "+91 96774 44048", "contactType": "customer support" }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61577125709962",
+      "https://www.linkedin.com/company/priyam-consultancy-services/",
+      "https://www.instagram.com/priyam_consultancy_services/",
+      "https://x.com/services91032",
+      "https://g.co/kgs/rdTYdi6"
+    ]
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.priyamconsultancy.com/static-website-development/#service",
+    "name": "Static Website Development",
+    "serviceType": "Static Website Development Services",
+    "url": pageUrl,
+    "description": "Priyam Consultancy provides professional static website development services including fast-loading static websites, business landing pages, brochure websites, SEO-friendly HTML websites and lightweight web solutions for businesses across India.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Priyam Consultancy Services",
+      "url": "https://www.priyamconsultancy.com/",
+      "logo": { "@type": "ImageObject", "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png" }
+    },
+    "areaServed": { "@type": "Country", "name": "India" }
+  };
+
+  const productSchema = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "static-website-development",
+    "image": [imageUrl],
+    "description": "Best static website development services in Coimbatore offering responsive static websites, business websites, corporate web pages, fast-loading website solutions, SEO-friendly website development and professional web design services.",
+    "brand": { "@type": "Brand", "name": "Priyam Consultancy Services" },
+    "review": {
+      "@type": "Review",
+      "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" },
+      "author": { "@type": "Person", "name": "Admin" }
+    },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "4689" },
+    "offers": {
+      "@type": "Offer",
+      "url": pageUrl,
+      "priceCurrency": "USD",
+      "price": "00.00",
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/UsedCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "priyamconsultancy.com" }
+    }
+  };
+
+  // FAQ schema is built from faqData so the page and the schema always match
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.cta ? `${item.a} Contact us: ${item.cta.href}` : item.a
+      }
+    }))
+  };
 
   return (
     <Head>
       {/* ── Primary Meta ── */}
-      <title>Static Website Development in Coimbatore | Priyam Consultancy </title>
-      <meta name="description" content="Need an affordable business website? Professional static website development in Coimbatore with custom designs that turn visitors into enquiries. Get a quote! " />
-      <meta name="keywords" content="Static Website Development Company in Coimbatore, Static Website Development Services, Static website design, Static website, business website" />
-      <link rel="canonical" href="https://www.priyamconsultancy.com/static-website-development/" />
+      <title>{metaTitle}</title>
+      <meta name="description" content={metaDescription} />
+      <meta name="keywords" content={metaKeywords} />
+      <link rel="canonical" href={pageUrl} />
       <meta name="robots" content="index, follow" />
 
       {/* ── Open Graph ── */}
       <meta property="og:type" content="website" />
-      <meta property="og:title" content="Static Website Development in Coimbatore | Priyam Consultancy " />
-      <meta property="og:description" content="Need an affordable business website? Professional static website development in Coimbatore with custom designs that turn visitors into enquiries. Get a quote! " />
-      <meta property="og:url" content="https://www.priyamconsultancy.com/static-website-development/" />
+      <meta property="og:title" content={metaTitle} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:url" content={pageUrl} />
       <meta property="og:image" content={imageUrl} />
       <meta property="og:site_name" content="PCS Business Solution" />
 
       {/* ── Twitter Card ── */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Static Website Development in Coimbatore | Priyam Consultancy " />
-      <meta name="twitter:description" content="Need an affordable business website? Professional static website development in Coimbatore with custom designs that turn visitors into enquiries. Get a quote! " />
+      <meta name="twitter:title" content={metaTitle} />
+      <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={imageUrl} />
 
-      {/* ── Breadcrumb List Schema ── */}
-      <script type="application/ld+json">{`
-    {
- "@context":"https://schema.org",
- "@type":"BreadcrumbList",
- "itemListElement":[
-   {
-     "@type":"ListItem",
-     "position":1,
-     "item":{
-       "@id":"https://www.priyamconsultancy.com/",
-       "name":"Home"
-     }
-   },
-   {
-     "@type":"ListItem",
-     "position":2,
-     "item":{
-       "@id":"https://www.priyamconsultancy.com/static-website-development/",
-       "name":"static-website-development"
-     }
-   }
- ]
-}
-
-      `}</script>
-
-      {/* ── Organization Schema ── */}
-      <script type="application/ld+json">{`
-    {
- "@context": "https://schema.org",
- "@type": "Organization",
- "name": "Priyam Consultancy Services",
- "url": "https://www.priyamconsultancy.com/",
- "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
- "contactPoint": [
-   {
-     "@type": "ContactPoint",
-     "telephone": "+91 96774 44048",
-     "contactType": "customer support"
-   }
- ],
- "sameAs": [
-   "https://www.facebook.com/profile.php?id=61577125709962",
-   "https://www.linkedin.com/company/priyam-consultancy-services/",
-   "https://www.instagram.com/priyam_consultancy_services/",
-   "https://x.com/services91032",
-   "https://g.co/kgs/rdTYdi6"
- ]
-}
-
-      `}</script>
-
-      {/* ── Service Schema ── */}
-      <script type="application/ld+json">{`
-    {
-  "@context":"https://schema.org",
-  "@type":"Service",
-  "@id":"https://www.priyamconsultancy.com/static-website-development/#service",
-  "name":"Static Website Development",
-  "serviceType":"Static Website Development Services",
-  "url":"https://www.priyamconsultancy.com/static-website-development/",
-  "description":"Priyam Consultancy provides professional static website development services including fast-loading static websites, business landing pages, brochure websites, SEO-friendly HTML websites and lightweight web solutions for businesses across India.",
-  "provider":{
-    "@type":"Organization",
-    "name":"Priyam Consultancy Services",
-    "url":"https://www.priyamconsultancy.com/",
-    "logo":{
-      "@type":"ImageObject",
-      "url":"https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-    }
-  },
-  "areaServed":{
-    "@type":"Country",
-    "name":"India"
-  }
-}
-
-      `}</script>
-
-      {/* ── Product Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
-      {
-"@context": "https://schema.org/",
-"@type": "Product",
-"name": "static-website-development",
-"image": ["https://www.priyamconsultancy.com/img/static-website.png"],
-"description": "Best static website development services in Coimbatore offering responsive static websites, business websites, corporate web pages, fast-loading website solutions, SEO-friendly website development and professional web design services.",
-"brand": {
-"@type": "Brand",
-"name": "Priyam Consultancy Services"
-},
-"review": {
-"@type": "Review",
-"reviewRating": {
-"@type": "Rating",
-"ratingValue": "4.9",
-"bestRating": "5",
-"worstRating": "1"
-},
-"author": {
-"@type": "Person",
-"name": "Admin"
-}
-},
-"aggregateRating": {
-"@type": "AggregateRating",
-"ratingValue": "4.9",
-"reviewCount": "4689"
-},
-"offers": {
-"@type": "Offer",
-"url": "https://www.priyamconsultancy.com/static-website-development/",
-"priceCurrency": "USD",
-"price": "00.00",
-"priceValidUntil": "2026-12-31",
-"itemCondition": "https://schema.org/UsedCondition",
-"availability": "https://schema.org/InStock",
-"seller": {
-"@type": "Organization",
-"name": "priyamconsultancy.com"
-}
-}
-}
-
-      `}</script>
-
-      {/* ── FAQ Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
-  { 
-  "@context": "https://schema.org", 
-  "@type": "FAQPage", 
-  "mainEntity": [{ 
-    "@type": "Question", 
-    "name": "What is a static website?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, we can help with hosting and deployment for your static website. We make sure the website is properly uploaded, configured, and launched smoothly so it works correctly from day one." 
-    } 
-  },{ 
-    "@type": "Question", 
-    "name": "Do you handle hosting and deployment?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes. We build responsive websites that work smoothly on all devices and follow SEO best practices such as clean structure, optimized content, and fast performance." 
-    }
-  },{ 
-    "@type": "Question", 
-    "name": "Are static websites good for SEO?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, static websites are generally good for SEO because they load quickly, have clean code, and are easy for search engines to crawl. With proper optimization, they can support strong search visibility." 
-    } 
-  },{ 
-    "@type": "Question", 
-    "name": "What are the benefits of a static website for my business?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "A static website offers fast performance, strong security, low maintenance, and a professional online presence. It is a practical choice for businesses that want a simple website with dependable performance." 
-    } 
- },{ 
-    "@type": "Question", 
-    "name": "Can you customize a static website to match my brand?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, we can customize the design, colors, layout, and content to match your brand identity. The website will be tailored to reflect your business style and goals." 
-    } 
- },{ 
-    "@type": "Question", 
-    "name": "Do you provide support after launch?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, we provide support after launch to help with updates, fixes, and any technical assistance you may need. This helps keep your website running smoothly over time.
-" 
-    } 
-    }] 
-}
-
-      `}</script>
+      {/* ── Schema ── */}
+      <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
     </Head>
   );
 }
 
 const offerData = [
-  { emoji: "/img/icon/static-website-cost.webp", label: "Cost-Effective", title: "Cost-Effective Development", desc: "Static websites are one of the most budget-friendly web development solutions available for businesses of all sizes. At PCS, we deliver high-quality static websites that require minimal infrastructure, reduce ongoing maintenance costs, and provide exceptional value.", tags: ["Affordable", "Efficient", "Scalable", "Valuable"] },
+  { emoji: "/img/icon/static-website-customization.webp", label: "Customized", title: "Customized Static Website Solutions", desc: "Every business has its own identity, goals, and audience. That's why PCS delivers tailor-made static website development solutions designed specifically around your brand requirements. We understand your business objectives and create a website that not only reflects your brand personality but also differentiates you from competitors.", tags: ["Tailored", "Strategic", "Branded", "Unique"] },
   { emoji: "/img/icon/static-website-experience.webp", label: "Experience", title: "Seamless User Experience", desc: "User experience plays a critical role in engagement and conversions. Our team focuses on clean layouts, structured content, and intuitive navigation to ensure visitors can easily find what they're looking for. A smooth browsing experience encourages users to stay longer and take action.", tags: ["Intuitive", "Smooth", "Structured", "Engaging"] },
   { emoji: "/img/icon/static-website-security.webp", label: " Security", title: "Enhanced Security & Stability", desc: "Static websites have no database or server-side scripts, significantly reducing security vulnerabilities. PCS builds static websites using secure frameworks and coding standards that protect your business online, ensuring stability, reliability, and peace of mind for the long term.", tags: ["Secure", "Stable", "Reliable", "Protected"] },
-  { emoji: "/img/icon/static-website-customization.webp", label: "Customized", title: "Customized Static Website Solutions", desc: "Every business has its own identity, goals, and audience. That's why PCS delivers tailor-made static website development solutions designed specifically around your brand requirements. We understand your business objectives and create a website that not only reflects your brand personality but also differentiates you from competitors.", tags: ["Tailored", "Strategic", "Branded", "Unique"] },
-  { emoji: "/img/icon/static-website-delivery.webp", label: " Delivery", title: "On-Time Delivery", desc: "We value your time and business commitments. PCS follows a structured development process with clearly defined timelines to ensure timely project completion. Our efficient workflow ensures your static website is delivered on schedule without compromising on quality or performance.", tags: ["Timely", "Consistent", "Reliable", "Professional"] },
+  { emoji: "/img/icon/static-website-cost.webp", label: "Cost-Effective", title: "Cost-Effective Development", desc: "Static websites are one of the most budget-friendly web development solutions available for businesses of all sizes. At PCS, we deliver high-quality static websites that require minimal infrastructure, reduce ongoing maintenance costs, improve loading performance, and provide exceptional long-term value.", tags: ["Affordable", "Efficient", "Scalable", "Valuable"] },
+  { emoji: "/img/icon/static-website-delivery.webp", label: " Delivery", title: "On-Time Delivery", desc: "We respect your time and business priorities. PCS follows a structured development process with clearly defined timelines, ensuring your static website is delivered on schedule while maintaining high standards of quality, performance, reliability, and professional execution across every project phase.", tags: ["Timely", "Consistent", "Reliable", "Professional"] },
 ];
 
 const nodePositions = [
@@ -237,9 +152,9 @@ const nodePositions = [
 const connectorAngles = [-90, -18, 54, 126, 198];
 
 const includedData = [
-  { num: "01", icon: "/img/icon/static-website-custom-design.webp", title: "Custom UI/UX Design", desc: "We craft visually engaging and brand-aligned static websites tailored to your business goals. From layout structure to typography and color systems, every element is thoughtfully developed to enhance visual appeal and user experience.", tags: [{ t: "UI Design", c: "t-orange" }, { t: "UX Strategy", c: "t-blue" }, { t: "Brand Alignment", c: "t-orange" }, { t: "Typography", c: "t-blue" }] },
-  { num: "02", icon: "/img/icon/static-website-planning.webp", title: "Structured Content Layout", desc: "Great development supports great content. We organize and structure your website content for clarity, readability, and flow — ensuring visitors can easily navigate and understand your message", tags: [{ t: "Content Hierarchy", c: "t-orange" }, { t: "Info Architecture", c: "t-blue" }, { t: "CTA Placement", c: "t-orange" }, { t: "Navigation Flow", c: "t-blue" }] },
-  { num: "03", icon: "/img/icon/static-website-mobile-responsive.webp", title: "Responsive Design Experience", desc: "Our static websites are fully responsive, adapting seamlessly across mobiles, tablets, and desktops. This ensures consistent branding, smooth browsing, and a visually polished experience on every device.", tags: [{ t: "Mobile-First", c: "t-orange" }, { t: "Cross-Device", c: "t-blue" }, { t: "Fluid Layouts", c: "t-orange" }, { t: "Touch UX", c: "t-blue" }] },
+  { num: "01", icon: "/img/icon/static-website-custom-design.webp", title: "Custom Design & Development", desc: "We craft visually engaging and brand-aligned static websites tailored to your business goals. From layout structure to typography and color systems, every element is thoughtfully developed to enhance visual appeal and user experience.", tags: [{ t: "UI Design", c: "t-orange" }, { t: "UX Strategy", c: "t-blue" }, { t: "Brand Alignment", c: "t-orange" }, { t: "Typography", c: "t-blue" }] },
+  { num: "02", icon: "/img/icon/static-website-planning.webp", title: "Structured Content Layout", desc: "Great development supports great content. We organize and structure your website content for clarity, readability, and flow — ensuring visitors can easily navigate and understand your message.", tags: [{ t: "Content Hierarchy", c: "t-orange" }, { t: "Info Architecture", c: "t-blue" }, { t: "CTA Placement", c: "t-orange" }, { t: "Navigation Flow", c: "t-blue" }] },
+  { num: "03", icon: "/img/icon/static-website-mobile-responsive.webp", title: "Responsive Development", desc: "Our static websites are fully responsive, adapting seamlessly across mobiles, tablets, and desktops. This ensures consistent branding, smooth browsing, and a visually polished experience on every device.", tags: [{ t: "Mobile-First", c: "t-orange" }, { t: "Cross-Device", c: "t-blue" }, { t: "Fluid Layouts", c: "t-orange" }, { t: "Touch UX", c: "t-blue" }] },
   { num: "04", icon: "/img/icon/static-website-branding.webp", title: "Visual Branding Consistency", desc: "Consistency is the foundation of a strong brand. We apply your colors, fonts, imagery, and iconography uniformly across every page of your static website — enhancing brand recognition, communicating reliability, and delivering a cohesive digital presence that sets your business apart.", tags: [{ t: "Brand Guidelines", c: "t-orange" }, { t: "Colour System", c: "t-blue" }, { t: "Visual Identity", c: "t-orange" }, { t: "Brand Voice", c: "t-blue" }] },
   {
     num: "05", icon: "/img/icon/static-website-performance.webp", title: "Performance & Engagement Optimization", desc: "Our development approach focuses on engagement. With clear calls-to-action, intuitive layouts, and strategic section placement, we create static websites that not only look impressive but encourage meaningful interaction.", tags: [{ t: "Page Speed", c: "t-orange" }, { t: "Core Web Vitals", c: "t-blue" }, { t: "SEO Architecture", c: "t-orange" }, {
@@ -261,19 +176,26 @@ const processSteps = [
 
 const whyData = [
   { cls: "pcs-fb-box-tl", icon: "/img/icon/static-website-strategy.webp", title: "Intuitive & User-Focused Experience", desc: "Every static website is designed with the end user in mind. Clear structure, smooth navigation, and organized layouts create an engaging browsing experience that encourages visitors to explore and interact confidently." },
-  { cls: "pcs-fb-box-tr", icon: "/img/icon/static-website-seo.webp", title: "SEO-Optimized Structure", desc: "Search-friendly development practices are implemented from the foundation stage. Clean coding standards, optimized content placement, and responsive frameworks improve online visibility and strengthen overall search engine performance." },
+  { cls: "pcs-fb-box-tr", icon: "/img/icon/static-website-seo.webp", title: "SEO-Optimized Structure", desc: (<>Search-friendly practices are built in from the foundation stage, following the principles in <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer" style={linkStyle}>Google’s SEO Starter Guide</a>. Clean coding standards, optimized content placement, and responsive frameworks improve online visibility and search engine performance.</>) },
   { cls: "pcs-fb-box-bl", icon: "/img/icon/static-website-email.webp", title: "Professional Email Integration", desc: "Seamless email integration connects contact forms, inquiry submissions, and automated responses directly to your business email system. This ensures every lead is captured, managed efficiently, and responded to without delays." },
   { cls: "pcs-fb-box-br", icon: "/img/icon/static-website-whatsapp.webp", title: "WhatsApp Business Integration", desc: "Direct WhatsApp integration enables instant communication between visitors and your business. With a single click, users can initiate conversations, improving engagement, accelerating responses, and enhancing customer trust." },
 ];
 
 const faqData = [
-  { q: "What is a static website?", a: "A static website is built with fixed HTML, CSS, and JavaScript files that show the same content to every visitor. It is fast, secure, and ideal for businesses that want a simple and reliable online presence." },
-  { q: "Do you handle hosting and deployment?", a: "Yes, we can help with hosting and deployment for your static website. We make sure the website is properly uploaded, configured, and launched smoothly so it works correctly from day one." },
-  { q: " Do you provide support after launch?", a: "Yes, we provide support after launch to help with updates, fixes, and any technical assistance you may need. This helps keep your website running smoothly over time." },
-  { q: "Can you customize a static website to match my brand?", a: "Yes, we can customize the design, colors, layout, and content to match your brand identity. The website will be tailored to reflect your business style and goals." },
-  { q: "What are the benefits of a static website for my business?", a: "A static website offers fast performance, strong security, low maintenance, and a professional online presence. It is a practical choice for businesses that want a simple website with dependable performance." },
-  { q: "Are static websites good for SEO?", a: "Yes, static websites are generally good for SEO because they load quickly, have clean code, and are easy for search engines to crawl. With proper optimization, they can support strong search visibility." },
+  { q: "What is a static website?", a: "A static website is built using fixed HTML, CSS, and JavaScript files that deliver the same content to every visitor without relying on databases or server-side processing. Static websites are known for their fast loading speed, strong security, low maintenance, and cost-effectiveness \u2014 making them an ideal choice for businesses looking for a reliable and high-performing online presence." },
+  { q: "Do you handle hosting and deployment?", a: "Yes. As a full-service static website development company in Coimbatore, we provide complete hosting and deployment support. Our team handles everything from selecting the right hosting environment to configuring, uploading, and launching your website, ensuring error-free deployment and optimal performance from day one." },
+  { q: "How long does it take to build a static site?", a: "The timeline for building a static website depends on the number of pages, design complexity, and content requirements. On average, a standard static website takes 1\u20133 weeks to complete, covering planning, design, development, testing, and final launch. Larger or more customized projects may take slightly longer based on scope." },
+  { q: "How to develop a static website?", a: "Static website development involves a structured process \u2014 starting with requirement gathering and wireframing, followed by UI design, HTML/CSS/JavaScript development, responsive optimization, cross-browser testing, and final deployment. At PCS, we manage the entire process professionally, ensuring your static website is clean, fast, and fully aligned with your brand and business goals." },
+  { q: "What is the role of static website development?", a: "Static website development plays a key role in establishing a strong, fast, and secure digital presence for businesses. It serves as the foundation of your online identity \u2014 communicating your brand, showcasing your services, attracting potential customers, and supporting your overall digital marketing and SEO strategy with a reliable, high-performance web presence." },
+  { q: "Are static websites good for SEO?", a: "Yes. Static websites are highly SEO-friendly thanks to fast load speed, clean code structure, and easy crawlability. With proper on-page optimization, they can rank effectively and drive consistent organic traffic. Ready to get started?", cta: {"text": "Contact us.", "href": "https://www.priyamconsultancy.com/contact-us/"} },
 ];
+
+const renderFaqAnswer = (item) => (
+  <>
+    {item.a}
+    {item.cta && <> <a href={item.cta.href} style={linkStyle}>{item.cta.text}</a></>}
+  </>
+);
 
 export default function PCSWebsite() {
   const [activeOffer, setActiveOffer] = useState(0);
@@ -346,7 +268,7 @@ export default function PCSWebsite() {
 
           {/* LEFT */}
           <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column" }}>
-            <div className="badge"><div className="badge-dot" />static Websites</div>
+            <div className="badge"><div className="badge-dot" />Static Website</div>
             <h1 className="wd-hero-heading">
               Fast and secure Static
               <span className="orange lined"> Websites built </span>  to Scale up Performance
@@ -354,7 +276,7 @@ export default function PCSWebsite() {
             </h1>
             <p className="wd-hero-sub">
 
-              As a leading static website development company in Coimbatore, we deliver lightning-fast, secure, and scalable static websites built to strengthen your brand presence, attract the right audience, and support sustainable business growth through superior performance, SEO visibility, and seamless user experience.
+              As a leading <a href="https://www.priyamconsultancy.com/landing-page/website-development-company-in-coimbatore/" style={linkStyle}>static website development company in Coimbatore</a>, we deliver lightning-fast, secure, and scalable static websites built to strengthen your brand presence, attract the right audience, and support sustainable business growth through superior performance, SEO visibility, and seamless user experience.
 
             </p>
             <div className="wd-hero-actions">
@@ -379,9 +301,9 @@ export default function PCSWebsite() {
             {/* LEFT CONTENT */}
             <div>
               <div className="partners-header1">
-                <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Strategy for Static Website Development </div>
+                <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Strategy for Static Website Development</h2>
               </div>
-              <h2 className="wd-ap-heading">Fast, Clean &  <span>Conversion-Focused </span> Static Website Development</h2>
+              <h3 className="wd-ap-heading">Fast, Clean &  <span>Conversion-Focused </span> Static Website Development</h3>
               <p className="wd-ap-intro">
                 Your website creates the first impression of your business online. As an experienced static website development company, we build fast, secure, and strategically structured websites aligned with your business goals.
               </p>
@@ -389,7 +311,7 @@ export default function PCSWebsite() {
                 Every element, from layout design to code structure, is developed with a focus on SEO performance, user engagement, and seamless browsing experience across all devices and screen sizes.
               </p>
               <p className="wd-ap-intro">
-                As a trusted static website development company , we create modern and responsive static websites that combine visual appeal, performance, and functionality to strengthen your digital presence and business credibility.
+                As a trusted static website development company in Coimbatore, we create modern, responsive static websites that combine visual appeal, performance, and functionality. The result is a business website that strengthens your digital presence and credibility.
 
               </p>
             </div>
@@ -459,7 +381,7 @@ export default function PCSWebsite() {
             <div className="partners-header1" style={{ marginBottom: '20px', textAlign: 'center' }}>
               <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Key Uniqueness</h2>
             </div>
-            <h3 className="pcs-offer-heading">Why Should You Choose for<span><i> Static Website Development?</i></span></h3>
+            <h3 className="pcs-offer-heading">Why Should You Choose Us for <span><i>Static Website Development?</i></span></h3>
             <div className="pcs-offer-body">
               <div className="pcs-offer-left">
                 <div className="pcs-orbit-wrap">
@@ -645,7 +567,7 @@ export default function PCSWebsite() {
                     </div>
                     {active === i && (
                       <div className="faq-answer">
-                        {item.a}
+                        {renderFaqAnswer(item)}
                       </div>
                     )}
                   </div>
@@ -662,7 +584,7 @@ export default function PCSWebsite() {
                     </div>
                     {active === i + 3 && (
                       <div className="faq-answer">
-                        {item.a}
+                        {renderFaqAnswer(item)}
                       </div>
                     )}
                   </div>

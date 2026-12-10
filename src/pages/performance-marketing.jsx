@@ -24,36 +24,35 @@ function useInView(threshold = 0.1) {
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 const PPC_SERVICES = [
-  { num: "01", icon: <img src="/img/icon/svc-google-search-ads.webp" alt="Google Search Ads" width="28" height="28" />, subtitle: "Google Search Ads ", title: "Google Search Ads", desc: "Be present when your customers are searching. Our Search Engine Marketing specialists run high-converting Google Search Ads that target the right keywords, ensuring your business shows up exactly where and when it matters. Whether it's PPC for local leads or national reach, we make every search count." },
+  { num: "01", icon: <img src="/img/icon/svc-google-search-ads.webp" alt="Google Search Ads" width="28" height="28" />, subtitle: "Google Search Ads ", title: "Google Search Ads", desc: "Be present when your customers are searching. Our Search Engine Marketing specialists run high-converting Google Search Ads that target the right keywords, ensuring your business shows up exactly where and when it matters. Whether it's Performance marketing for local leads or national reach, we make every search count." },
   { num: "02", icon: <img src="/img/icon/svc-display-advertising.webp" alt="Display Advertising" width="28" height="28" />, subtitle: "Display Advertising ", title: "Display Advertising ", desc: "Get noticed beyond search. Our visually engaging display ads reach users across millions of websites, boosting brand awareness and driving traffic — a core part of any strong performance marketing strategy." },
   { num: "03", icon: <img src="/img/icon/svc-youtube-video-ads.webp" alt="YouTube Video Ads" width="28" height="28" />, subtitle: "YouTube Video Ads ", title: "YouTube Video Ads ", desc: "Tell your brand story through video. We create and manage YouTube ads that capture attention, build trust, and drive action — perfect for both branding and conversions within your broader pay per click in digital marketing strategy." },
-  { num: "04", icon: <img src="/img/icon/svc-meta-ads.webp" alt="Meta Ads Facebook and Instagram" width="28" height="28" />, subtitle: "Social Advertising", title: "Meta Ads (Facebook & Instagram) ", desc: "Connect with your audience on the platforms they love. Our Meta ads management, Facebook ads management, and Instagram ads management services drive traffic, leads, and sales through targeted creatives and optimized campaign strategies. As a specialist social media advertising service, we make every rupee of your social budget work harder." },
-  { num: "05", icon: <img src="/img/icon/svc-linkedin-ads.webp" alt="LinkedIn Ads Management" width="28" height="28" />, subtitle: "LinkedIn Ads ", title: "LinkedIn Ads Management ", desc: "Reach decision-makers in any industry. Our LinkedIn Ads management campaigns are tailored for B2B growth, generating high-quality leads through precise targeting and impactful messaging — ideal for companies selling to professionals and enterprises." },
-  { num: "06", icon: <img src="/img/icon/svc-whatsapp-marketing.webp" alt="WhatsApp Marketing" width="28" height="28" />, subtitle: "WhatsApp Marketing ", title: "WhatsApp Marketing ", desc: "As a dedicated WhatsApp Marketing agency, we run structured, scalable WhatsApp marketing campaigns — from strategy and API setup to bulk outreach and re-engagement. Verified, compliant, and built to deliver real business results. " },
+  { num: "04", icon: <img src="/img/icon/svc-meta-ads.webp" alt="Meta Ads Facebook and Instagram" width="28" height="28" />, subtitle: "Social Advertising", title: "Meta Ads (Facebook & Instagram) ", desc: "Connect with your audience on the platforms they love. Our Meta ads management, Facebook ads management, and Instagram ads management services drive traffic, leads, and sales through targeted creatives and optimized campaign strategies. As a specialist performance marketing company, we make every rupee of your social budget work harder." },
+  { num: "05", icon: <img src="/img/icon/svc-linkedin-ads.webp" alt="LinkedIn and WhatsApp Ads" width="28" height="28" />, subtitle: "LinkedIn & WhatsApp Ads ", title: "LinkedIn & WhatsApp Ads", desc: "Connect with business owners, decision-makers, and industry professionals through targeted LinkedIn advertising campaigns. We help B2B businesses generate relevant leads using professional audience targeting, campaign planning, and compelling ad creatives." },
+  { num: "06", icon: <img src="/img/icon/svc-whatsapp-marketing.webp" alt="Marketplace Advertising" width="28" height="28" />, subtitle: "Marketplace Advertising ", title: "Marketplace Advertising ", desc: "Reach high-intent shoppers and improve product visibility across leading online marketplaces. Our marketplace advertising solutions help businesses promote products through sponsored listings, search placements and platform-specific ad campaigns across Amazon, Flipkart, Meesho and Blinkit." },
 ];
 
 const PROCESS_STEPS = [
   { step: "01", title: "Discover", phase: "Phase 1 — Discover", desc: "Before we launch any ads, we take time to deeply understand your business model, target audience, market positioning, and revenue goals. Our performance marketing team connects with key stakeholders to identify your customer journey, core services, unique selling points, and campaign objectives — ensuring every campaign is aligned with real business needs, customer expectations, and measurable growth outcomes.", bullets: [] },
-  { step: "02", title: "Research & Analyze", phase: "Phase 2 — Research & Analyze ", desc: "We conduct thorough competitor research, analyze your industry landscape, review historical ad performance where available, and identify high-intent keywords and audience segments. From ideal customer profiles and buying behavior to seasonality trends and platform opportunities, we gather every critical insight needed to maximize ROI from day one — a fundamental part of any serious and scalable PPC strategy.", bullets: [] },
+  { step: "02", title: "Research & Analyze", phase: "Phase 2 — Research & Analyze ", desc: "We conduct thorough competitor research, analyze your industry landscape, review historical ad performance where available, and identify high-intent keywords and audience segments. From ideal customer profiles and buying behavior to seasonality trends and platform opportunities, we gather every critical insight needed to maximize ROI from day one — a fundamental part of any serious and scalable Performance marketing.", bullets: [] },
   { step: "03", title: "Strategize", phase: "Phase 3 — Strategize ", desc: "With insights in hand, we craft a custom performance marketing strategy tailored to your business goals and audience behavior. We carefully choose the right platforms across Search Engine Marketing, Meta ads management, LinkedIn Ads management, and more. From campaign structuring and compelling ad creatives to conversion-optimized landing pages, every element is designed to ensure your pay per click ads generate meaningful engagement, qualified leads, and real business results.", bullets: [] },
   { step: "04", title: "Launch & Optimize", phase: "Phase 4 — Launch & Optimize ", desc: "Once campaigns are live, we continuously monitor performance metrics and optimize campaigns in real time for maximum efficiency. We A/B test ad variations, adjust bidding strategies, refine audience targeting, and pause underperforming segments to improve results consistently. Our goal across every pay per click campaign is simple: reduce unnecessary ad spend, increase conversion efficiency, improve lead quality, and scale strategies that deliver measurable performance.", bullets: [] },
   { step: "05", title: "Report & Evolve", phase: "Phase 5 — Report & Evolve ", desc: "We provide clear, transparent, and easy-to-understand reports highlighting what’s performing well, what requires improvement, and how campaigns are progressing over time. Alongside detailed monthly reviews, our team proactively updates strategies based on new market trends, platform algorithm changes, audience behavior, and evolving business priorities — ensuring your performance marketing services remain competitive, scalable, and consistently effective as your business continues to grow.", bullets: [] },
 ];
 
 const HOW_WE_WORK = [
-  { icon: <img src="/img/icon/hww-strategic-plannings.webp" alt="Strategic Planning" width="30" height="30" />, title: "Strategic Planning ", desc: "Every successful pay per click in digital marketing campaign starts with a clear strategy. We take time to understand your goals, audience, and market — crafting a data-driven roadmap tailored to your business needs." },
+  { icon: <img src="/img/icon/hww-strategic-plannings.webp" alt="Strategic Planning" width="30" height="30" />, title: "Strategic Planning ", desc: "Every successful performance marketing in a digital marketing campaign starts with a clear strategy. We take time to understand your goals, audience, and market — crafting a data-driven roadmap tailored to your business needs." },
   { icon: <img src="/img/icon/hww-defined-roles.webp" alt="Defined Roles and Collaboration" width="30" height="30" />, title: "Defined Roles & Collaboration ", desc: "We believe great outcomes come from clear responsibilities and strong collaboration. Each team member is aligned with specific roles, ensuring smooth execution and full accountability across every performance marketing engagement." },
-  { icon: <img src="/img/icon/hww-testing-delivery.webp" alt="Thorough Testing and On-Time Delivery" width="30" height="30" />, title: "Thorough Testing & On-Time Delivery ", desc: "Before any campaign goes live, it goes through rigorous quality checks — reviewing every detail for functionality, accuracy, and performance. As a results-driven performance marketing company, we deliver only when everything is right." },
+  { icon: <img src="/img/icon/hww-testing-delivery.webp" alt="Thorough Testing and On-Time Delivery" width="30" height="30" />, title: "Thorough Testing & On-Time Delivery ", desc: "Every campaign undergoes quality checks before launch, covering audience targeting, creative assets, landing pages, tracking configurations, and campaign settings. As a results-driven performance marketing company, we focus on timely execution, continuous testing, and consistent campaign improvements." },
 ];
 
 const faqData = [
-  { q: "What is performance marketing and how does it help my business?", a: " Performance marketing is a results-driven digital marketing approach where campaigns are optimized based on measurable actions like leads, clicks, sales, or conversions. It helps businesses improve visibility, attract targeted audiences, generate qualified leads, and maximize return on advertising investment effectively." },
-  { q: "How much budget do I need to start a PPC campaign?", a: " PPC campaign budgets depend on your industry, competition, business goals, and target audience. We create customized strategies suitable for both small and large businesses, ensuring your budget is allocated efficiently to maximize reach, lead generation, and overall campaign performance." },
-  { q: "Which platforms do you run PPC ads on?", a: " We run PPC campaigns across multiple platforms including Google Ads, Meta Ads (Facebook and Instagram), LinkedIn Ads, YouTube Ads, and other relevant advertising networks. Platform selection depends on your business objectives, audience behavior, and the type of conversions you want to achieve." },
-  { q: "Is performance marketing suitable for small businesses?", a: "Yes, performance marketing is highly suitable for small businesses because it focuses on measurable outcomes and controlled spending. It allows businesses to target specific audiences, track campaign performance in real time, optimize budgets efficiently, and generate qualified leads without unnecessary advertising expenses." },
-  { q: "How is performance marketing different from regular digital marketing?", a: " Regular digital marketing focuses broadly on brand visibility and online presence, while performance marketing is centered around measurable actions like leads, conversions, and sales. Every campaign is continuously optimized using data and analytics to improve ROI and deliver trackable business outcomes." },
-  { q: "Do you create the ad content and landing pages too?", a: "Yes, we provide complete campaign support including ad creatives, copywriting, landing page development, audience targeting, and conversion optimization. Our approach ensures that both the advertisements and landing pages work together effectively to improve engagement, lead quality, and campaign performance." },
-
+  { q: "What is performance marketing and how does it help my business?", a: "Performance marketing is a digital advertising approach focused on measurable actions such as clicks, leads, enquiries, and sales. It helps businesses reach relevant audiences, track advertising performance, manage budgets effectively, and improve marketing returns through continuous optimization." },
+  { q: "Which advertising platforms does PCS manage?", a: "PCS manages advertising campaigns across Google Ads, Meta Ads (Facebook and Instagram), ChatGPT advertising opportunities, LinkedIn Ads, WhatsApp advertising, and online marketplaces such as Amazon, Flipkart, Meesho, and Blinkit, subject to platform availability and eligibility." },
+  { q: "What is the minimum budget required to start a performance marketing campaign?", a: "The advertising budget depends on your industry, target audience, competition, selected platforms, and campaign objectives. We recommend defining a suitable budget based on your expected leads, conversions, and business goals before launching campaigns." },
+  { q: "How long does it take to see results from performance marketing?", a: "Campaigns can generate clicks and enquiries shortly after launch, depending on the platform and audience. However, meaningful performance improvements require continuous monitoring, audience testing, creative optimization, and budget adjustments." },
+  { q: "Does PCS provide marketplace advertising for Amazon, Flipkart, and Meesho?", a: "Yes. Our marketplace advertising solutions focus on promoting products through sponsored campaigns, improving product visibility, and reaching relevant shoppers across Amazon, Flipkart, Meesho, and Blinkit, subject to advertising eligibility on each platform." },
+  { q: "Do you provide ad creatives and campaign performance reports?", a: "Yes. We support campaign planning, ad copy, creative coordination, audience targeting, tracking setup, and performance reporting. Our reports cover important metrics such as impressions, clicks, conversions, cost per lead, and return on ad spend to help businesses understand campaign performance." },
 ];
 
 // ─── PPC Hero Image ──────────────────────────────────────────────────────────
@@ -78,12 +77,11 @@ function Hero() {
       <div className="hero-left">
         <div className="h-badge"><div className="badge-dot" />Performance Driven </div>
         <h1 className="hero-heading" style={{fontWeight: '600'}}>
-          Turn Your Clicks into with
-          <span className="hl lined" style={{ marginLeft: '12px' }}> Our Performance  </span> Marketing
-
+          Performance Marketing That Drives
+          <span className="hl lined" style={{ marginLeft: '12px' }}> Leads, Sales </span> &amp; Measurable Growth
         </h1>
         <p className="hero-sub">
-          At PCS, our performance marketing services are built around one thing: results. Whether it's Google Ads, Meta, LinkedIn, or display networks, we drive high-intent traffic that converts into leads, sales, and real business outcomes. As a trusted performance marketing agency, we combine data, strategy, and creativity to deliver campaigns that don't just spend your budget — they grow your business.
+          At PCS, our performance marketing services are designed to generate measurable business results. From Google and Meta Ads to LinkedIn, ChatGPT, WhatsApp, and marketplace advertising, we help businesses reach the right audience, generate qualified leads, and increase sales. As a results-driven performance marketing agency, we combine audience insights, strategic targeting, and continuous campaign optimization to make every advertising investment count.
         </p>
         <div className="hero-actions">
           <a className="btn-fill" href="/contact-us">Get Free Audit <span className="btn-arrow">›</span></a>
@@ -158,7 +156,7 @@ function ApproachSection() {
       <div className="ap2-inner">
         <div className="ap-left">
           <div className="partners-header1">
-            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Approach in</div>
+            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Approach In</div>
           </div>
           <h2 className="ap2-heading">Strategic <span>Performance Marketing Campaigns </span> Built to Perform</h2>
           <p className="ap-intro">
@@ -256,11 +254,11 @@ function Services() {
       <div className="ppc-svc-glow ppc-ssvg2" />
       <div className="ppc-svc-hdr">
         <div className="partners-header1" style={{ textAlign: 'center' }}>
-          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Specialized PPC Marketing Services</h2>
+          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Specialized Performance Marketing Services</h2>
         </div>
-        <h3 className="ppc-svc-h2">Smart Ads. <span><i>Real Reach.</i> </span>Measurable Results.</h3>
+        <h3 className="ppc-svc-h2">Performance Marketing to <span><i>Reach the Right Audience</i> </span>and Maximise Conversions</h3>
         <p className="ppc-svc-sub">
-          At PCS we believe in delivering results that grow your business. With years of experience managing high-performing PPC campaigns across Google, Meta, and LinkedIn.
+          At PCS we believe in delivering results that grow your business. With years of experience managing high-performing Performance Marketing campaigns across Google, Meta, and LinkedIn.
         </p>
       </div>
       <div className="ppc-svc-panels">
@@ -313,7 +311,7 @@ function Process() {
       <div className="ppc-tp-cross" />
       <div className="ppc-tp-header">
         <div className="partners-header1" style={{ textAlign: 'center' }}>
-          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Proven PPC Execution Process</h2>
+          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Proven Performance Marketing Execution Process</h2>
         </div>
         <h3 className="ppc-tp-h2">Built for Clarity,<em> Tuned for Results</em></h3>
         <p className="ppc-tp-sub">
@@ -349,7 +347,7 @@ function HowWeWork() {
       <div className="ppc-hww-glow ppc-hww-glow-2" />
       <div className="ppc-hww-header">
         <div className="partners-header1" style={{ textAlign: 'center' }}>
-          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Focus on Your Results in PPC Management</h2>
+          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Focus on Your Results in Performance Marketing</h2>
         </div>
         <h3 className="ppc-hww-h2">Plan Smart. <span><i>Execute Sharper. </i></span> Deliver Right.</h3>
       </div>
@@ -373,7 +371,7 @@ function FAQSection() {
       </div>
       <div className="container">
         <div className="faq-head">
-          <h3 className="faq-h3">Questions That Could <span>Hold You Back</span></h3>
+          <h3 className="faq-h3">Queries That Could <span>Hold You Back</span></h3>
         </div>
         <div className="faq-wrapper">
           <div className="faq-col">
@@ -407,202 +405,215 @@ function FAQSection() {
 // ─── Root Component ───────────────────────────────────────────────────────────
 export default function PcsPpcPage() {
 
-const breadcrumbSchema =  
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@id": "https://www.priyamconsultancy.com/",
-            "name": "Home"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@id": "https://www.priyamconsultancy.com/performance-marketing/",
-            "name": "performance-marketing"
-          }
+  // Breadcrumb Schema
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "https://www.priyamconsultancy.com/",
+          "name": "Home"
         }
-      ]
-    };
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@id": "https://www.priyamconsultancy.com/performance-marketing/",
+          "name": "performance-marketing"
+        }
+      }
+    ]
+  };
 
-    // Organization Schema
-   const organizationSchema =  {
-      "@context": "https://schema.org",
+  // Organization Schema
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91 96774 44048",
+        "contactType": "customer support"
+      }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61577125709962",
+      "https://www.linkedin.com/company/priyam-consultancy-services/",
+      "https://www.instagram.com/priyam_consultancy_services/",
+      "https://x.com/services91032",
+      "https://g.co/kgs/rdTYdi6"
+    ]
+  };
+
+  // Service Page Schema
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.priyamconsultancy.com/performance-marketing/#service",
+    "name": "Performance Marketing",
+    "serviceType": "Performance Marketing Services",
+    "url": "https://www.priyamconsultancy.com/performance-marketing/",
+    "description": "Looking for top performance marketing companies? We offer result-driven performance marketing services including PPC, social media ads, and lead generation.",
+    "provider": {
       "@type": "Organization",
       "name": "Priyam Consultancy Services",
       "url": "https://www.priyamconsultancy.com/",
-      "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "telephone": "+91 96774 44048",
-          "contactType": "customer support"
-        }
-      ],
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=61577125709962",
-        "https://www.linkedin.com/company/priyam-consultancy-services/",
-        "https://www.instagram.com/priyam_consultancy_services/",
-        "https://x.com/services91032",
-        "https://g.co/kgs/rdTYdi6"
-      ]
-    };
-
-    // Service Page Schema
-   const serviceSchema = {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "@id": "https://www.priyamconsultancy.com/performance-marketing/#service",
-      "name": "Performance Marketing",
-      "serviceType": "Performance Marketing Services",
-      "url": "https://www.priyamconsultancy.com/performance-marketing/",
-      "description": "Looking for top performance marketing companies? We offer result-driven performance marketing services including PPC, social media ads, and lead generation.",
-      "provider": {
-        "@type": "Organization",
-        "name": "Priyam Consultancy Services",
-        "url": "https://www.priyamconsultancy.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-        }
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "India"
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
       }
-    };
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "India"
+    }
+  };
 
-    // Product Schema
-  const productSchema =  {
-      "@context": "https://schema.org/",
-      "@type": "Product",
-      "name": "performance-marketing",
-      "image": ["https://www.priyamconsultancy.com/img/performance-marketing.png"],
-      "description": "Best performance marketing services in Coimbatore offering Google Ads, Meta Ads, PPC campaign management, lead generation, conversion optimization, audience targeting and ROI-focused advertising solutions.",
-      "brand": {
-        "@type": "Brand",
-        "name": "Priyam Consultancy Services"
-      },
-      "review": {
-        "@type": "Review",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "4.9",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "author": {
-          "@type": "Person",
-          "name": "Admin"
-        }
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
+  // Product Schema
+  const productSchema = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "performance-marketing",
+    "image": ["https://www.priyamconsultancy.com/img/performance-marketing.png"],
+    "description": "Best performance marketing services in Coimbatore offering Google Ads, Meta Ads, PPC campaign management, lead generation, conversion optimization, audience targeting and ROI-focused advertising solutions.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Priyam Consultancy Services"
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
         "ratingValue": "4.9",
-        "reviewCount": "4732"
+        "bestRating": "5",
+        "worstRating": "1"
       },
-      "offers": {
-        "@type": "Offer",
-        "url": "https://www.priyamconsultancy.com/performance-marketing/",
-        "priceCurrency": "USD",
-        "price": "00.00",
-        "priceValidUntil": "2026-12-31",
-        "itemCondition": "https://schema.org/UsedCondition",
-        "availability": "https://schema.org/InStock",
-        "seller": {
-          "@type": "Organization",
-          "name": "priyamconsultancy.com"
-        }
+      "author": {
+        "@type": "Person",
+        "name": "Admin"
       }
-    };
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "4732"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://www.priyamconsultancy.com/performance-marketing/",
+      "priceCurrency": "USD",
+      "price": "00.00",
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/UsedCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@type": "Organization",
+        "name": "priyamconsultancy.com"
+      }
+    }
+  };
 
-    // FAQ Schema
-   const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is performance marketing and how does it help my business?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Performance marketing is a results-driven digital marketing approach where campaigns are optimized based on measurable actions like leads, clicks, sales, or conversions. It helps businesses improve visibility, attract targeted audiences, generate qualified leads, and maximize return on advertising investment effectively."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much budget do I need to start a PPC campaign?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "PPC campaign budgets depend on your industry, competition, business goals, and target audience. We create customized strategies suitable for both small and large businesses, ensuring your budget is allocated efficiently to maximize reach, lead generation, and overall campaign performance."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which platforms do you run PPC ads on?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We run PPC campaigns across multiple platforms including Google Ads, Meta Ads (Facebook and Instagram), LinkedIn Ads, YouTube Ads, and other relevant advertising networks. Platform selection depends on your business objectives, audience behavior, and the type of conversions you want to achieve."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is performance marketing suitable for small businesses?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, performance marketing is highly suitable for small businesses because it focuses on measurable outcomes and controlled spending. It allows businesses to target specific audiences, track campaign performance in real time, optimize budgets efficiently, and generate qualified leads without unnecessary advertising expenses."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How is performance marketing different from regular digital marketing?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Regular digital marketing focuses broadly on brand visibility and online presence, while performance marketing is centered around measurable actions like leads, conversions, and sales. Every campaign is continuously optimized using data and analytics to improve ROI and deliver trackable business outcomes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you create the ad content and landing pages too?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, we provide complete campaign support including ad creatives, copywriting, landing page development, audience targeting, and conversion optimization. Our approach ensures that both the advertisements and landing pages work together effectively to improve engagement, lead quality, and campaign performance."
-          }
-        }
-      ]
-    };
-  
+  // FAQ Schema (built from faqData so page content and schema always match)
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
+  };
+
+  const metaTitle = "Performance Marketing Company in Coimbatore | PCS";
+  const metaDescription = "Drive leads and sales with expert performance marketing services in Coimbatore. PCS manages Google Ads, Meta Ads, LinkedIn Ads and PPC campaigns for measurable growth.";
+  const metaKeywords = "performance marketing companies, performance marketing, performance marketing agencies, Performance marketing services, pay per click campaign, pay per click in digital marketing, pay per click ads, Search Engine Marketing, LinkedIn Ads management, Meta ads management, Facebook Ads management, Instagram Ads management, Social media advertising services, WhatsApp Marketing agency";
+
   return (
     <Layout>
       <div className="pg-performance-marketing">
+      <style>{`
+        /* Service cards: compact by default, full text revealed on hover */
+        .pg-performance-marketing .ppc-svc-panel {
+          height: auto !important;
+          min-height: 310px;
+          overflow: hidden;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: flex-start !important;
+          align-items: flex-start !important;
+          padding-top: 36px !important;
+          padding-bottom: 24px !important;
+        }
+        /* Icon + title start at the same height in every card */
+        .pg-performance-marketing .ppc-svc-panel .ppc-sp-icon-row,
+        .pg-performance-marketing .ppc-svc-panel .ppc-sp-content {
+          position: relative !important;
+          top: auto !important;
+          bottom: auto !important;
+          transform: none !important;
+        }
+        .pg-performance-marketing .ppc-svc-panel .ppc-sp-content {
+          margin-top: 16px !important;
+        }
+        /* Description takes no space until hover, then opens fully (no clipping) */
+        .pg-performance-marketing .ppc-svc-panel .ppc-sp-desc {
+          display: block !important;
+          -webkit-line-clamp: unset !important;
+          line-clamp: unset !important;
+          -webkit-box-orient: unset !important;
+          height: auto !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          opacity: 0;
+          margin-top: 0;
+          transition: max-height 0.45s ease, opacity 0.3s ease, margin-top 0.3s ease;
+        }
+        .pg-performance-marketing .ppc-svc-panel:hover .ppc-sp-desc {
+          max-height: 500px !important;
+          opacity: 1;
+          margin-top: 10px;
+        }
+        /* Touch devices have no hover, so always show the text there */
+        @media (hover: none) {
+          .pg-performance-marketing .ppc-svc-panel .ppc-sp-desc {
+            max-height: none !important;
+            opacity: 1;
+            margin-top: 10px;
+          }
+        }
+      `}</style>
       <Head>
-        <title>Performance Marketing Companies | Performance Marketing Services</title>
-        <meta name="description" content="Looking for top performance marketing companies? We offer result-driven performance marketing services including PPC, social media ads, and lead generation." />
-        <meta name="keywords" content="PPC Marketing, PPC Advertising Company, Pay-Per-Click, pay per click advertising, PPC Management, PPC Advertising Agency, PPC services, PPC campaign" />
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <meta name="keywords" content={metaKeywords} />
+        <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.priyamconsultancy.com/performance-marketing/" />
 
         {/* Open Graph */}
-        <meta property="og:title" content="Performance Marketing Companies | Performance Marketing Services" />
-        <meta property="og:description" content="Looking for top performance marketing companies? We offer result-driven performance marketing services including PPC, social media ads, and lead generation." />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.priyamconsultancy.com/performance-marketing/" />
         <meta property="og:image" content="https://www.priyamconsultancy.com/img/performance-marketing.png" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Performance Marketing Companies | Performance Marketing Services" />
-        <meta name="twitter:description" content="Looking for top performance marketing companies? We offer result-driven performance marketing services including PPC, social media ads, and lead generation." />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:image" content="https://www.priyamconsultancy.com/img/performance-marketing.png" />
 
-        {/* ✅ All Schemas - Array-ஐ loop போட்டு render பண்றோம் */}
-      {/* Schema */}
-         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        {/* Schema */}
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(productSchema)}</script>

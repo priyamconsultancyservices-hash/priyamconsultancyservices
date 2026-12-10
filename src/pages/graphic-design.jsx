@@ -7,6 +7,10 @@ const banner = "/img/graphic-design.webp";
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 
+const PAGE_URL = "https://www.priyamconsultancy.com/graphic-design/";
+const META_TITLE = "Graphic Design Company in Coimbatore | PCS";
+const META_DESC = "PCS offers graphic design services in Coimbatore, including logo design, brand kits, brochures, social media creatives and packaging design.";
+const META_KEYWORDS = "Graphic Design, Graphic Design Company, Graphic Design Services, Logo Design, Branding Agency, Graphic Design Agency, Logo Design Agency, Logo Design Services, Graphic Design in Coimbatore, Graphic Design Company in Coimbatore, Graphic Design Services in Coimbatore, Logo Design in Coimbatore, Brochure Design, Brochure Design for Manufacturers, Brand Kit, Logo Design Agency in Coimbatore";
 
 // ─── useInView hook ───────────────────────────────────────────────────────────
 function useInView(threshold = 0.1) {
@@ -23,13 +27,14 @@ function useInView(threshold = 0.1) {
 }
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
+// NOTE: icons for 03–06 reuse existing files; swap in dedicated icons when ready.
 const SERVICES = [
-  { num: "01", icon: <img src="/img/icon/svc-logo-design.webp" alt="Logo Design" width="34" height="34" />, subtitle: "Brand Presence", title: "Logo Design", desc: "Build a powerful identity with our expert logo design agency services. We create distinctive logos that reflect your brand values, enhance recognition, and establish a strong visual foundation for your business.", },
-  { num: "02", icon: <img src="/img/icon/svc-business-cards-brochure.webp" alt="Business Cards and Brochure Design" width="34" height="34" />, subtitle: "Visual Identity", title: "Business Cards & Brochure Design", desc: "Strengthen your brand presence with professionally crafted graphic design assets. Our business cards and brochures are designed to communicate credibility, leaving a lasting impression in every interaction.", },
-  { num: "03", icon: <img src="/img/icon/svc-social-media-graphics.webp" alt="Social Media Graphic Design" width="34" height="34" />, subtitle: "Paid Campaigns", title: "Social Media Graphic Design", desc: "Capture attention instantly with high-performing social media graphic design. From posts to ads, we create engaging visuals that boost visibility, drive engagement, and strengthen your digital brand presence.", },
-  { num: "04", icon: <img src="/img/icon/svc-website-app-graphics.webp" alt="Website and App Graphics" width="34" height="34" />, subtitle: "Community Building", title: "Website & App Graphics", desc: "Enhance user experience with custom graphic design elements including UI visuals, icons, and banners. Our graphic design company ensures consistency and usability across your website and mobile applications.", },
-  { num: "05", icon: <img src="/img/icon/svc-poster-banner.webp" alt="Poster and Banner Design" width="34" height="34" />, subtitle: "Partnerships", title: "Poster & Banner Design", desc: "Stand out with bold and impactful graphic design for marketing and promotions. We design posters and banners that grab attention and communicate your message effectively across both digital and print platforms.", },
-  { num: "06", icon: <img src="/img/icon/svc-presentation-design.webp" alt="Presentation Design" width="34" height="34" />, subtitle: "Insights & ROI", title: "Presentation Design", desc: "Deliver impactful presentations with professionally designed slides. Our graphic design services transform your ideas into visually compelling presentations that engage, persuade, and communicate your message clearly.", },
+  { num: "01", icon: <img src="/img/icon/svc-logo-design.webp" alt="Logo Design" width="34" height="34" />, subtitle: "Brand Presence", title: "Logo Design", desc: "Build a powerful identity with our logo design agency services. We create distinctive logos and a brand kit, including colour palette, typography, and usage guidelines, so your brand stays consistent everywhere." },
+  { num: "02", icon: <img src="/img/icon/svc-business-cards-brochure.webp" alt="Business Cards and Brochure Design" width="34" height="34" />, subtitle: "Visual Identity", title: "Business Cards & Brochure Design", desc: "Strengthen your brand with professional graphic design for business cards and brochures. Our brochure design for manufacturers presents product ranges, specifications, and capabilities clearly, helping buyers and distributors trust your business." },
+  { num: "03", icon: <img src="/img/icon/svc-social-media-graphics.webp" alt="Social Media Banners and Posters" width="34" height="34" />, subtitle: "Paid Campaigns", title: "Social Media Banners & Posters", desc: "Capture attention with high-performing social media graphic design. From banners and posters to ad creatives, we create engaging visuals that boost visibility, drive engagement, and strengthen your brand on every platform." },
+  { num: "04", icon: <img src="/img/icon/svc-poster-banner.webp" alt="Marketplace Product Listing Images" width="34" height="34" />, subtitle: "Community Building", title: "Marketplace Product Listing Images", desc: "Win more clicks on Amazon, Flipkart, and Meesho with listing images that convert. Our graphic design team creates infographics and feature callouts that follow marketplace requirements and help shoppers decide faster." },
+  { num: "05", icon: <img src="/img/icon/svc-presentation-design.webp" alt="Product Packaging Design" width="34" height="34" />, subtitle: "Partnerships", title: "Product Packaging Design", desc: "Make your product stand out on the shelf and in the unboxing. As a graphic design company, we design packaging, labels, and box layouts that communicate your brand and stay print-ready." },
+  { num: "06", icon: <img src="/img/icon/svc-website-app-graphics.webp" alt="Website and Landing Page UI/UX Design" width="34" height="34" />, subtitle: "Insights & ROI", title: "Website & Landing Page UI/UX Design", desc: "Enhance user experience with conversion-focused UI/UX design for your website and landing pages. We create clear, modern layouts, UI visuals, icons, and banners that keep your brand consistent across every device." },
 ];
 
 const PROCESS_STEPS = [
@@ -43,17 +48,98 @@ const PROCESS_STEPS = [
 const HOW_WE_WORK = [
   { icon: <img src="/img/icon/hww-brand-design-strategy.webp" alt="Brand-Specific Design Strategy" width="28" height="28" />, title: "Brand-Specific Design Strategy", desc: "As a strategic graphic design company, we create tailored graphic design solutions aligned with your brand identity, audience insights, and business goals to maximize impact." },
   { icon: <img src="/img/icon/hww-creative-team.webp" alt="Cross-Functional Creative Team" width="28" height="28" />, title: "Cross-Functional Creative Team", desc: "Our graphic design services are powered by designers, branding experts, and strategists collaborating to deliver cohesive, high-quality visual communication that strengthens your brand presence." },
-  { icon: <img src="/img/icon/hww-result-focused.webp" alt="Result Focused Creativity" width="28" height="28" />, title: "Result Focused Creativity", desc: "We combine creativity with performance, ensuring every graphic design enhances engagement, and drives measurable growth through visually compelling and strategically crafted designs." },
+  { icon: <img src="/img/icon/hww-result-focused.webp" alt="Result-Focused Creativity" width="28" height="28" />, title: "Result-Focused Creativity", desc: "We combine creativity with performance, ensuring every graphic design enhances engagement, and drives measurable growth through visually compelling and strategically crafted designs." },
 ];
 
+// FAQ data is used for both the UI and the FAQ schema
 const faqData = [
-  { q: "What graphic design services do you offer?", a: "We offer graphic design services including brand identity design, social media creatives, brochures, presentations, website graphics, marketing materials, packaging design, banners, advertisements, and corporate communication assets. Our designs focus on visual consistency, audience engagement, and strengthening overall brand presentation across digital and print platforms." },
-  { q: "How does graphic design help my business?", a: " Graphic design improves brand visibility, communication, and customer perception through professional visual presentation. Strong design helps businesses build credibility, attract attention, improve engagement, and communicate messages more effectively across websites, social media, advertisements, presentations, and marketing campaigns." },
-  { q: "Can you create a new brand identity for my business?", a: " Yes, we create complete brand identity systems including logo design, color palettes, typography, visual guidelines, and brand communication assets. Our approach focuses on building a consistent and professional identity that reflects your business values, positioning, and long-term growth objectives." },
-  { q: "Do you offer brochure and presentation design?", a: "Yes, we design professional brochures, company profiles, pitch decks, corporate presentations, and marketing collaterals customized to your business goals. Our designs focus on clarity, visual appeal, structured communication, and creating strong impressions for clients, investors, and business stakeholders." },
-  { q: "Do you redesign existing graphics or brand materials?", a: "Yes, we redesign existing graphics, presentations, brochures, social media creatives, and brand materials to improve visual consistency, modernize communication, and strengthen brand perception. Our redesign approach focuses on enhancing usability, professionalism, engagement, and alignment with your current business positioning." },
-  { q: "How many revisions do you provide?", a: " The number of revisions depends on the project scope and requirements. We work collaboratively with clients throughout the design process to ensure the final output aligns with brand expectations, business objectives, and communication goals while maintaining quality and creative consistency." },
+  { q: "Does hiring a Graphic Design Company in Coimbatore change my business identity?", a: "Yes, a professional graphic design company enhances your identity through consistent, strategic graphic design that reflects your brand values and vision, from your logo to your packaging and marketplace visuals." },
+  { q: "What services does your Graphic Design Company in Coimbatore offer?", a: "Our graphic design services include logo design, brand kit creation, brochure design for manufacturers, social media graphic design, marketplace product listing images, product packaging design, and website and landing page UI/UX design." },
+  { q: "Can you improve existing designs?", a: "Yes, our Graphic Design Company in Coimbatore can refine and enhance your existing logos, brochures, social media banners, listing images, and packaging while maintaining brand consistency." },
+  { q: "Why is branding important for my business?", a: "Strong graphic design builds trust, recognition, and emotional connection, helping your brand stand out on shelves, marketplaces, social media, and your website." },
+  { q: "How do I choose the right graphic design strategy?", a: "Our Graphic Design Company in Coimbatore guides you based on goals, audience, and industry insights, whether you need a new brand identity, marketplace visuals, or product packaging." },
+  { q: "How long does logo design take?", a: "As a professional logo design agency, we typically deliver logo concepts within 3–5 working days, depending on project scope. Timelines for brochures, packaging, and UI/UX design vary with scope." },
 ];
+
+// ─── Schema ───────────────────────────────────────────────────────────────────
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": { "@id": "https://www.priyamconsultancy.com/", "name": "Home" } },
+    { "@type": "ListItem", "position": 2, "item": { "@id": PAGE_URL, "name": "Graphic Design" } },
+  ],
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Priyam Consultancy Services",
+  "url": "https://www.priyamconsultancy.com/",
+  "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
+  "contactPoint": [
+    { "@type": "ContactPoint", "telephone": "+91 96774 44048", "contactType": "customer support" },
+  ],
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61577125709962",
+    "https://www.linkedin.com/company/priyam-consultancy-services/",
+    "https://www.instagram.com/priyam_consultancy_services/",
+    "https://x.com/services91032",
+    "https://g.co/kgs/rdTYdi6",
+  ],
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${PAGE_URL}#service`,
+  "name": "Graphic Design Services",
+  "serviceType": "Graphic Design Services",
+  "url": PAGE_URL,
+  "description": "Priyam Consultancy provides professional graphic design services including logo design, social media creatives, branding materials, marketing designs, business brochures and visual branding solutions across India.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": { "@type": "ImageObject", "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png" },
+  },
+  "areaServed": { "@type": "Country", "name": "India" },
+};
+
+const productSchema = {
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Graphic Design",
+  "image": ["https://www.priyamconsultancy.com/img/graphic-design.png"],
+  "description": "Best graphic design services in Coimbatore offering logo design, brand identity design, social media creatives, brochure design, presentation design, marketing materials and visual branding solutions.",
+  "brand": { "@type": "Brand", "name": "Priyam Consultancy Services" },
+  "review": {
+    "@type": "Review",
+    "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" },
+    "author": { "@type": "Person", "name": "Admin" },
+  },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "4916" },
+  "offers": {
+    "@type": "Offer",
+    "url": PAGE_URL,
+    "priceCurrency": "USD",
+    "price": "0.00",
+    "priceValidUntil": "2027-12-31",
+    "itemCondition": "https://schema.org/NewCondition",
+    "availability": "https://schema.org/InStock",
+    "seller": { "@type": "Organization", "name": "Priyam Consultancy Services" },
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqData.map(({ q, a }) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": a },
+  })),
+};
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 function Hero() {
@@ -63,13 +149,12 @@ function Hero() {
       {/* LEFT CONTENT */}
       <div className="hero-left">
         <div className="h-badge"><div className="badge-dot" />Creative Design</div>
-        <h1 className="hero-heading" style={{fontWeight: '600'}}>
-          From Concept to 
-          <span className="hl lined">Design Elevate Your </span>
-          Brand Creatively
+        <h1 className="hero-heading" style={{ fontWeight: '600' }}>
+          Graphic Design Company for <span className="hl lined" style={{ margin: '0' }}>Logos, Brand Kits</span> &amp; Creative Visuals
         </h1>
-        <p className="hero-sub">
-          As a leading Graphic Design Company, PCS transforms ideas into impactful visuals that define your brand identity. Our graphic design approach blends creativity with strategy to craft logos, social media creatives, and brand assets that capture attention.We go beyond aesthetics — our graphic design services ensure consistency, recognition, and strong brand recall.         </p>
+        <p className="hero-sub" style={{ margin: '0' }}>
+          As a leading Graphic Design Company in Coimbatore, PCS transforms ideas into impactful visuals that define your brand identity. Our graphic design approach blends creativity with strategy to craft logos, social media creatives, and brand assets that capture attention. We go beyond aesthetics — our graphic design services ensure consistency, recognition, and strong brand recall.
+        </p>
         <div className="hero-actions">
           <a className="btn-fill" href="/contact-us">Explore More <span className="btn-arrow">›</span></a>
         </div>
@@ -89,7 +174,7 @@ function Hero() {
 
 // ─── Approach + Form ──────────────────────────────────────────────────────────
 function ApproachSection() {
-   const [form, setForm] = useState({
+  const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
@@ -111,27 +196,19 @@ function ApproachSection() {
       phone: form.phone,
       company: form.company,
       message: form.msg,
-
       url: window.location.href,
     };
 
     emailjs
       .send(
-        "service_8xw6k3r",   // 🔴 replace
-        "template_jarui36",  // 🔴 replace
+        "service_8xw6k3r",
+        "template_jarui36",
         templateParams,
-        "XWRnXi4hK2SvmRG3q"    // 🔴 replace
+        "XWRnXi4hK2SvmRG3q"
       )
       .then(() => {
         alert("Message Sent Successfully ✅");
-
-        setForm({
-          name: "",
-          email: "",
-          phone: "",
-          company: "",
-          msg: ""
-        });
+        setForm({ name: "", email: "", phone: "", company: "", msg: "" });
       })
       .catch((error) => {
         console.log(error);
@@ -149,18 +226,15 @@ function ApproachSection() {
           <h3 className="ap2-heading">Creative Designs that <span>Speak Your Brand</span> </h3>
           <p className="ap-intro">
             Looking to elevate your visual identity and strengthen brand perception across digital platforms? PCS delivers purpose-driven graphic design solutions focused on clear communication, strong branding, and meaningful audience engagement.
-
           </p>
           <p className="ap-intro">
             Every design we create reflects your brand personality, business positioning, and audience expectations accurately. As a trusted graphic design company, we ensure visuals align strategically with your marketing and business goals.
-
           </p>
           <p className="ap-intro">
             From brand identity creation to social media graphic design, we deliver cohesive visuals across platforms. Our graphic design services focus on creativity, clarity, consistency, and building a memorable market presence.
-
           </p>
         </div>
-         <div className="ap2-form-wrap">
+        <div className="ap2-form-wrap">
           <div className="ap2-form-card">
             <div className="ap2-form-eyebrow">
               <span className="ap2-form-eyebrow-line" />Your Growth, Our Mission<span className="ap2-form-eyebrow-line" />
@@ -229,9 +303,8 @@ function ServicePanel({ svc, index }) {
       </div>
       <div className="smm-sp-content">
         <div className="smm-sp-subtitle">{svc.subtitle}</div>
-        <div className="smm-sp-title">{svc.title}</div>
+        <h4 className="smm-sp-title">{svc.title}</h4>
         <div className="smm-sp-desc">{svc.desc}</div>
-        {/* <a className="smm-sp-link" href="#">LEARN MORE <span className="smm-sp-link-arr">↗</span></a> */}
       </div>
     </div>
   );
@@ -250,8 +323,6 @@ function Services() {
         <h3 className="smm-svc-h2">Pixel Perfect. <span> <i>Purpose Driven. </i></span>Brand Defining</h3>
         <p className="smm-svc-sub">
           As a professional graphic design company, PCS delivers high-impact graphic design services tailored to your brand identity and business goals.
-
-
         </p>
       </div>
       <div className="smm-svc-panels">
@@ -276,7 +347,7 @@ function ProcessStep({ step, index }) {
           <div className="smm-tp-num-side">
             <div className="smm-tp-bg-num">{step.step}</div>
             <div className="smm-tp-step-index">Step — {step.step}</div>
-            <div className="smm-tp-step-title">{step.title}</div>
+            <h4 className="smm-tp-step-title">{step.title}</h4>
             <div className="smm-tp-phase">{step.phase}</div>
           </div>
         </>
@@ -285,7 +356,7 @@ function ProcessStep({ step, index }) {
           <div className="smm-tp-num-side">
             <div className="smm-tp-bg-num">{step.step}</div>
             <div className="smm-tp-step-index">Step — {step.step}</div>
-            <div className="smm-tp-step-title">{step.title}</div>
+            <h4 className="smm-tp-step-title">{step.title}</h4>
             <div className="smm-tp-phase">{step.phase}</div>
           </div>
           <div className="smm-tp-text-side">
@@ -309,9 +380,6 @@ function Process() {
         <h3 className="smm-tp-h2">Crafted for Impact, <em> <i>Aligned with Vision</i> </em></h3>
         <p className="smm-tp-sub">
           Every graphic design project begins with strategy and ends with measurable impact. As a trusted graphic design company, our process ensures every visual communicates effectively and strengthens your brand identity.
-
-
-
         </p>
       </div>
       <div className="smm-tp-body">
@@ -328,7 +396,7 @@ function HowWeWorkItem({ item }) {
     <div ref={ref} className={`smm-hww-arrow-item${visible ? " hww-vis" : ""}`}>
       <div className="smm-hww-card">
         <div className="smm-hww-icon-wrap">{item.icon}</div>
-        <div className="smm-hww-card-title">{item.title}</div>
+        <h4 className="smm-hww-card-title">{item.title}</h4>
         <div className="smm-hww-card-desc">{item.desc}</div>
       </div>
     </div>
@@ -364,14 +432,14 @@ function FAQSection() {
     setActive(active === index ? null : index);
   };
   return (
-    <section className="faq-section" style={{padding: '80px 0 0'}}>
+    <section className="faq-section" style={{ padding: '80px 0 0' }}>
       <div className="partners-header2" style={{ textAlign: 'center', marginTop: '20px' }}>
-        <div className="partners-eyebrow" >Frequently Asked Questions</div>
+        <h2 className="partners-eyebrow">Frequently Asked Questions</h2>
       </div>
       <div className="container">
         {/* TITLE */}
         <div className="faq-head">
-          <h2>Queries That Could <span>Hold You Back</span></h2>
+          <h3 className="faq-h3">Queries That Could <span>Hold You Back</span></h3>
         </div>
         {/* FAQ GRID */}
         <div className="faq-wrapper">
@@ -416,206 +484,42 @@ function FAQSection() {
 }
 
 // ─── Root Component ───────────────────────────────────────────────────────────
-export default function PcsSmmPage() {
-
-  const schemaData = [
-
-    // Breadcrumb List Schema
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@id": "https://www.priyamconsultancy.com/",
-            "name": "Home"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@id": "https://www.priyamconsultancy.com/graphic-design/",
-            "name": "graphic-design"
-          }
-        }
-      ]
-    },
-
-    // Organization Schema
-
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Priyam Consultancy Services",
-      "url": "https://www.priyamconsultancy.com/",
-      "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "telephone": "+91 96774 44048",
-          "contactType": "customer support"
-        }
-      ],
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=61577125709962",
-        "https://www.linkedin.com/company/priyam-consultancy-services/",
-        "https://www.instagram.com/priyam_consultancy_services/",
-        "https://x.com/services91032",
-        "https://g.co/kgs/rdTYdi6"
-      ]
-    },
-
-    // SERVICE PAGE SCHEMA
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "@id": "https://www.priyamconsultancy.com/graphic-design/#service",
-      "name": "Graphic Design Services",
-      "serviceType": "Graphic Design Services",
-      "url": "https://www.priyamconsultancy.com/graphic-design/",
-      "description": "Priyam Consultancy provides professional graphic design services including logo design, social media creatives, branding materials, marketing designs, business brochures and visual branding solutions across India.",
-      "provider": {
-        "@type": "Organization",
-        "name": "Priyam Consultancy Services",
-        "url": "https://www.priyamconsultancy.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-        }
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "India"
-      }
-    },
-
-    // Product Schema
-    {
-      "@context": "https://schema.org/",
-      "@type": "Product",
-      "name": "graphic-design",
-      "image": ["https://www.priyamconsultancy.com/img/graphic-design.png"],
-      "description": "Best graphic design services in Coimbatore offering logo design, brand identity design, social media creatives, brochure design, presentation design, marketing materials and visual branding solutions.",
-      "brand": {
-        "@type": "Brand",
-        "name": "Priyam Consultancy Services"
-      },
-      "review": {
-        "@type": "Review",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "4.9",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "author": {
-          "@type": "Person",
-          "name": "Admin"
-        }
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "4916"
-      },
-      "offers": {
-        "@type": "Offer",
-        "url": "https://www.priyamconsultancy.com/graphic-design/",
-        "priceCurrency": "USD",
-        "price": "00.00",
-        "priceValidUntil": "2026-12-31",
-        "itemCondition": "https://schema.org/UsedCondition",
-        "availability": "https://schema.org/InStock",
-        "seller": {
-          "@type": "Organization",
-          "name": "priyamconsultancy.com"
-        }
-      }
-    },
-
-    // FAQ Schema
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "What graphic design services do you offer?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We offer graphic design services including brand identity design, social media creatives, brochures, presentations, website graphics, marketing materials, packaging design, banners, advertisements, and corporate communication assets. Our designs focus on visual consistency, audience engagement, and strengthening overall brand presentation across digital and print platforms."
-        }
-      }, {
-        "@type": "Question",
-        "name": "How does graphic design help my business?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Graphic design improves brand visibility, communication, and customer perception through professional visual presentation. Strong design helps businesses build credibility, attract attention, improve engagement, and communicate messages more effectively across websites, social media, advertisements, presentations, and marketing campaigns."
-        }
-      }, {
-        "@type": "Question",
-        "name": "Can you create a new brand identity for my business?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we create complete brand identity systems including logo design, color palettes, typography, visual guidelines, and brand communication assets. Our approach focuses on building a consistent and professional identity that reflects your business values, positioning, and long-term growth objectives."
-        }
-      }, {
-        "@type": "Question",
-        "name": "Do you offer brochure and presentation design?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we design professional brochures, company profiles, pitch decks, corporate presentations, and marketing collaterals customized to your business goals. Our designs focus on clarity, visual appeal, structured communication, and creating strong impressions for clients, investors, and business stakeholders."
-        }
-      }, {
-        "@type": "Question",
-        "name": "Do you redesign existing graphics or brand materials?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we redesign existing graphics, presentations, brochures, social media creatives, and brand materials to improve visual consistency, modernize communication, and strengthen brand perception. Our redesign approach focuses on enhancing usability, professionalism, engagement, and alignment with your current business positioning."
-        }
-      }, {
-        "@type": "Question",
-        "name": "How many revisions do you provide?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The number of revisions depends on the project scope and requirements. We work collaboratively with clients throughout the design process to ensure the final output aligns with brand expectations, business objectives, and communication goals while maintaining quality and creative consistency."
-        }
-      }]
-    }
-
-  ]
+export default function PcsGraphicDesignPage() {
   return (
     <Layout>
       <div className="pg-graphic-design">
-      <Head>
-        <title>Creative Graphic And Logo Design Company In Coimbatore </title>
-        <meta name="description" content="Creative graphic and logo design company in Coimbatore offering modern, professional branding solutions. Boost your business identity with expert design services. " />
-        <meta name="keywords" content="Graphic Design, Graphic Design Company, Graphic Design Services, Logo Design, Branding Agency, Graphic Design Agency, Logo Design Agency, Logo Design Services, Graphic Design in Coimbatore, Graphic Design Company in Coimbatore, Graphic Design Services in Coimbatore, Logo Design in Coimbatore, Branding Agency in Coimbatore, Graphic Design Agency in Coimbatore, Logo Design Agency in Coimbatore " />
-        <link rel="canonical" href="https://www.priyamconsultancy.com/graphic-design/" />
-        {/* Open Graph */}
-        <meta property="og:title" content="Creative Graphic And Logo Design Company In Coimbatore " />
-        <meta property="og:description" content="Creative graphic and logo design company in Coimbatore offering modern, professional branding solutions. Boost your business identity with expert design services. " />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.priyamconsultancy.com/graphic-design/" />
-        <meta property="og:image" content="https://www.priyamconsultancy.com/img/graphic-design.png" />
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Creative Graphic And Logo Design Company In Coimbatore " />
-        <meta name="twitter:description" content="Creative graphic and logo design company in Coimbatore offering modern, professional branding solutions. Boost your business identity with expert design services. " />
-        <meta name="twitter:image" content="https://www.priyamconsultancy.com/img/graphic-design.png" />
-        {/* Schema */}
-        <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
-      </Head>
-      <Hero />
-      <ApproachSection />
-      <Services />
-      <Process />
-      <HowWeWork />
-      <FAQSection />
-      <BlogSection />
-      <CTASection />
+        <Head>
+          <title>{META_TITLE}</title>
+          <meta name="description" content={META_DESC} />
+          <meta name="keywords" content={META_KEYWORDS} />
+          <meta name="robots" content="index, follow" />
+          <link rel="canonical" href={PAGE_URL} />
+          {/* Open Graph */}
+          <meta property="og:title" content={META_TITLE} />
+          <meta property="og:description" content={META_DESC} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={PAGE_URL} />
+          <meta property="og:image" content="https://www.priyamconsultancy.com/img/graphic-design.png" />
+          {/* Twitter Card */}
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={META_TITLE} />
+          <meta name="twitter:description" content={META_DESC} />
+          <meta name="twitter:image" content="https://www.priyamconsultancy.com/img/graphic-design.png" />
+          {/* Schema */}
+          <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        </Head>
+        <Hero />
+        <ApproachSection />
+        <Services />
+        <Process />
+        <HowWeWork />
+        <FAQSection />
+        <BlogSection />
+        <CTASection />
       </div>
     </Layout>
   );

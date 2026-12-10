@@ -8,7 +8,6 @@ import ServiceSection from "../components/MarketplaceEcommerenceService/ServiceS
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 
-
 // ─── useInView hook ───────────────────────────────────────────────────────────
 function useInView(threshold = 0.1) {
   const ref = useRef(null);
@@ -48,12 +47,12 @@ const HOW_WE_WORK = [
 ];
 
 const faqData = [
-  { q: "What does an ecommerce marketing service include?", a: "Ecommerce marketing services include SEO, product listing optimization, performance marketing, marketplace management, social media promotion, email marketing, conversion optimization, and analytics tracking. The goal is to improve product visibility, increase traffic, generate sales, and strengthen overall online store performance effectively." },
-  { q: "How can ecommerce SEO improve my sales?", a: " Ecommerce SEO improves product visibility on search engines by optimizing product pages, keywords, technical structure, and user experience. Better search rankings attract high-intent customers, increase organic traffic, improve product discoverability, and contribute to higher conversions and long-term online sales growth." },
-  { q: "What is marketplace listing optimization?", a: " Marketplace listing optimization involves improving product titles, descriptions, keywords, images, attributes, and overall listing structure on platforms like Amazon and Flipkart. This helps products rank better in marketplace searches, attract more customers, improve click-through rates, and increase overall sales performance." },
-  { q: "Can you help increase sales on multiple marketplaces?", a: "Yes, we help businesses improve visibility and sales across multiple marketplaces including Amazon, Flipkart, Meesho, and other ecommerce platforms. Our strategies focus on listing optimization, advertising, pricing analysis, content improvement, and performance tracking to maximize marketplace growth and conversions." },
-  { q: "Do you provide Amazon PPC services?", a: " Yes, we manage Amazon PPC campaigns focused on improving product visibility, increasing conversions, and maximizing advertising efficiency. Our services include keyword targeting, campaign optimization, bid management, competitor analysis, and performance tracking to improve return on advertising spend and marketplace sales performance." },
-  { q: "How does PCS help ecommerce brands grow?", a: "PCS helps ecommerce brands grow through SEO, marketplace optimization, paid advertising, conversion-focused strategies, content marketing, and performance analytics. Our approach focuses on improving visibility, customer engagement, operational efficiency, and sales scalability to support sustainable long-term ecommerce business growth." },
+  { q: "What does an ecommerce marketing agency do?", a: "An ecommerce marketing agency is responsible for growing the business online through SEO management, paid advertising, conversion optimization, and ecommerce store listing across various marketplaces. As an ecommerce marketing agency, PCS helps in creating the right ecommerce marketing strategy that helps in increasing traffic, conversions, and sales of your products online." },
+  { q: "What are the services offered under your ecommerce marketing services?", a: "Ecommerce marketing services include website audit, ecommerce SEO & growth strategy, performance marketing, conversion rate optimization, customer retention and retargeting, and analytics reporting. All these services help in enhancing the visibility of products and increase traffic, conversions, and sales performance of the online store." },
+  { q: "Do you offer Amazon PPC Services?", a: "Yes. As an Amazon PPC and Amazon marketing agency with experience in providing Amazon PPC services, we provide complete Amazon PPC Services such as keyword research, campaign creation, bidding, competitor analysis, and scaling up campaigns. We also offer marketplace marketing services for Flipkart, Meesho, and Blinkit." },
+  { q: "Could you optimize my product listing for marketplaces?", a: "Of course. We offer full-fledged marketplace product listing services including Flipkart Listing Optimization as well as our Meesho product listing services. We ensure that your products get optimized in terms of titles, descriptions, keywords, images, and attributes to help them appear better in search results and drive conversions." },
+  { q: "Can you assist me in driving sales on multiple marketplaces?", a: "Yes. We assist companies in growing their visibility and sales in Amazon, Flipkart, Meesho, Blinkit, and other ecommerce platforms. Our ecommerce marketing strategy includes account setup, listing optimization, ads, price and competitive analysis, review management, and performance tracking among other things to maximize marketplaces' potential." },
+  { q: "How does PCS help ecommerce brands scale?", a: "PCS, which is an ecommerce marketing agency focusing on performance, helps brands scale using SEO, marketplace optimization, paid advertising, scalable strategies, and performance analytics among others." },
 ];
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
@@ -65,11 +64,13 @@ function Hero() {
       <div className="hero-left">
         <div className="h-badge"><div className="badge-dot" />Revenue Expansion </div>
         <h1 className="hero-heading" style={{fontWeight: '600'}}>
-          Scaling Brands Across
-          <span className="hl lined">Marketplace </span> & E-commerce  Marketing
+          Ecommerce Marketing Agency for Scaling Brands Across
+          <span className="hl lined" style={{margin: '0'}}> Marketplace </span> &amp; E-commerce Marketing
         </h1>
-        <p className="hero-sub">
-          At PCS, we help brands scale through result-driven ecommerce marketing and marketplace growth strategies. As a performance-focused ecommerce marketing agency and digital marketing agency for ecommerce, we combine data, creativity, and platform expertise to drive visibility, traffic, and conversions. </p>        <div className="hero-actions">
+        <p className="hero-sub" style={{margin: '0'}}>
+          At PCS, we help brands scale through result-driven ecommerce marketing and marketplace growth strategies. As a performance-focused ecommerce marketing agency, we combine data, creativity, and platform expertise to drive visibility, traffic, and conversions. As an amazon marketing agency, we also manage listings and Amazon PPC Services across Amazon, Flipkart, Meesho, and Blinkit.
+        </p>
+        <div className="hero-actions">
           <a className="btn-fill" href="/contact-us">Explore More <span className="btn-arrow">›</span></a>
         </div>
       </div>
@@ -78,7 +79,7 @@ function Hero() {
       <div className="hero-right">
         <img
           src={banner}
-          alt="Email & WhatsApp Marketing Illustration"
+          alt="Marketplace and Ecommerce Marketing Illustration"
           className="hero-img"
         />
       </div>
@@ -115,10 +116,10 @@ function ApproachSection() {
             In today’s competitive digital landscape, success depends on strong execution across both your website and every marketplace platform you sell on. We build structured ecommerce marketing strategies focused on scalable business growth.
           </p>
           <p className="ap-intro">
-            As a trusted ecommerce marketing agency, we focus on performance-driven campaigns, product listing optimization, and data-backed decision-making. Our strategies are designed to improve visibility, engagement, and conversion performance consistently across channels.
+            As a trusted ecommerce marketing agency, we focus on performance-driven campaigns, product listing optimization through our marketplace product listing service, and data-backed decision-making. Our strategies are designed to improve visibility, engagement, and conversion performance consistently across channels.
           </p>
           <p className="ap-intro">
-            We analyze customer behavior, competitor positioning, and platform algorithms to create high-impact marketplace strategies. Whether your goal is better rankings, higher conversions, or increased sales, we deliver measurable ecommerce marketing outcomes.
+            We analyze customer behavior, competitor positioning, and platform algorithms to create high-impact marketplace strategies. Whether your goal is better rankings, higher conversions, or increased sales, as a digital marketing agency for ecommerce we deliver measurable ecommerce marketing outcomes.
           </p>
         </div>
          <div className="ap2-form-wrap">
@@ -282,6 +283,7 @@ function HowWeWork() {
           <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Focus on Your Results </h2>
         </div>
         <h3 className="smm-hww-h2">Optimize Listings. <span><i>Drive Traffic.</i></span> Increase Sales.</h3>
+        <p className="smm-hww-sub">As a growth-focused ecommerce marketing agency, we prioritize outcomes that matter.</p>
       </div>
       <div className="smm-hww-arrows-wrap">
         <div className="smm-hww-arrow-track">
@@ -447,7 +449,7 @@ export default function PcsSmmPage() {
         "url": "https://www.priyamconsultancy.com/marketplace-ecommerce-marketing/",
         "priceCurrency": "USD",
         "price": "00.00",
-        "priceValidUntil": "2026-12-31",
+        "priceValidUntil": "2027-12-31",
         "itemCondition": "https://schema.org/UsedCondition",
         "availability": "https://schema.org/InStock",
         "seller": {
@@ -457,76 +459,46 @@ export default function PcsSmmPage() {
       }
     },
 
-    //  FAQ Schema
+    //  FAQ Schema (built from faqData so page content and schema always match)
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": [{
+      "mainEntity": faqData.map((item) => ({
         "@type": "Question",
-        "name": "What does an ecommerce marketing service include?",
+        "name": item.q,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ecommerce marketing services include SEO, product listing optimization, performance marketing, marketplace management, social media promotion, email marketing, conversion optimization, and analytics tracking. The goal is to improve product visibility, increase traffic, generate sales, and strengthen overall online store performance effectively."
+          "text": item.a
         }
-      }, {
-        "@type": "Question",
-        "name": "How can ecommerce SEO improve my sales?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ecommerce SEO improves product visibility on search engines by optimizing product pages, keywords, technical structure, and user experience. Better search rankings attract high-intent customers, increase organic traffic, improve product discoverability, and contribute to higher conversions and long-term online sales growth."
-        }
-      }, {
-        "@type": "Question",
-        "name": "What is marketplace listing optimization?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Marketplace listing optimization involves improving product titles, descriptions, keywords, images, attributes, and overall listing structure on platforms like Amazon and Flipkart. This helps products rank better in marketplace searches, attract more customers, improve click-through rates, and increase overall sales performance."
-        }
-      }, {
-        "@type": "Question",
-        "name": "Can you help increase sales on multiple marketplaces?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we help businesses improve visibility and sales across multiple marketplaces including Amazon, Flipkart, Meesho, and other ecommerce platforms. Our strategies focus on listing optimization, advertising, pricing analysis, content improvement, and performance tracking to maximize marketplace growth and conversions."
-        }
-      }, {
-        "@type": "Question",
-        "name": "Do you provide Amazon PPC services?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we manage Amazon PPC campaigns focused on improving product visibility, increasing conversions, and maximizing advertising efficiency. Our services include keyword targeting, campaign optimization, bid management, competitor analysis, and performance tracking to improve return on advertising spend and marketplace sales performance."
-        }
-      }, {
-        "@type": "Question",
-        "name": "How does PCS help ecommerce brands grow?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "PCS helps ecommerce brands grow through SEO, marketplace optimization, paid advertising, conversion-focused strategies, content marketing, and performance analytics. Our approach focuses on improving visibility, customer engagement, operational efficiency, and sales scalability to support sustainable long-term ecommerce business growth."
-        }
-      }]
+      }))
     }
 
   ]
 
 
+  const metaTitle = "Amazon Product Listing & Marketplace Services in Coimbatore";
+  const metaDescription = "Grow your online sales with e-commerce marketing and product listing services on Amazon, Flipkart, Meesho and Blinkit.";
+  const metaKeywords = "ecommerce marketing agency, ecommerce marketing, Marketplace, digital marketing company in coimbatore, Amazon PPC Services, amazon marketing agency, amazon ppc agency, Flipkart Listing Optimization, meesho product listing service, marketplace product listing service";
+
   return (
     <Layout>
       <div className="pg-marketplace-ecom">
       <Head>
-        <title>Ecommerce & Marketplace Marketing Agency in India | PCS</title>
-        <meta name="description" content="Increase ecommerce sales with our marketplace and ecommerce marketing services. From ecommerce SEO to listing optimization, PCS drives scalable growth. " />
-        <meta name="keywords" content="Social Media Marketing, SMM Services, Social Media Marketing Agency, Social Media Advertising, Social Media Marketing Services, Social Media Marketing Company, Social Media Management Agency, Social Media Management Services, Social Media Marketing Companies" />
-        <link rel="canonical" href="https://www.priyamconsultancy.com/marketplace-ecommerce-marketing" />
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <meta name="keywords" content={metaKeywords} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://www.priyamconsultancy.com/marketplace-ecommerce-marketing/" />
         {/* Open Graph */}
-        <meta property="og:title" content="Ecommerce & Marketplace Marketing Agency in India | PCS" />
-        <meta property="og:description" content="Increase ecommerce sales with our marketplace and ecommerce marketing services. From ecommerce SEO to listing optimization, PCS drives scalable growth. " />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.priyamconsultancy.com/marketplace-ecommerce-marketing" />
+        <meta property="og:url" content="https://www.priyamconsultancy.com/marketplace-ecommerce-marketing/" />
         <meta property="og:image" content="https://www.priyamconsultancy.com/img/marketplace-ecommerce-marketing.png" />
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Ecommerce & Marketplace Marketing Agency in India | PCS" />
-        <meta name="twitter:description" content="Increase ecommerce sales with our marketplace and ecommerce marketing services. From ecommerce SEO to listing optimization, PCS drives scalable growth. " />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:image" content="https://www.priyamconsultancy.com/img/marketplace-ecommerce-marketing.png" />
         {/* Schema */}
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>

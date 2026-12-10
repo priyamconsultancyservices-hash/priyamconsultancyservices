@@ -7,6 +7,10 @@ import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 const banner = "/img/seo.webp";
 
+const PAGE_URL = "https://www.priyamconsultancy.com/search-engine-optimization/";
+const META_TITLE = "Best SEO Company in Coimbatore | SEO Experts – PCS";
+const META_DESC = "Grow your business with expert SEO services in Coimbatore. PCS offers technical SEO, local SEO, AEO, GEO and data-driven strategies to boost rankings and leads.";
+const META_KEYWORDS = "seo company in coimbatore, search engine optimisation consultants, SEO Agency in coimbatore, local search engine optimization, best seo companies in coimbatore, seo optimization agency, seo company, search engine optimization in coimbatore, seo companies for small business";
 
 // ─── Intersection observer hook ──────────────────────────────────────────────
 function useInView(threshold = 0.1) {
@@ -27,17 +31,15 @@ function useInView(threshold = 0.1) {
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 const SERVICES = [
-  { num: "01", icon: <img src="/img/icon/svc-seo-audit-strategy.webp" alt="Technical SEO" width="33" height="33" />, subtitle: "Fix What's Holding You Back", title: "SEO Audit & Strategy", desc: "We begin with a comprehensive audit and strategy roadmap tailored to your business. As one of the best search engine optimization companies, we identify gaps, opportunities, and high-impact actions to strengthen your website SEO optimization and long-term visibility." },
-  { num: "02", icon: <img src="/img/icon/svc-technical-seo-audit-fixes.webp" alt="Technical SEO" width="33" height="33" />, subtitle: "Fix What's Holding You Back", title: "Technical SEO Audit & Fixes", desc: "We conduct in-depth technical audits to resolve issues affecting performance—crawl errors, site speed, indexing, and mobile usability. Our approach ensures your website SEO optimization meets modern search engine optimization standards for better rankings." },
-  { num: "03", icon: <img src="/img/icon/svc-seo-optimization.webp" alt="On-Page SEO" width="33" height="33" />, subtitle: "Optimize What You Already Have", title: "On-Page SEO Optimization", desc: "Our on page SEO service enhances your existing content with keyword placement, metadata optimization, internal linking, and UX improvements. As a trusted SEO optimization agency, we ensure every page drives better engagement and conversions." },
-  { num: "04", icon: <img src="/img/icon/svc-content-keyword-Strategy.webp" alt="Content Management" width="33" height="33" />, subtitle: "Content That Attracts and Converts", title: "Content & Keyword Strategy", desc: "We create data-driven content aligned with search engine optimization digital marketing goals. From keyword research to execution, we help businesses—including SEO companies for small business—build authority and attract high-quality traffic." },
-  { num: "05", icon: <img src="/img/icon/svc-seo-building.webp" alt="Link Building" width="33" height="33" />, subtitle: "Earn Authority, Not Just Backlinks", title: "Off-Page SEO & Authority Building", desc: "As a leading SEO company, we build high-quality backlinks through ethical outreach strategies. This strengthens your domain authority and helps you compete with the best search engine optimization companies in your industry." },
-  { num: "06", icon: <img src="/img/icon/svc-seo-map-ranking.webp" alt="Local SEO" width="33" height="33" />, subtitle: "Win Local Searches, Win Local Customers", title: "Local SEO & Google Maps Ranking", desc: "Our local search engine optimization and geo SEO strategies improve your presence in local search and Google Maps. We optimize your Google Business Profile, citations, and reviews to drive real customer actions." },
-  { num: "07", icon: <img src="/img/icon/svc-seo-roi-tracking.webp" alt="SEO Strategy and Reporting" width="33" height="33" />, subtitle: "Know What's Working. And What's Next.", title: "SEO Analytics & ROI Tracking", desc: "We combine search engine marketing data with advanced analytics to track rankings, traffic, and conversions. Our transparent reporting ensures your search engine optimization efforts translate into measurable ROI." },
-  { num: "08", icon: <img src="/img/icon/svc-answer-engine-optimization.webp" alt="Answer Engine Optimization" width="33" height="33" />, subtitle: "Fix What's Holding You Back", title: "Answer Engine Optimization (AEO)", desc: "Our answer engine optimization (AEO) strategies help your content rank for featured snippets, voice search, and direct answers. We position your brand as the most relevant solution in evolving search experiences." },
-  { num: "09", icon: <img src="/img/icon/svc-generative-engine-optimization.webp" alt="Generative Engine Optimization" width="33" height="33" />, subtitle: "Fix What's Holding You Back", title: "Generative Engine Optimization (GEO)", desc: "Our AI Search Optimization approach, powered by Generative Engine Optimization (GEO), ensures your content is discoverable across AI platforms. We structure content for machine understanding, helping you stay ahead in the future of search engine optimization digital marketing." },
-
-
+  { num: "01", icon: <img src="/img/icon/svc-seo-audit-strategy.webp" alt="SEO Audit and Strategy" width="33" height="33" />, subtitle: "Fix What's Holding You Back", title: "SEO Audit & Strategy", desc: "We begin with a comprehensive SEO audit and strategic roadmap tailored to your business. Our team identifies technical gaps, keyword opportunities, competitor strategies, and areas affecting organic performance. As a growth-focused SEO company, we create an actionable roadmap to strengthen your website SEO optimization and long-term search visibility." },
+  { num: "02", icon: <img src="/img/icon/svc-technical-seo-audit-fixes.webp" alt="Technical SEO" width="33" height="33" />, subtitle: "Fix What's Holding You Back", title: "Technical SEO Audit & Fixes", desc: "We conduct in-depth technical audits to resolve issues affecting website performance, including crawl errors, indexing problems, site speed, broken links, and mobile usability. Our technical approach ensures your website follows essential search engine optimization practices, making it easier for search engines to crawl, understand, and index your pages." },
+  { num: "03", icon: <img src="/img/icon/svc-seo-optimization.webp" alt="On-Page SEO" width="33" height="33" />, subtitle: "Optimize What You Already Have", title: "On-Page SEO Optimization", desc: "Our on-page SEO services improve individual website pages through strategic keyword placement, metadata optimization, internal linking, heading structures, content improvements, and user experience enhancements. As a reliable SEO optimization agency, we ensure your website content aligns with search intent and encourages meaningful user engagement." },
+  { num: "04", icon: <img src="/img/icon/svc-content-keyword-Strategy.webp" alt="Content and Keyword Strategy" width="33" height="33" />, subtitle: "Content That Attracts and Converts", title: "Content & Keyword Strategy", desc: "We develop data-driven content strategies aligned with your search engine optimization goals. From keyword research and search intent analysis to content planning and optimization, we help businesses create relevant content that attracts qualified traffic, builds topical authority, and supports long-term organic growth." },
+  { num: "05", icon: <img src="/img/icon/svc-seo-building.webp" alt="Link Building" width="33" height="33" />, subtitle: "Earn Authority, Not Just Backlinks", title: "Off-Page SEO & Authority Building", desc: "We strengthen your website's authority through ethical link-building strategies, relevant backlinks, brand mentions, and digital outreach. As an experienced SEO company, we focus on improving your website's credibility and authority to help it compete effectively within your industry." },
+  { num: "06", icon: <img src="/img/icon/svc-seo-map-ranking.webp" alt="Local SEO" width="33" height="33" />, subtitle: "Win Local Searches, Win Local Customers", title: "Local SEO & Google Maps Ranking", desc: "Our local search engine optimization strategies improve your visibility in location-based searches and Google Maps results. We optimize your Google Business Profile, business information, local citations, and customer reviews to strengthen local presence and encourage calls, enquiries, and store visits." },
+  { num: "07", icon: <img src="/img/icon/svc-seo-roi-tracking.webp" alt="SEO Analytics and ROI Tracking" width="33" height="33" />, subtitle: "Know What's Working. And What's Next.", title: "SEO Analytics & ROI Tracking", desc: "We monitor keyword rankings, organic traffic, user behaviour, engagement, and conversion performance through advanced analytics tools. Our transparent reporting helps businesses understand the impact of their search engine optimization efforts, identify improvement opportunities, and make informed marketing decisions." },
+  { num: "08", icon: <img src="/img/icon/svc-answer-engine-optimization.webp" alt="Answer Engine Optimization" width="33" height="33" />, subtitle: "Be The Answer, Not Just A Result", title: "Answer Engine Optimization (AEO)", desc: "Our Answer Engine Optimization (AEO) strategies help structure your website content to improve its chances of appearing in featured snippets, voice search results, and AI-generated direct answers. We focus on clear information architecture, question-based content, structured data, and authoritative answers to improve your brand's discoverability." },
+  { num: "09", icon: <img src="/img/icon/svc-generative-engine-optimization.webp" alt="Generative Engine Optimization" width="33" height="33" />, subtitle: "Get Found In AI-Powered Search", title: "Generative Engine Optimization (GEO)", desc: "Our Generative Engine Optimization (GEO) strategies strengthen your brand's visibility across AI-powered search experiences. We work on AI-friendly content structuring, brand mentions, entity optimization, and ChatGPT Business Profile updates, including updating relevant business information and brand details, similar to how businesses maintain their Google Business Profile." },
 ];
 
 const PROCESS_STEPS = [
@@ -49,24 +51,103 @@ const PROCESS_STEPS = [
 ];
 
 const HOW_WE_WORK = [
-  { icon: <img src="/img/icon/hww-seo-strategy-planning.webp" alt="SEO Strategy and Planning" width="30" height="30" />, title: "SEO Strategy & Planning", desc: "We design custom search engine optimization strategies that align closely with your business objectives, industry landscape, and growth targets. As a trusted SEO optimization agency, we go beyond basic keyword planning by integrating search engine marketing insights, competitor analysis, and user intent mapping. ", label: "A", arrowIcon: "✅" },
-  { icon: <img src="/img/icon/hww-expert-accountability.webp" alt="Expert Roles and Clear Accountability" width="30" height="30" />, title: "Expert Roles & Clear Accountability", desc: "Our team is built with specialized professionals including technical SEO experts, content strategists, link-building specialists, and analytics professionals. This structured approach allows us to deliver end-to-end search engine optimization digital marketing solutions with precision. As a full-scale SEO company, every aspect of your project is handled with clear ownership", label: "B", arrowIcon: "🔧" },
+  { icon: <img src="/img/icon/hww-seo-strategy-planning.webp" alt="SEO Strategy and Planning" width="30" height="30" />, title: "SEO Strategy & Planning", desc: "We design custom search engine optimization strategies that align closely with your business objectives, industry landscape, and growth targets. As a trusted SEO optimization agency, we go beyond basic keyword planning by integrating search engine marketing insights, competitor analysis, and user intent mapping.", label: "A", arrowIcon: "✅" },
+  { icon: <img src="/img/icon/hww-expert-accountability.webp" alt="Expert Roles and Clear Accountability" width="30" height="30" />, title: "Expert Roles & Clear Accountability", desc: "Our team is built with specialized professionals including technical SEO experts, content strategists, link-building specialists, and analytics professionals. This structured approach allows us to deliver end-to-end search engine optimization digital marketing solutions with precision. As a full-scale SEO company, every aspect of your project is handled with clear ownership.", label: "B", arrowIcon: "🔧" },
   { icon: <img src="/img/icon/hww-review-refine-deliver.webp" alt="Review Refine and Deliver" width="30" height="30" />, title: "Review, Refine & Deliver", desc: "Before any implementation goes live, we conduct rigorous quality checks to ensure alignment with SEO best practices, search engine guidelines, and your brand voice. Our process includes continuous testing, performance tracking, and refinement based on real-time data. Whether it’s on page SEO service, technical fixes, or e-commerce SEO services.", label: "C", arrowIcon: "🎯" },
 ];
 
-// ─── SEO Hero Image ───────────────────────────────────────────────────────────
-function SeoScene() {
-  return (
-      <div className="pcs-seo-scene">
-      <img
-        src={banner}
-        alt="SEO Illustration"
-        className="pcs-hero-img"
-      />
-    </div>
-  );
-}
+// ─── FAQ data (used for both the UI and the FAQ schema) ──────────────────────
+const faqData = [
+  { q: "Why Should I Hire PCS for SEO Service in Coimbatore?", a: "Priyam Consultancy Services is an SEO service provider in Coimbatore, which helps businesses increase their online presence and get targeted traffic and leads. At our SEO agency, we have expert search engine optimisation consultants who create customised strategies including technical SEO, keyword analysis, content optimisation, local SEO and build authority." },
+  { q: "What Is Included in SEO Marketing Services Provided by You?", a: "SEO marketing services we provide include SEO audit, technical SEO fixes, on-page optimisation, keyword and content strategies, off-page SEO, local search engine optimisation, ranking in Google Maps, SEO metrics tracking, Answer Engine Optimisation (AEO), and Generative Engine Optimisation (GEO)." },
+  { q: "What Is Included in E-commerce SEO Services?", a: "E-commerce SEO services include improving online store visibility and rankings through product page optimization, category structure improvement, keyword strategy, technical SEO, product schema optimisation and images optimization. We are one of the best ecommerce SEO companies that help online businesses increase organic traffic and attract potential buyers." },
+  { q: "What is Website SEO Optimization and why is it important?", a: "Website SEO optimization consists of improving your website technical structure, content, speed of loading, mobile usability and experience to increase search engine visibility. With a properly optimized website you will be able to make search engines understand your content, increase keyword rankings and attract relevant organic traffic for sustainable growth." },
+  { q: "Do you provide Shopify SEO Optimization services?", a: "Yes. Our Shopify SEO optimization strategy includes improving product pages, collection pages, website structure, metadata, internal links, and technical aspects. These optimizations will help Shopify stores increase organic search visibility, attract relevant shoppers and create more conversion opportunities." },
+  { q: "What is AI Search Optimization, AEO, and GEO SEO?", a: "AI Search Optimization service will help businesses to enhance their visibility within AI search experience. Answer Engine Optimization (AEO) service includes structuring content for appearing in direct answers, featured snippets and conversational searches. Generative Engine Optimization (GEO) service will help to enhance discoverability of your brand within generative AI platforms. Our GEO activities include ChatGPT business profile optimization, business information optimization and AI-friendly content marketing." },
+];
 
+// ─── Schema ──────────────────────────────────────────────────────────────────
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": { "@id": "https://www.priyamconsultancy.com/", "name": "Home" } },
+    { "@type": "ListItem", "position": 2, "item": { "@id": PAGE_URL, "name": "Search Engine Optimization" } },
+  ],
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Priyam Consultancy Services",
+  "url": "https://www.priyamconsultancy.com/",
+  "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
+  "contactPoint": [
+    { "@type": "ContactPoint", "telephone": "+91 96774 44048", "contactType": "customer support" },
+  ],
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61577125709962",
+    "https://www.linkedin.com/company/priyam-consultancy-services/",
+    "https://www.instagram.com/priyam_consultancy_services/",
+    "https://x.com/services91032",
+    "https://g.co/kgs/rdTYdi6",
+  ],
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${PAGE_URL}#service`,
+  "name": "Search Engine Optimization",
+  "serviceType": "SEO Services",
+  "url": PAGE_URL,
+  "description": "PCS is an award-winning SEO company in India. Search engine visibility for your website is improved with our expert Search Engine Optimization services.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": { "@type": "ImageObject", "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png" },
+  },
+  "areaServed": { "@type": "Country", "name": "India" },
+};
+
+const productSchema = {
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Search Engine Optimization",
+  "image": ["https://www.priyamconsultancy.com/img/seo.png"],
+  "description": "Best SEO services in Coimbatore offering keyword research, technical SEO, on-page optimization, content strategy, link building, local SEO, ecommerce SEO and search engine ranking improvement solutions.",
+  "brand": { "@type": "Brand", "name": "Priyam Consultancy Services" },
+  "review": {
+    "@type": "Review",
+    "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" },
+    "author": { "@type": "Person", "name": "Admin" },
+  },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "4587" },
+  "offers": {
+    "@type": "Offer",
+    "url": PAGE_URL,
+    "priceCurrency": "USD",
+    "price": "0.00",
+    "priceValidUntil": "2027-12-31",
+    "itemCondition": "https://schema.org/NewCondition",
+    "availability": "https://schema.org/InStock",
+    "seller": { "@type": "Organization", "name": "Priyam Consultancy Services" },
+  },
+};
+
+// FAQ schema is generated from faqData so the page and schema never drift apart
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqData.map(({ q, a }) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": a },
+  })),
+};
+
+// ─── Hero ────────────────────────────────────────────────────────────────────
 function Hero() {
   return (
     <section className="hero" id="hero">
@@ -74,13 +155,12 @@ function Hero() {
       {/* LEFT CONTENT */}
       <div className="hero-left">
         <div className="h-badge"><div className="badge-dot" /> SEO Growth</div>
-        <h1 className="hero-heading" style={{fontWeight: '600'}}>
-          A Leading SEO Growth
-          for Growth<span className="hl lined">Traffic, Leads</span>
-          &amp; Growth 
+        <h1 className="hero-heading" style={{ fontWeight: '600' }}>
+          Expert Search Engine Optimization Consultants for <span className="hl lined" style={{margin: '0'}}>Business Growth</span>
         </h1>
         <p className="hero-sub">
-Whether your traffic is stagnant, leads are drying up, or you’re overspending on paid campaigns, our search engine optimization services deliver sustainable, organic growth. As a performance-driven SEO company, we combine search engine marketing insights with data-backed execution to attract the right audience and turn visibility into measurable business results.         </p>
+          Whether your website struggles with stagnant traffic, low rankings, or declining enquiries, our search engine optimization services help improve organic visibility and attract the right audience. As a performance-driven SEO company, we combine technical expertise, content strategy, and data-backed execution to turn search visibility into measurable business results.
+        </p>
         <div className="hero-actions">
           <a className="btn-fill" href="/contact-us">Explore More <span className="btn-arrow">›</span></a>
         </div>
@@ -101,8 +181,7 @@ Whether your traffic is stagnant, leads are drying up, or you’re overspending 
 function ServicePanel({ svc, index }) {
   const [ref, visible] = useInView(0.1);
   return (
-    <div ref={ref} className={`pcs-svc-panel${visible ? " vis" : ""}`} style={{transitionDelay:`${0.05 + index * 0.07}s`}}>
-      {/* <div className="pcs-sp-slash" /> */}
+    <div ref={ref} className={`pcs-svc-panel${visible ? " vis" : ""}`} style={{ transitionDelay: `${0.05 + index * 0.07}s` }}>
       <div className="pcs-sp-ghost">{svc.num}</div>
       <div className="pcs-sp-bottom-line" />
       <div className="pcs-sp-icon-row">
@@ -113,14 +192,13 @@ function ServicePanel({ svc, index }) {
         <div className="pcs-sp-subtitle">{svc.subtitle}</div>
         <h4 className="pcs-sp-title">{svc.title}</h4>
         <div className="pcs-sp-desc">{svc.desc}</div>
-        {/* <a className="pcs-sp-link" href="#">LEARN MORE <span className="pcs-sp-link-arr">↗</span></a> */}
       </div>
     </div>
   );
 }
 
 /* ═══════════════════════════════════════════
-   SECTION 2 — OUR APPROACH + FORM
+   SECTION 2 — ABOUT PCS + FORM
 ═══════════════════════════════════════════ */
 
 function ApproachSection() {
@@ -146,27 +224,19 @@ function ApproachSection() {
       phone: form.phone,
       company: form.company,
       message: form.msg,
-
       url: window.location.href,
     };
 
     emailjs
       .send(
-        "service_8xw6k3r",   // 🔴 replace
-        "template_jarui36",  // 🔴 replace
+        "service_8xw6k3r",
+        "template_jarui36",
         templateParams,
-        "XWRnXi4hK2SvmRG3q"    // 🔴 replace
+        "XWRnXi4hK2SvmRG3q"
       )
       .then(() => {
         alert("Message Sent Successfully ✅");
-
-        setForm({
-          name: "",
-          email: "",
-          phone: "",
-          company: "",
-          msg: ""
-        });
+        setForm({ name: "", email: "", phone: "", company: "", msg: "" });
       })
       .catch((error) => {
         console.log(error);
@@ -182,22 +252,22 @@ function ApproachSection() {
         {/* LEFT CONTENT */}
         <div className="ap-left">
           <div className="partners-header1">
-            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Our Approach in</div>
+            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>About PCS</div>
           </div>
-          <h2 className="ap2-heading">End-to-End <span>SEO Services</span> Your Business Deserves</h2>
+          <h2 className="ap2-heading">Strategic SEO Solutions That <span>Turn Visibility Into Growth</span></h2>
           <p className="ap-intro">
-We create customized website SEO optimization strategies tailored to each business instead of following generic SEO methods. Every strategy is aligned with business objectives, audience intent, and the competitive market landscape.
+            We create customized website SEO optimization strategies tailored to each business instead of following generic SEO methods. Every strategy aligns with your business objectives, audience intent, and competitive market landscape.
           </p>
           <p className="ap-intro">
-As a trusted search engine optimization digital marketing partner, PCS studies your complete business ecosystem, including website performance, customer behavior, sales funnel, and competitor positioning to identify meaningful growth opportunities.
+            As a trusted search engine optimization company, PCS evaluates your complete digital ecosystem, including website performance, customer behaviour, sales funnels, and competitor positioning to identify meaningful growth opportunities.
           </p>
           <p className="ap-intro">
-            Whether working with startups or established businesses, We focus on building scalable SEO solutions that improve online visibility, strengthen brand positioning, and help businesses compete among the best search engine optimization companies.
+            Our team of search engine optimisation consultants works with startups, SMEs, and established businesses to build scalable SEO strategies. Whether you're looking for an experienced SEO agency in Coimbatore or reliable SEO companies for small business, we focus on improving search visibility, strengthening brand positioning, and generating sustainable organic growth.
           </p>
         </div>
 
         {/* RIGHT FORM */}
-         <div className="ap2-form-wrap">
+        <div className="ap2-form-wrap">
           <div className="ap2-form-card">
             <div className="ap2-form-eyebrow">
               <span className="ap2-form-eyebrow-line" />Your Growth, Our Mission<span className="ap2-form-eyebrow-line" />
@@ -259,11 +329,11 @@ function Services() {
       <div className="pcs-svc-glow pcs-ssvg1" />
       <div className="pcs-svc-glow pcs-ssvg2" />
       <div className="pcs-svc-hdr">
-           <div className="partners-header1" style={{ textAlign: 'center' }}>
-                <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Specialized SEO Marketing Services</h2>
-          </div>
-        <h3 className="pcs-svc-h2">Every Keyword a Strategy.<span> Every Click a Step Forward.</span></h3>
-        <p className="pcs-svc-sub">As a results-driven SEO agency, Priyam Consultancy Services crafts tailored strategies customized to your brand's goals, market, and growth stage.</p>
+        <div className="partners-header1" style={{ textAlign: 'center' }}>
+          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Specialized SEO Marketing Services</h2>
+        </div>
+        <h3 className="pcs-svc-h2">Turn Search Visibility Into <span>Traffic, Leads &amp; Conversions</span></h3>
+        <p className="pcs-svc-sub">As a results-driven SEO optimization service provider, PCS crafts tailored strategies that align with your brand’s growth stage and market dynamics.</p>
       </div>
       <div className="pcs-svc-panels">
         {SERVICES.map((svc, i) => <ServicePanel key={svc.num} svc={svc} index={i} />)}
@@ -313,11 +383,10 @@ function Process() {
     <section className="pcs-tp-section">
       <div className="pcs-tp-cross" />
       <div className="pcs-tp-header">
-           <div className="partners-header1" style={{ textAlign: 'center' }}>
-            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our SEO Execution Process</div>
-          </div>
-
-        <h2 className="pcs-tp-h2">Precise SEO Execution,<em> Backed by Data and Strategy</em></h2>
+        <div className="partners-header1" style={{ textAlign: 'center' }}>
+          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our SEO Execution Process</h2>
+        </div>
+        <h3 className="pcs-tp-h2">Precise SEO Execution,<em> Backed by Data and Strategy</em></h3>
         <p className="pcs-tp-sub">Our SEO process at Priyam Consultancy Services is structured to meet the unique objectives of your business, step-by-step. From audits to content, everything we do is strategic, measurable, and customized.</p>
       </div>
       <div className="pcs-tp-body">
@@ -336,7 +405,6 @@ function HowWeWorkItem({ item }) {
         <h4 className="pcs-hww-card-title">{item.title}</h4>
         <div className="pcs-hww-card-desc">{item.desc}</div>
       </div>
-      
     </div>
   );
 }
@@ -348,10 +416,10 @@ function HowWeWork() {
       <div className="pcs-hww-glow pcs-hww-glow-1" />
       <div className="pcs-hww-glow pcs-hww-glow-2" />
       <div className="pcs-hww-header">
-           <div className="partners-header1" style={{ textAlign: 'center' }}>
-            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>How We Work</div>
-          </div>
-        <h2 className="pcs-hww-h2">Plan With <span>Purpose.</span> Execute With <span>Precision.</span></h2>
+        <div className="partners-header1" style={{ textAlign: 'center' }}>
+          <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>How We Work</h2>
+        </div>
+        <h3 className="pcs-hww-h2">Plan With <span>Purpose.</span> Execute With <span>Precision.</span></h3>
       </div>
       <div className="pcs-hww-arrows-wrap">
         <div className="pcs-hww-arrow-track">
@@ -362,16 +430,6 @@ function HowWeWork() {
   );
 }
 
-// faq section
-const faqData = [
-  { q: "What is SEO?", a: " SEO (Search Engine Optimization) is the process of improving a website’s visibility on search engines like Google. It helps businesses attract organic traffic, improve rankings, increase credibility, and generate long-term online growth through optimized content, technical improvements, and strategic keyword targeting." },
-  { q: "What is the difference between SEO and SEM?", a: "SEO focuses on improving organic search rankings through long-term optimization strategies, while SEM (Search Engine Marketing) includes paid advertising campaigns like Google Ads for immediate visibility. SEO builds sustainable traffic over time, whereas SEM generates faster short-term results through paid promotions." },
-  { q: "How long does SEO take to show results?", a: "SEO is a long-term strategy, and results typically begin appearing within 3 to 6 months depending on competition, industry, website condition, and keyword difficulty. Consistent optimization, quality content, and technical improvements contribute to stronger and more sustainable ranking growth over time." },
-  { q: "What do your SEO services include?", a: " Our SEO services include keyword research, technical SEO, on-page optimization, content strategy, link building, local SEO, performance tracking, competitor analysis, and regular reporting. We focus on improving search visibility, website traffic, user engagement, and long-term business growth through data-driven optimization strategies." },
-  { q: "Do you work with specific industries?", a: "We work with businesses across multiple industries including healthcare, technology, ecommerce, construction, consulting, retail, manufacturing, and professional services. Our SEO strategies are customized based on industry trends, audience behavior, competition levels, and business goals to deliver measurable digital growth outcomes." },
-  { q: "What do e-commerce SEO services include?", a: " E-commerce SEO services include product page optimization, category structure improvements, technical SEO, keyword targeting, content optimization, image optimization, schema implementation, and conversion-focused strategies. The goal is to improve product visibility, increase organic traffic, and drive higher online sales performance" },
-];
-
 function FAQSection() {
   const [active, setActive] = useState(null);
 
@@ -379,9 +437,9 @@ function FAQSection() {
     setActive(active === index ? null : index);
   };
   return (
-    <section className="faq-section" style={{padding: '80px 0 0'}}>
+    <section className="faq-section" style={{ padding: '80px 0 0' }}>
       <div className="partners-header2" style={{ textAlign: 'center', marginTop: '20px' }}>
-        <h4 className="partners-eyebrow" >Frequently Asked Questions</h4>
+        <h4 className="partners-eyebrow">Frequently Asked Questions</h4>
       </div>
       <div className="container">
         {/* TITLE */}
@@ -429,196 +487,92 @@ function FAQSection() {
     </section>
   );
 }
+
 // ─── Root Component ───────────────────────────────────────────────────────────
 export default function PcsSeoPage() {
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "item": {
-        "@id": "https://www.priyamconsultancy.com/",
-        "name": "Home"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@id": "https://www.priyamconsultancy.com/search-engine-optimization/",
-        "name": "Search Engine Optimization"
-      }
-    }
-  ]
-};
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Priyam Consultancy Services",
-  "url": "https://www.priyamconsultancy.com/",
-  "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
-  "contactPoint": [
-    {
-      "@type": "ContactPoint",
-      "telephone": "+91 96774 44048",
-      "contactType": "customer support"
-    }
-  ],
-  "sameAs": [
-    "https://www.facebook.com/profile.php?id=61577125709962",
-    "https://www.linkedin.com/company/priyam-consultancy-services/",
-    "https://www.instagram.com/priyam_consultancy_services/",
-    "https://x.com/services91032",
-    "https://g.co/kgs/rdTYdi6"
-  ]
-};
-
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": "https://www.priyamconsultancy.com/search-engine-optimization/#service",
-  "name": "Search Engine Optimization",
-  "serviceType": "SEO Services",
-  "url": "https://www.priyamconsultancy.com/search-engine-optimization/",
-  "description": "PCS is an award-winning SEO company in India. Search engine visibility for your website is improved with our expert Search Engine Optimization services.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Priyam Consultancy Services",
-    "url": "https://www.priyamconsultancy.com/",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-    }
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "India"
-  }
-};
-
-const productSchema = {
-  "@context": "https://schema.org/",
-  "@type": "Product",
-  "name": "Search Engine Optimization",
-  "image": [
-    "https://www.priyamconsultancy.com/img/seo.png"
-  ],
-  "description": "Best SEO services in Coimbatore offering keyword research, technical SEO, on-page optimization, content strategy, link building, local SEO, ecommerce SEO and search engine ranking improvement solutions.",
-  "brand": {
-    "@type": "Brand",
-    "name": "Priyam Consultancy Services"
-  },
-  "review": {
-    "@type": "Review",
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": "4.9",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "Admin"
-    }
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "4587"
-  },
-  "offers": {
-    "@type": "Offer",
-    "url": "https://www.priyamconsultancy.com/search-engine-optimization/",
-    "priceCurrency": "USD",
-    "price": "0.00",
-    "priceValidUntil": "2026-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "Organization",
-      "name": "Priyam Consultancy Services"
-    }
-  }
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is SEO?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "SEO (Search Engine Optimization) is the process of improving a website's visibility on search engines like Google."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between SEO and SEM?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "SEO focuses on organic rankings while SEM includes paid advertising such as Google Ads."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does SEO take to show results?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "SEO results typically begin appearing within 3 to 6 months depending on competition and website condition."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What do your SEO services include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Our SEO services include keyword research, technical SEO, on-page optimization, content strategy, link building, local SEO and reporting."
-      }
-    }
-  ]
-}; 
   return (
     <Layout>
       <div className="pg-seo">
-      <Head>
-        <title>Best SEO Company in India | Search Engine Optimization</title>
-        <meta name="description" content="PCS is an award-winning SEO company in India. Search engine visibility for your website is improved with our export Search Engine Optimization services." />
-        <meta name="keywords" content="SEO Agency, Search Engine Optimization, SEO Services, SEO Company, Search Engine Optimization Agency, SEO Services Providers" />
-        <link rel="canonical" href="https://www.priyamconsultancy.com/search-engine-optimization" />
-        {/* Open Graph */}
-        <meta property="og:title" content="Best SEO Company in India | Search Engine Optimization" />
-        <meta property="og:description" content="PCS is an award-winning SEO company in India. Search engine visibility for your website is improved with our export Search Engine Optimization services." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.priyamconsultancy.com/search-engine-optimization" />
-        <meta property="og:image" content="https://www.priyamconsultancy.com/img/seo.png" />
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Best SEO Company in India | Search Engine Optimization" />
-        <meta name="twitter:description" content="PCS is an award-winning SEO company in India. Search engine visibility for your website is improved with our export Search Engine Optimization services." />
-        <meta name="twitter:image" content="https://www.priyamconsultancy.com/img/seo.png" />
-        {/* Schema */}
-         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-
-      </Head>
-      <Hero />
-      <ApproachSection />
-      <Services />
-      <Process />
-      <HowWeWork />
-      <FAQSection/>
-      <BlogSection />
-      <CTASection />
-
+        {/* Fix: long service descriptions were getting cut off in the hover panels */}
+        <style>{`
+          /* Panel: content sits at the bottom, grows upward on hover, never clipped */
+          .pg-seo .pcs-svc-panel {
+            position: relative;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-end !important;
+            height: auto !important;
+            // min-height: 520px;
+            overflow: hidden;
+          }
+          .pg-seo .pcs-sp-icon-row {
+            position: static !important;
+            top: auto !important;
+            transform: none !important;
+            flex-shrink: 0;
+          }
+          .pg-seo .pcs-sp-content {
+            position: static !important;
+            top: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+          }
+          /* Description: collapsed by default, fully expands on hover */
+          .pg-seo .pcs-sp-desc {
+            display: block !important;
+            -webkit-line-clamp: unset !important;
+            line-clamp: unset !important;
+            max-height: 0 !important;
+            opacity: 0;
+            overflow: hidden !important;
+            transition: max-height .45s ease, opacity .3s ease;
+          }
+          .pg-seo .pcs-svc-panel:hover .pcs-sp-desc,
+          .pg-seo .pcs-svc-panel:focus-within .pcs-sp-desc {
+            max-height: 700px !important;
+            opacity: 1;
+          }
+          /* Touch / small screens: no hover, so always show the text */
+          @media (hover: none), (max-width: 991px) {
+            .pg-seo .pcs-svc-panel { min-height: 0; }
+            .pg-seo .pcs-sp-desc { max-height: none !important; opacity: 1; }
+          }
+        `}</style>
+        <Head>
+          <title>{META_TITLE}</title>
+          <meta name="description" content={META_DESC} />
+          <meta name="keywords" content={META_KEYWORDS} />
+          <meta name="robots" content="index, follow" />
+          <link rel="canonical" href={PAGE_URL} />
+          {/* Open Graph */}
+          <meta property="og:title" content={META_TITLE} />
+          <meta property="og:description" content={META_DESC} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={PAGE_URL} />
+          <meta property="og:image" content="https://www.priyamconsultancy.com/img/seo.png" />
+          {/* Twitter Card */}
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={META_TITLE} />
+          <meta name="twitter:description" content={META_DESC} />
+          <meta name="twitter:image" content="https://www.priyamconsultancy.com/img/seo.png" />
+          {/* Schema */}
+          <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        </Head>
+        <Hero />
+        <ApproachSection />
+        <Services />
+        <Process />
+        <HowWeWork />
+        <FAQSection />
+        <BlogSection />
+        <CTASection />
       </div>
     </Layout>
   );

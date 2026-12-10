@@ -7,225 +7,135 @@ const banner = "/img/woocommerce.webp";
 import Head from '@docusaurus/Head';
 
 
+const linkStyle = { color: "#ed8337", textDecoration: "none" };
+
 function SEOHead() {
   const pageUrl = "https://www.priyamconsultancy.com/woocommerce-website-development/";
-  const imageUrl = "https://www.priyamconsultancy.com/img/static-website.png";
+  const imageUrl = "https://www.priyamconsultancy.com/img/woocommerce.png";
+  const metaTitle = "WooCommerce Website Development Company in Coimbatore";
+  const metaDescription = "Build a powerful online store with our WooCommerce website development services. Get custom designs, secure payments, and seamless shopping experiences.";
+  const metaKeywords = "Woocommerce development, WooCommerce website, woocommerce development cost, woocommerce development agency, woocommerce development service, woocommerce development service coimbatore, woocommerce custom development, woocommerce payment gateway setup, WooCommerce setup services, woocommerce development company";
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@id": "https://www.priyamconsultancy.com/", "name": "Home" } },
+      { "@type": "ListItem", "position": 2, "item": { "@id": pageUrl, "name": "woocommerce-website-development" } }
+    ]
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
+    "contactPoint": [
+      { "@type": "ContactPoint", "telephone": "+91 96774 44048", "contactType": "customer support" }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61577125709962",
+      "https://www.linkedin.com/company/priyam-consultancy-services/",
+      "https://www.instagram.com/priyam_consultancy_services/",
+      "https://x.com/services91032",
+      "https://g.co/kgs/rdTYdi6"
+    ]
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.priyamconsultancy.com/woocommerce-website-development/#service",
+    "name": "WooCommerce Website Development",
+    "serviceType": "WooCommerce Website Development Services",
+    "url": pageUrl,
+    "description": "Priyam Consultancy provides professional WooCommerce website development services including custom WooCommerce stores, ecommerce website design, payment gateway integration, product management, SEO-friendly online stores and scalable ecommerce solutions across India.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Priyam Consultancy Services",
+      "url": "https://www.priyamconsultancy.com/",
+      "logo": { "@type": "ImageObject", "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png" }
+    },
+    "areaServed": { "@type": "Country", "name": "India" }
+  };
+
+  const productSchema = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "woocommerce-website-development",
+    "image": [imageUrl],
+    "description": "Best WooCommerce website development services in Coimbatore offering ecommerce website development, WooCommerce store setup, custom online stores, payment gateway integration, product management and SEO-friendly ecommerce solutions.",
+    "brand": { "@type": "Brand", "name": "Priyam Consultancy Services" },
+    "review": {
+      "@type": "Review",
+      "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" },
+      "author": { "@type": "Person", "name": "Admin" }
+    },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "4894" },
+    "offers": {
+      "@type": "Offer",
+      "url": pageUrl,
+      "priceCurrency": "USD",
+      "price": "00.00",
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/UsedCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "priyamconsultancy.com" }
+    }
+  };
+
+  // FAQ schema is built from faqData so the page and the schema always match
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a }
+    }))
+  };
 
   return (
     <Head>
       {/* ── Primary Meta ── */}
-      <title>Professional WooCommerce Development for Business Growth  </title>
-      <meta name="description" content="WooCommerce development to create secure, scalable, and easy-to-manage online stores that help grow your business and increase sales." />
-      <meta name="keywords" content="Woocommerce development, WooCommerce website, woocommerce development cost, woocommerce development agency, woocommerce development service, woocommerce development service coimbatore, woocommerce custom development, woocommerce payment gateway setup, WooCommerce setup services, woocommerce development company " />
-      <link rel="canonical" href="https://www.priyamconsultancy.com/woocommerce-website-development/" />
+      <title>{metaTitle}</title>
+      <meta name="description" content={metaDescription} />
+      <meta name="keywords" content={metaKeywords} />
+      <meta name="robots" content="index, follow" />
+      <link rel="canonical" href={pageUrl} />
 
       {/* ── Open Graph ── */}
       <meta property="og:type" content="website" />
-      <meta property="og:title" content="Professional WooCommerce Development for Business Growth  " />
-      <meta property="og:description" content="WooCommerce development to create secure, scalable, and easy-to-manage online stores that help grow your business and increase sales." />
-      <meta property="og:url" content="https://www.priyamconsultancy.com/woocommerce-website-development/" />
+      <meta property="og:title" content={metaTitle} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:url" content={pageUrl} />
       <meta property="og:image" content={imageUrl} />
       <meta property="og:site_name" content="PCS Business Solution" />
 
       {/* ── Twitter Card ── */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Professional WooCommerce Development for Business Growth  " />
-      <meta name="twitter:description" content="WooCommerce development to create secure, scalable, and easy-to-manage online stores that help grow your business and increase sales." />
+      <meta name="twitter:title" content={metaTitle} />
+      <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={imageUrl} />
 
-      {/* ── Breadcrumb List Schema ── */}
-      <script type="application/ld+json">{`
-    {
- "@context":"https://schema.org",
- "@type":"BreadcrumbList",
- "itemListElement":[
-   {
-     "@type":"ListItem",
-     "position":1,
-     "item":{
-       "@id":"https://www.priyamconsultancy.com/",
-       "name":"Home"
-     }
-   },
-   {
-     "@type":"ListItem",
-     "position":2,
-     "item":{
-       "@id":"https://www.priyamconsultancy.com/woocommerce-website-development/",
-       "name":"woocommerce-website-development"
-     }
-   }
- ]
-}
-
-
-      `}</script>
-
-      {/* ── Organization Schema ── */}
-      <script type="application/ld+json">{`
-    {
- "@context": "https://schema.org",
- "@type": "Organization",
- "name": "Priyam Consultancy Services",
- "url": "https://www.priyamconsultancy.com/",
- "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
- "contactPoint": [
-   {
-     "@type": "ContactPoint",
-     "telephone": "+91 96774 44048",
-     "contactType": "customer support"
-   }
- ],
- "sameAs": [
-   "https://www.facebook.com/profile.php?id=61577125709962",
-   "https://www.linkedin.com/company/priyam-consultancy-services/",
-   "https://www.instagram.com/priyam_consultancy_services/",
-   "https://x.com/services91032",
-   "https://g.co/kgs/rdTYdi6"
- ]
-}
-
-
-      `}</script>
-
-      {/* ── Service Schema ── */}
-      <script type="application/ld+json">{`
-    {
-  "@context":"https://schema.org",
-  "@type":"Service",
-  "@id":"https://www.priyamconsultancy.com/woocommerce-website-development/#service",
-  "name":"WooCommerce Website Development",
-  "serviceType":"WooCommerce Website Development Services",
-  "url":"https://www.priyamconsultancy.com/woocommerce-website-development/",
-  "description":"Priyam Consultancy provides professional WooCommerce website development services including custom WooCommerce stores, ecommerce website design, payment gateway integration, product management, SEO-friendly online stores and scalable ecommerce solutions across India.",
-  "provider":{
-    "@type":"Organization",
-    "name":"Priyam Consultancy Services",
-    "url":"https://www.priyamconsultancy.com/",
-    "logo":{
-      "@type":"ImageObject",
-      "url":"https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-    }
-  },
-  "areaServed":{
-    "@type":"Country",
-    "name":"India"
-  }
-}
-
-
-      `}</script>
-
-      {/* ── Product Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
-      {
-"@context": "https://schema.org/",
-"@type": "Product",
-"name": "woocommerce-website-development",
-"image": ["https://www.priyamconsultancy.com/img/woocommerce.png"],
-"description": "Best WooCommerce website development services in Coimbatore offering ecommerce website development, WooCommerce store setup, custom online stores, payment gateway integration, product management and SEO-friendly ecommerce solutions.",
-"brand": {
-"@type": "Brand",
-"name": "Priyam Consultancy Services"
-},
-"review": {
-"@type": "Review",
-"reviewRating": {
-"@type": "Rating",
-"ratingValue": "4.9",
-"bestRating": "5",
-"worstRating": "1"
-},
-"author": {
-"@type": "Person",
-"name": "Admin"
-}
-},
-"aggregateRating": {
-"@type": "AggregateRating",
-"ratingValue": "4.9",
-"reviewCount": "4894"
-},
-"offers": {
-"@type": "Offer",
-"url": "https://www.priyamconsultancy.com/woocommerce-website-development/",
-"priceCurrency": "USD",
-"price": "00.00",
-"priceValidUntil": "2026-12-31",
-"itemCondition": "https://schema.org/UsedCondition",
-"availability": "https://schema.org/InStock",
-"seller": {
-"@type": "Organization",
-"name": "priyamconsultancy.com"
-}
-}
-}
-
-      `}</script>
-
-      {/* ── FAQ Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
- { 
-  "@context": "https://schema.org", 
-  "@type": "FAQPage", 
-  "mainEntity": [{ 
-    "@type": "Question", 
-    "name": "What is WooCommerce and why should I use it for my online store?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "WooCommerce is a free WordPress plugin that turns your website into a fully functional online store. It is flexible, customizable, SEO-friendly, and scalable, making it a strong choice for businesses that want control over their store." 
-    } 
-  },{ 
-    "@type": "Question", 
-    "name": "What hosting is best for WooCommerce?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "The best hosting for WooCommerce is fast, secure, and reliable. Managed WooCommerce hosting or optimized cloud hosting works well because it supports better speed, uptime, backups, and growth. " 
-    }
-  },{ 
-    "@type": "Question", 
-    "name": "Can WooCommerce handle a large number of products and orders?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, WooCommerce can handle large catalogs and high order volumes when it is supported by proper hosting, caching, database optimization, and performance tuning." 
-    } 
-  },{ 
-    "@type": "Question", 
-    "name": "What payment gateways does WooCommerce support?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "WooCommerce supports popular payment gateways such as PayPal, Stripe, Razorpay, Square, Authorize.net, and other regional payment options. It also supports UPI, wallets, bank transfers, and custom integrations." 
-    } 
- },{ 
-    "@type": "Question", 
-    "name": "Can I migrate my existing store to WooCommerce?
-", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, your existing store can be migrated to WooCommerce. Products, customers, orders, and categories can be transferred safely using migration tools or professional support." 
-    } 
- },{ 
-    "@type": "Question", 
-    "name": "Is WooCommerce SEO-friendly?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, WooCommerce is SEO-friendly because it supports clean URLs, metadata, schema markup, responsive design, and SEO plugins. With proper optimization, it can perform very well in search results." 
-    } 
-    }] 
-}
-
-      `}</script>
+      {/* ── Schema ── */}
+      <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
     </Head>
   );
 }
 
 
 const offerData = [
-  { img: "/img/icon/woocommerence-customize.webp", label: "Customized", title: "Customized WooCommerce Solutions", desc: "Every business operates differently, so we provide tailored WooCommerce custom development aligned with your products, audience, and growth strategy. From unique features to personalized store functionality, we build scalable eCommerce solutions designed to match your long term goals", tags: ["Tailored", "Personalized", "Scalable", "Strategic"] },
+  { img: "/img/icon/woocommerence-customize.webp", label: "Customized", title: "Customized WooCommerce Solutions", desc: "Every business operates differently, so we provide tailored WooCommerce custom development aligned with your products, audience, and growth strategy. From unique features to personalized store functionality, we build scalable eCommerce solutions designed to match your long term goals.", tags: ["Tailored", "Personalized", "Scalable", "Strategic"] },
   { img: "/img/icon/woocommerence-scalable.webp", label: "Scalable", title: "Scalable & Future-Ready", desc: "Our WooCommerce websites are built to grow with your business, allowing easy product expansion, marketing tool integration, and feature upgrades without technical limitations. We ensure flexible architecture, smooth performance, and a seamless checkout experience that supports consistent long term scalability.", tags: ["Flexible", "Expandable", "Adaptive", "Futureproof"] },
-  { img: "/img/icon/woocommerence-experience.webp", label: "Experience", title: "Conversion-Focused User Experience", desc: "We design WooCommerce websites with strategic layouts, optimized product pages, simplified navigation, and streamlined checkout flows. Every element is carefully structured to reduce cart abandonment, enhance engagement, and maximize conversions for consistent revenue growth.", tags: ["Secure", "Optimized", "Stable", "Reliable"] },
-  { img: "/img/icon/woocommerence-security.webp", label: "Security", title: "Performance & Security Optimization", desc: "Our WooCommerce development services include advanced speed optimization, SSL configuration, secure hosting guidance, and strict coding standards. We implement technical best practices that enhance website stability, protect customer data, and ensure a safe, reliable, and high performing eCommerce environment.", tags: ["Engaging", "Intuitive", "Streamlined", "ConversionDriven"] },
-  { img: "/img/icon/woocommerence-delivery.webp", label: "Delivery", title: "On-Time Delivery & Ongoing Support", desc: "A structured milestone driven development workflow ensures your WooCommerce website launches on schedule without delays. Post deployment, continuous technical assistance, performance monitoring, and update support are provided to maintain stability, security, and long term business growth", tags: ["Timely", "Supportive", "Consistent", "Dependable"] },
+  { img: "/img/icon/woocommerence-security.webp", label: "Security", title: "Performance & Security Optimization", desc: (<>Our WooCommerce development services include advanced speed optimization, SSL configuration, secure hosting guidance, and strict coding standards. We implement technical best practices that enhance <a href="https://gtmetrix.com/" target="_blank" rel="noopener noreferrer" style={linkStyle}>website stability</a>, protect customer data, and ensure a safe, reliable, and high performing eCommerce environment.</>), tags: ["Secure", "Optimized", "Stable", "Reliable"] },
+  { img: "/img/icon/woocommerence-experience.webp", label: "Experience", title: "Conversion-Focused User Experience", desc: "We design WooCommerce websites with strategic layouts, optimized product pages, simplified navigation, and streamlined checkout flows. Every element is carefully structured to reduce cart abandonment, enhance engagement, and maximize conversions for consistent revenue growth.", tags: ["Engaging", "Intuitive", "Streamlined", "ConversionDriven"] },
+  { img: "/img/icon/woocommerence-delivery.webp", label: "Delivery", title: "On-Time Delivery & Ongoing Support", desc: "A structured, milestone driven development workflow ensures your WooCommerce website launches on schedule without delays. Post deployment, continuous technical assistance, proactive performance monitoring, and update support are provided to maintain stability, security, and long term sustainable business growth.", tags: ["Timely", "Supportive", "Consistent", "Dependable"] },
 ];
 
 const nodePositions = [
@@ -235,7 +145,7 @@ const nodePositions = [
   { top: "73%", left: "18%" },
   { top: "22%", left: "13%" },
 ];
-
+ 
 const connectorAngles = [-90, -18, 54, 126, 198];
 
 const includedData = [
@@ -259,17 +169,30 @@ const whyData = [
   { cls: "pcs-fb-box-tl", icon: "/img/icon/woocommerence-feat1.webp", title: "Scalable & Flexible Architecture", desc: "Our WooCommerce websites are built with flexible architecture that supports product expansion, feature upgrades, marketing integrations, and future enhancements, ensuring your online store adapts smoothly as your business grows." },
   { cls: "pcs-fb-box-tr", icon: "/img/icon/woocommerence-feat2.webp", title: "SEO-Optimized Store Structure", desc: "We implement clean URLs, optimized meta structures, schema markup, and mobile responsive frameworks to improve search visibility, enhance crawlability, and strengthen overall search engine performance from the foundation." },
   { cls: "pcs-fb-box-bl", icon: "/img/icon/woocommerence-feat3.webp", title: "Secure & Reliable Transactions", desc: "Advanced security configurations, SSL implementation, and trusted payment gateway integrations ensure safe transactions, protect sensitive customer data, and deliver a secure, reliable checkout experience across all devices." },
-  { cls: "pcs-fb-box-br", icon: "/img/icon/woocommerence-feat4.webp", title: "Advanced Reporting & Insights", desc: "Integrated reports and performance dashboards provide detailed insights into sales, customer behavior, and traffic trends, enabling data driven decisions that improve marketing strategies and overall store profitability" },
+  { cls: "pcs-fb-box-br", icon: "/img/icon/woocommerence-feat4.webp", title: "Advanced Reporting & Insights", desc: "Integrated reports and performance dashboards provide detailed insights into sales, customer behavior, and traffic trends, enabling data driven decisions that improve marketing strategies and overall store profitability." },
 ];
 
 const faqData = [
-  { q: "What is WooCommerce and why should I use it for my online store?", a: "WooCommerce is a free WordPress plugin that turns your website into a fully functional online store. It is flexible, customizable, SEO-friendly, and scalable, making it a strong choice for businesses that want control over their store." },
-  { q: "What hosting is best for WooCommerce?", a: "The best hosting for WooCommerce is fast, secure, and reliable. Managed WooCommerce hosting or optimized cloud hosting works well because it supports better speed, uptime, backups, and growth" },
-  { q: "Can WooCommerce handle a large number of products and orders?", a: "Yes, WooCommerce can handle large catalogs and high order volumes when it is supported by proper hosting, caching, database optimization, and performance tuning." },
-  { q: "What payment gateways does WooCommerce support?", a: "WooCommerce supports popular payment gateways such as PayPal, Stripe, Razorpay, Square, Authorize.net, and other regional payment options. It also supports UPI, wallets, bank transfers, and custom integrations." },
-  { q: "Can I migrate my existing store to WooCommerce?", a: "Yes, your existing store can be migrated to WooCommerce. Products, customers, orders, and categories can be transferred safely using migration tools or professional support." },
-  { q: "Is WooCommerce SEO-friendly?", a: "Yes, WooCommerce is SEO-friendly because it supports clean URLs, metadata, schema markup, responsive design, and SEO plugins. With proper optimization, it can perform very well in search results." },
+  { q: "Which hosting is best for WooCommerce?", a: "Choose reliable, secure, WooCommerce-optimized hosting, such as managed or cloud VPS plans. These give you faster load times, better uptime, automatic backups, and room to scale as your catalog grows." },
+  { q: "What is HPOS, and does my store need it?", a: "High-Performance Order Storage (HPOS) keeps orders in dedicated database tables instead of WordPress post tables. This speeds up order processing and improves scalability. It is the default for new stores on recent WooCommerce versions, and we check that your plugins are HPOS-compatible before switching." },
+  { q: "Should I use the new Cart and Checkout blocks?", a: "Recent WooCommerce versions use block-based Cart and Checkout by default for new stores. They are faster, mobile-friendly, and easier to customize. We test your payment and shipping extensions for compatibility before making the switch." },
+  { q: "Can I connect Razorpay, UPI, WhatsApp, and Shiprocket to my store?", a: "Yes. As an experienced WooCommerce website development company, we integrate Razorpay and UPI for payments, WhatsApp Business for order updates, Shiprocket for shipping and tracking, and CRM and email tools for automated follow-ups." },
+  { q: "Can I migrate my existing store to WooCommerce?", a: "Yes. We transfer products, customers, orders, and categories using migration tools and manual checks, aiming for no data loss and minimal downtime." },
+  { q: "How do I choose the right WooCommerce website development company?", a: "Look for proven WooCommerce experience, transparent pricing, integration expertise (payments, shipping, CRM), strong security practices, and post-launch support. Review their portfolio and get a free consultation to compare approaches.", link: {"text": "get a free consultation", "href": "https://www.priyamconsultancy.com/contact-us/"} },
 ];
+
+// Renders the answer as plain text, turning item.link.text into an orange link when present
+const renderFaqAnswer = (item) => {
+  if (!item.link) return item.a;
+  const [before, ...rest] = item.a.split(item.link.text);
+  return (
+    <>
+      {before}
+      <a href={item.link.href} style={linkStyle}>{item.link.text}</a>
+      {rest.join(item.link.text)}
+    </>
+  );
+};
 
 export default function PCSWebsite() {
   const [activeOffer, setActiveOffer] = useState(0);
@@ -351,10 +274,10 @@ export default function PCSWebsite() {
 
             </h1>
             <p className="wd-hero-sub">
-              Your online store should do more than just exist — it should generate revenue consistently. As a professional WooCommerce development company, we create scalable and SEO-ready WooCommerce websites that convert visitors into customers while keeping your WooCommerce development cost efficient and transparent.
+              Your online store should do more than exist. It should bring in revenue consistently. As a trusted WooCommerce Website Development Company in Coimbatore, we build scalable, SEO-ready stores that convert visitors into customers while keeping your WooCommerce development cost efficient and transparent.
             </p>
             <div className="wd-hero-actions">
-              <a className="wd-btn-fill" href="/contact-us">Get a Free Quote <span className="wd-btn-arrow">›</span></a>
+              <a className="wd-btn-fill" href="/contact-us">Connect Now <span className="wd-btn-arrow">›</span></a>
             </div>
           </div>
 
@@ -375,19 +298,18 @@ export default function PCSWebsite() {
             {/* LEFT CONTENT */}
             <div>
               <div className="partners-header1">
-                <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Strategy for WooCommerce Website Development
-                </div>
+                <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Looking for a WooCommerce Website Development Company in Coimbatore?</h2>
               </div>
-              <h2 className="wd-ap-heading">High-Performance <span>SEO-Optimized </span> WooCommerce Solutions</h2>
+              <h3 className="wd-ap-heading">High-Performance, <span>SEO-Optimized </span> WooCommerce Solutions</h3>
               <p className="wd-ap-intro">
-                Successful eCommerce websites require more than attractive design — they need speed, structure, and visibility. Our WooCommerce website development approach focuses on performance, responsiveness, SEO readiness, and seamless shopping experiences.
+                Successful eCommerce websites require more than attractive design — they need speed, structure, and visibility. Our WooCommerce <a href="https://www.priyamconsultancy.com/website-development/" style={linkStyle}>website development</a> approach focuses on performance, responsiveness, SEO readiness, and seamless shopping experiences.
 
               </p>
               <p className="wd-ap-intro">
                 We follow optimized architecture, clean coding standards, and mobile-first development practices to ensure faster loading speeds, smooth navigation, and reliable functionality across all devices and platforms.
               </p>
               <p className="wd-ap-intro">
-                As a reliable WooCommerce development company, we build search-friendly online stores integrated with analytics and webmaster tools to help businesses improve visibility, attract organic traffic, and support long-term growth.
+                As a reliable WooCommerce website development company, we build search-friendly online stores integrated with analytics and webmaster tools to help businesses improve visibility, attract organic traffic, and support long-term growth.
 
               </p>
             </div>
@@ -459,7 +381,7 @@ export default function PCSWebsite() {
               <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Key Uniqueness
               </h2>
             </div>
-            <h3 className="pcs-offer-heading">Why Should You Choose us for <span><i>WooCommerce Website Development?</i></span></h3>
+            <h3 className="pcs-offer-heading">Why Choose Us as Your <span><i>WooCommerce Website Development Company?</i></span></h3>
             <div className="pcs-offer-body">
               <div className="pcs-offer-left">
                 <div className="pcs-orbit-wrap">
@@ -517,7 +439,7 @@ export default function PCSWebsite() {
                 <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Our Expertise </h2>
               </div>
             </div>
-            <h3 className="pcs-wi5-heading">What’s Included in Our  <span><i>WooCommerce  </i></span> Development Services?</h3>
+            <h3 className="pcs-wi5-heading">What’s Included in Our <span><i>WooCommerce Website</i></span> Development Services?</h3>
             <div className="pcs-wi5-tabs">
               {includedData.map((tab, i) => (
                 <div key={i} className={`pcs-wi5-tab${openTab === i ? " open" : ""}`}>
@@ -556,7 +478,7 @@ export default function PCSWebsite() {
                   <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Workflow Process</h2>
                 </div>
               </div>
-              <h3 className="pcs-proc-title">Our  <span><i> WooCommerce Website</i></span> Development Process </h3>
+              <h3 className="pcs-proc-title">How Does Our <span><i>WooCommerce Development Process</i></span> Work, Step by Step?</h3>
             </div>
             <div className="pcs-proc-grid">
               {processSteps.map((step, i) => (
@@ -584,7 +506,7 @@ export default function PCSWebsite() {
                 <div className="partners-header1" style={{ marginBottom: '10px', textAlign: 'center' }}>
                   <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Key Service Features </h2>
                 </div>
-              </div>            <h3 className="pcs-fb-title">Features of our  <span><i> WooCommerce </i></span> Development Services</h3>
+              </div>            <h3 className="pcs-fb-title">What Features Will Your <span><i>WooCommerce Store</i></span> Have?</h3>
             </div>
             <div className="pcs-fb-grid">
               <div className="pcs-fb-vline"></div>
@@ -643,7 +565,7 @@ export default function PCSWebsite() {
                     </div>
                     {active === i && (
                       <div className="faq-answer">
-                        {item.a}
+                        {renderFaqAnswer(item)}
                       </div>
                     )}
                   </div>
@@ -660,7 +582,7 @@ export default function PCSWebsite() {
                     </div>
                     {active === i + 3 && (
                       <div className="faq-answer">
-                        {item.a}
+                        {renderFaqAnswer(item)}
                       </div>
                     )}
                   </div>

@@ -9,6 +9,12 @@ const banner = "/img/hr-strategy.webp";
 
 const pageUrl = "https://www.priyamconsultancy.com/hr-strategy-and-policy-development/";
 const imageUrl = "https://www.priyamconsultancy.com/img/hr-strategy.png";
+const metaTitle = "HR Strategy Development | HR Policy Development Services";
+const metaDescription = "Enhance your workforce with our expert HR Strategy and Policy Development services. Implement customized HR policies, support compliance, and plan for the future.";
+const metaKeywords = "hr consultancy in coimbatore, hr services coimbatore, hr company in coimbatore, hr succession planning, hr policy development services, performance improvement plans, employee retention strategy, Organisation Development, Succession planning, Human Resource Policies and Strategies, organisation structure design";
+
+// Internal and external links: orange, no underline
+const linkStyle = { color: "#ed8337", textDecoration: "none" };
 
 const schemaData = [
   // Breadcrumb List Schema
@@ -29,7 +35,7 @@ const schemaData = [
         "position": 2,
         "item": {
           "@id": "https://www.priyamconsultancy.com/hr-strategy-and-policy-development/",
-          "name": "HR Strategy and Policy Development"
+          "name": "hr-strategy-and-policy-development"
         }
       }
     ]
@@ -86,7 +92,7 @@ const schemaData = [
   {
     "@context": "https://schema.org/",
     "@type": "Product",
-    "name": "HR Strategy & Policy Development Services in Coimbatore",
+    "name": "hr-strategy-and-policy-development",
     "image": ["https://www.priyamconsultancy.com/img/hr-strategy.png"],
     "description": "Best HR strategy and policy development services in Coimbatore offering HR framework creation, employee policy development, workforce planning, compliance policies and organizational HR solutions for businesses.",
     "brand": {
@@ -114,73 +120,18 @@ const schemaData = [
     "offers": {
       "@type": "Offer",
       "url": "https://www.priyamconsultancy.com/hr-strategy-and-policy-development/",
-      "priceCurrency": "INR",
-      "price": "0",
-      "priceValidUntil": "2026-12-31",
-      "itemCondition": "https://schema.org/NewCondition",
+      "priceCurrency": "USD",
+      "price": "00.00",
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/UsedCondition",
       "availability": "https://schema.org/InStock",
       "seller": {
         "@type": "Organization",
-        "name": "Priyam Consultancy Services"
+        "name": "priyamconsultancy.com"
       }
     }
-  },
-
-  // FAQ Schema
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What Does HR Strategy and Policy Development Include?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It includes full scope planning, drafting, implementation, and consultation around your HR strategy, HR policy development, and overall human resource management framework."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can PCS Help Us Develop HR Policies From Scratch?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. We specialize in development of HR policies that are tailored to your size, industry and growth stage."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How Frequently Should HR Policies Be Reviewed And Updated?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We recommend reviewing HR policies annually and/or when there are significant regulatory or organizational changes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can You Support Policy Development For Remote Or Geographically Dispersed Teams?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! We develop HR strategies and policies for hybrid, remote, and in-office workforces operating in multiple locations."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What Makes PCS A Trusted Partner For HR Strategy And Development Policy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We integrate compliance, business goals and employee needs into our approach. With extensive knowledge around human resource management, we are able to make HR policy development and HR strategy development practically and future-ready."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can PCS Support Leadership Hiring And Organizational Design?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Extended HR advisory includes org structures, succession planning, and leadership hiring strategies as part of a bundle of human resource policies and strategies."
-        }
-      }
-    ]
   }
+  // FAQ schema is built from faqData inside the component so it always matches the visible FAQs
 ];
 
 
@@ -288,53 +239,52 @@ const processSteps = {
 const servicesTabs = [
   {
     label: "Understand & Audit",
-    icon: <img src="/img/icon/hr-policy-aduit.webp" alt="Search" />,
+    icon: <img src="/img/icon/hr-policy-aduit.webp" alt="Understand & Audit" />,
     title: "Understand & Audit",
-    desc: "We start by identifying your current HR policies and organizational structure, analyzing what works and where the gaps are, and evaluating how your current human resource management fits your business needs.",
+    desc: "We start by reviewing your current HR policies and organisational structure, analysing what works and where the gaps are, and evaluating how your human resource management fits your business needs.",
     features: [],
-    tags: ["Review HRPolicies", "Analyze OrganizationStructure", "Identify ProcessGaps", "Evaluate WorkforceAlignment"],
+    tags: ["Review HR Policies", "Analyze Organization Structure", "Identify Process Gaps", "Evaluate Workforce Alignment"],
   },
   {
     label: "Strategize & Customize",
-    icon: <img src="/img/icon/hr-policy-strategize.webp" alt="Plan" />,
+    icon: <img src="/img/icon/hr-policy-strategize.webp" alt="Strategize & Customize" />,
     title: "Strategize & Customize",
-    desc: "There are no cookie-cutter templates. Our process creates a custom HR strategy development framework, with policy blueprints tailored to your industry, size and organizational context. Everything, from workforce planning to onboarding policy, is laid out.",
+    desc: "There are no cookie-cutter templates. We build a custom HR strategies planning framework, with policy blueprints tailored to your industry, size, and context, covering everything from workforce planning to onboarding.",
     features: [],
-    tags: ["Develop HRStrategies", "Customize PolicyFrameworks", "Plan WorkforceStructures", "Align BusinessObjectives"],
+    tags: ["Develop HR Strategies", "Customise Policy Frameworks", "Plan Workforce Structures", "Align Business Objectives"],
   },
   {
     label: "Draft & Align",
-    icon: <img src="/img/icon/hr-policy-draft.webp" alt="Align" />,
+    icon: <img src="/img/icon/hr-policy-draft.webp" alt="Draft & Align" />,
     title: "Draft & Align",
     desc: "We develop or revise your HR policies, taking care to comply with the law, be culturally relevant, and to be operationally clear. All policies are subject to internal alignment reviews to ensure that they can be adopted across departments.",
     features: [],
-    tags: ["Draft HRPolicies", "Ensure LegalCompliance", "Maintain CulturalRelevance", "Conduct AlignmentReviews"],
+    tags: ["Draft HR Policies", "Ensure Legal Compliance", "Maintain Cultural Relevance", "Conduct Alignment Reviews"],
   },
   {
     label: "Monitor & Optimize",
-    icon: <img src="/img/icon/hr-policy-monitor.webp" alt="Check" />,
+    icon: <img src="/img/icon/hr-policy-monitor.webp" alt="Monitor & Optimize" />,
     title: "Monitor & Optimize",
     desc: "Policies have power only when communicated and executed. We support your leaders and HR staff by training them to implement the new human resource policies and strategies consistently and easily.",
     features: [],
-    tags: ["Train LeadershipTeams", "Support PolicyExecution", "Monitor ImplementationConsistency", "Improve HRProcesses"],
+    tags: ["Train Leadership Teams", "Support Policy Execution", "Monitor Implementation Consistency", "Improve HR Processes"],
   },
   {
     label: "Implement & Enable",
-    icon: <img src="/img/icon/hr-policy-implement.webp" alt="Implement" />,
+    icon: <img src="/img/icon/hr-policy-implement.webp" alt="Implement & Enable" />,
     title: "Implement & Enable",
     desc: "Execution is beyond circulation. We work with you and your HR and leadership teams to do internal rollouts, have conversations, and provide toolkits and communication plans that allow a smooth and consistent adoption.",
     features: [],
-    tags: ["Execute InternalRollouts", "Provide CommunicationPlans", "Deliver HRToolkits", "Enable SmoothAdoption"],
+    tags: ["Execute Internal Rollouts", "Provide Communication Plans", "Deliver HR Toolkits", "Enable Smooth Adoption"],
   },
   {
     label: "Review & Refine",
-    icon: <img src="/img/icon/hr-policy-refine.webp" alt="Refine" />,
+    icon: <img src="/img/icon/hr-policy-refine.webp" alt="Review & Refine" />,
     title: "Review & Refine",
     desc: "Keep policies current and compliant with regular audits. Whether caused by regulations or organizational evolution, we believe in the proactive approach of updating strategies and their supporting documentation to remain ahead of risk exposure and match the workforce.",
     features: [],
-    tags: ["Conduct PolicyAudits", "Update HRStrategies", "Reduce ComplianceRisks", "Adapt WorkforcePolicies"],
+    tags: ["Conduct Policy Audits", "Update HR Strategies", "Reduce Compliance Risks", "Adapt Workforce Policies"],
   },
-
 ];
 
 // ── COMPONENTS ────────────────────────────────────────────────────
@@ -356,14 +306,14 @@ function HeroSection() {
         <div className="h-badge"><div className="badge-dot" />HR & Policy Development</div>
         <h1 className="hero-heading">
           Strategic HR & Policy
-          <span className="hl lined">Development</span> for Businesses
+          <span className="hl lined" style={{margin:'0px'}}>Development</span> for Businesses
 
         </h1>
-        <ul className="hero-sub">
+        <ul className="hero-sub" style={{margin:'0px'}}>
           <li>Accuracy That Builds a Strong Workforce.</li>
           <li>Compliance You Never Have to Worry About.</li>
           <li>Cut Down HR Guesswork.</li>
-          <li>Scalable HR Strategy and Policy Development.</li>
+          <li>Scalable HR strategies in Coimbatore and policy development.</li>
         </ul>
         <div className="hero-actions">
           <a className="btn-fill" href="/contact-us">Explore More <span className="btn-arrow">›</span></a>
@@ -373,7 +323,7 @@ function HeroSection() {
       <div className="hero-right">
         <img
           src={banner}
-          alt="Banner"
+          alt="HR Strategy and Policy Development Banner"
           style={{ width: "100%", height: "auto", objectFit: "contain", position: "relative", zIndex: 5, animation: "fadeUp .9s .15s ease both" }}
         />
       </div>
@@ -444,17 +394,13 @@ function ApproachSection() {
           </div>
           <h2 className="ap2-heading">HR Clarity for  <span>Every Stage</span> of Growth</h2>
           <p className="ap-intro">
-            PCS supports startups and enterprises with tailored HR strategies and policy development designed to create structured, scalable, and compliant workforce management systems.
-
-
+            PCS delivers HR strategies in Coimbatore for startups and enterprises, combining tailored organisation development, HR strategies planning, and policy development to create structured, scalable, and compliant workforce management systems.
           </p>
           <p className="ap-intro">
-            Our team combines industry expertise with a compliance-first approach to develop HR frameworks that improve operational clarity, employee management, and organizational stability.
-
+            As a trusted HR consultancy in Coimbatore, our team combines industry expertise with a compliance-first approach to build HR frameworks that improve operational clarity, employee management, and organisational stability.
           </p>
           <p className="ap-intro">
-            Whether creating new HR policies or refining existing structures, PCS helps businesses make faster, smarter, and more confident workforce management decisions.
-
+            Whether you need new HR policies or a refresh of existing structures, our HR services in Coimbatore help you make faster, smarter, and more confident workforce decisions. Ready to start? <a href="https://www.priyamconsultancy.com/contact-us/" style={linkStyle}>Talk to our team.</a>
           </p>
         </div>
 
@@ -533,7 +479,7 @@ const stepFlowData = [
     // color: "#e03e52",
     bg: "rgba(224,62,82,0.08)",
     title: "Compliance Guaranteed",
-    desc: "Our HR policies are developed with a compliance-first approach to ensure legal accuracy, risk reduction, and regulatory alignment consistently.",
+    desc: (<>Our HR policies are built to be legally accurate and aligned with regulations such as those published by the <a href="https://labour.gov.in/" target="_blank" rel="noopener noreferrer" style={linkStyle}>Ministry of Labour & Employment, Government of India</a>, reducing risk consistently.</>),
     icon: (
       <img src="/img/icon/hr-policy-compliance-guaranted.webp" alt="icon" style={{ width: "30px", height: "30px" }} />
     ),
@@ -543,7 +489,7 @@ const stepFlowData = [
     // color: "#d97706",
     bg: "rgba(217,119,6,0.08)",
     title: "Structured Implementation",
-    desc: "PCS ensures smooth HR policy execution through structured processes, leadership coordination, employee communication, and implementation-focused operational supp",
+    desc: "PCS ensures smooth HR policy execution through structured processes, leadership coordination, employee communication, and implementation-focused operational support.",
     icon: (
       <img src="/img/icon/hr-policy-structured.webp" alt="icon" style={{ width: "30px", height: "30px" }} />
     ),
@@ -626,16 +572,13 @@ function ServicesSection() {
             </div>
             <div className="svc-tcard-body">
               <div className="svc-tcard-desc">
-                We handle HR Policy Development end-to-end from setting the cultural tone to ensuring full compliance.
-
-
+                We handle HR policy development end to end, from setting the cultural tone to ensuring full compliance.
               </div>
               <ul className="svc-tcard-points">
-                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Strategic HR Policy Development aligned to your organization’s goals</li>
+                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Strategic HR policy development aligned to your organisation’s goals</li>
                 <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Employee handbooks, codes of conduct, leave and benefits policies</li>
-                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Department-specific and role-based HR policies</li>
+                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Department-specific and role-based human resource policies and strategies</li>
                 <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Policy reviews for clarity, tone, accessibility, and legal compliance</li>
-
               </ul>
             </div>
             <div className="svc-tcard-footer"></div>
@@ -651,15 +594,14 @@ function ServicesSection() {
             </div>
             <div className="svc-tcard-body">
               <div className="svc-tcard-desc">
-                For businesses that don’t just want to grow but grow with purpose, structure, and clarity.
-
+                For businesses that want to grow with purpose, structure, and clarity, our HR strategies planning gives leadership a practical roadmap.
               </div>
               <ul className="svc-tcard-points">
-                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Long-term HR strategy development roadmap creation</li>
-                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Role clarity, workforce planning, and growth alignment</li>
-                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Succession planning, leadership framework, and org design</li>
+                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Long-term HR strategies planning and roadmap creation</li>
+                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Organisation development, role clarity, workforce planning, and growth alignment</li>
+                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Organisation structure design, succession planning, and leadership frameworks</li>
+                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Performance improvement plans and employee retention strategy tied to business goals</li>
                 <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Integration with business goals and operational strategy</li>
-
               </ul>
             </div>
             <div className="svc-tcard-footer"></div>
@@ -676,14 +618,12 @@ function ServicesSection() {
             <div className="svc-tcard-body">
               <div className="svc-tcard-desc">
                 When HR feels overwhelming, we bring structure. When there’s confusion, we bring clarity.
-
-
               </div>
               <ul className="svc-tcard-points">
                 <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Audit of current HR policies and compliance risks</li>
                 <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Evaluation of workforce structures and reporting lines</li>
-                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Alignment with labor laws, DEI goals, and market practices</li>
-                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Risk mitigation, documentation standardization, and advisory</li>
+                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Alignment with labour laws, DEI goals, and market practices</li>
+                <li><span className="svc-pt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg></span>Risk mitigation, documentation standardisation, and advisory</li>
               </ul>
             </div>
             <div className="svc-tcard-footer"></div>
@@ -710,16 +650,13 @@ function TabServiceSection() {
         {/* Header */}
         <div className="bfr-header">
           <div className="partners-header1"  style={{ textAlign: 'center' }}>
-            <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Proven HR Strategy & Policy Development
-            </h2>
+            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Proven HR Strategy & Policy Development</div>
           </div>
-          <h3 className="bfr-title">
-            Our Proven  <span><i>HR Strategy and Policy </i> </span> Development Process
-          </h3>
+          <h2 className="bfr-title">
+            Our Proven <span><i>HR Strategy and Policy</i></span> Development Process
+          </h2>
           <p className="bfr-sub">
-            We turn HR challenges into strategic advantages with a clear, proven framework built for real-world impact.
-
-
+            We turn HR challenges into strategic advantages with a clear framework built for real-world impact, from organisation development to HR strategies planning.
           </p>
         </div>
 
@@ -757,7 +694,7 @@ function TabServiceSection() {
 
             {/* Left */}
             <div className="bfr-panel-left">
-              <h4 className="bfr-panel-title">{svc.title}</h4>
+              <h3 className="bfr-panel-title">{svc.title}</h3>
               <p className="bfr-panel-desc">{svc.desc}</p>
               <ul className="bfr-features">
                 {svc.features.map((f, i) => (
@@ -804,15 +741,12 @@ function StepFlowSection() {
         <div className="sf-header">
           <div className="partners-header1" style={{ textAlign: "center" }}>
             <div className="partners-eyebrow" style={{ marginBottom: "16px", color: "var(--orange)" }}>
-              Why PCS?
+              Key Uniqueness
             </div>
           </div>
-          <h2 className="sf-heading">Why Priyam Consultancy Services, <span><i>HR Strategy and Policy Development </i></span> Works for Growing Businesses</h2>
+          <h2 className="sf-heading">Why PCS for <span><i>HR Strategy and Policy Development</i></span> Works for Growing Businesses</h2>
           <p className="sf-subtext">
-            At Priyam Consultancy Services, we recognize that many organizations experience fragmented processes, outdated policies, and unclear responsibilities. Therefore, our services in HR Strategy and Policy Development simplify the complexity of HR by crafting systems to be practical, compliant, and suitable for your organization. Whether it is policy writing or planning for a future strategic workforce, we focus on providing your organization with a resilient HR foundation that is scalable and future-proof.
-
-
-
+            At PCS, we recognize that many organizations experience fragmented processes, outdated policies, and unclear responsibilities. Therefore, our services in HR Strategy and Policy Development simplify the complexity of HR by crafting systems to be practical, compliant, and suitable for your organization.
           </p>
         </div>
 
@@ -865,12 +799,12 @@ function StepFlowSection() {
 
 // faq section
 const faqData = [
-  { q: "Can You Support Policy Development For Remote Or Geographically Dispersed Teams?", a: "Yes! We develop HR strategies and policies for hybrid, remote, and in-office workforces operating in multiple locations." },
-  { q: "What Does HR Strategy and Policy Development Include?", a: "It includes full scope planning, drafting, implementation, and consultation around your HR strategy, HR policy development, and overall human resource management framework." },
-  { q: "How Frequently Should HR Policies Be Reviewed And Updated?", a: "We recommend reviewing HR policies annually and/or when there are significant regulatory or organizational changes." },
-  { q: "What Makes PCS A Trusted Partner For HR Strategy And Development Policy?", a: "We integrate compliance, business goals and employee needs into our approach. With extensive knowledge around human resource management, we are able to make HR policy development and HR strategy development practically and future-ready." },
-  { q: "Can PCS Help Us Develop HR Policies From Scratch?", a: "Yes. We specialize in development of HR policies that are tailored to your size, industry and growth stage." },
-  { q: "Can PCS Support Leadership Hiring And Organizational Design?", a: "Yes. Extended HR advisory includes org structures, succession planning, and leadership hiring strategies as part of a bundle of human resource policies and strategies." },
+  { q: "What does HR strategy and policy development include?", a: "It covers planning, drafting, implementation, and consultation across your HR strategy, HR policy development, and overall human resource management framework." },
+  { q: "Can PCS help us develop HR policies from scratch?", a: "Yes. We develop HR policies tailored to your size, industry, and growth stage." },
+  { q: "How often should HR policies be reviewed and updated?", a: "We recommend an annual review, and again whenever there are significant regulatory or organisational changes." },
+  { q: "Can you support remote or geographically dispersed teams?", a: "Yes. We build HR strategies and policies for hybrid, remote, and in-office workforces across multiple locations." },
+  { q: "What makes PCS a trusted partner for HR strategy and policy development?", a: "We integrate compliance, business goals, and employee needs. With deep knowledge of human resource management and organisation development, we make HR policy and strategy practical and future-ready." },
+  { q: "Can PCS support leadership hiring and organisational design?", a: "Yes. Our advisory covers organisation structure design, succession planning, and leadership hiring as part of a bundle of human resource policies and strategies." },
 ];
 function FAQSection() {
   const [active, setActive] = useState(null);
@@ -931,26 +865,38 @@ function FAQSection() {
 }
 
 export default function HRConsultancy() {
+  // FAQ schema is built from faqData so the page and the schema always match
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a }
+    }))
+  };
+
   return (
     <Layout >
       <Head>
-        <title>HR Strategy Development | HR Policy Development Services </title>
-        <meta name="description" content=" Enhance your workforce with our expert HR Strategy and Policy Development services. Implement customized HR policies, support compliance, and plan for the future. " />
-
-        <meta name="keywords" content="HR Strategy, HR Policy Development, HR Strategy Development, Developing HR Policies, HR Policies, Human Resource Management, HR Policy Development, Human Resource Policies and Strategies, HR Strategy and Policy Development" />
-        <link rel="canonical" href="https://www.priyamconsultancy.com/hr-strategy-and-policy-development/" />
-        <meta property="og:title" content="HR Strategy Development | HR Policy Development Services" />
-        <meta property="og:description" content=" Enhance your workforce with our expert HR Strategy and Policy Development services. Implement customized HR policies, support compliance, and plan for the future. " />
-        <meta property="og:url" content="https://www.priyamconsultancy.com/hr-strategy-and-policy-development/" />
-        <meta property="og:image" content="https://www.priyamconsultancy.com/img/hr-strategy.png" />
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <meta name="keywords" content={metaKeywords} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={imageUrl} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="HR Strategy Development | HR Policy Development Services" />
-        <meta name="twitter:description" content=" Enhance your workforce with our expert HR Strategy and Policy Development services. Implement customized HR policies, support compliance, and plan for the future. " />
-        <meta name="twitter:image" content="https://www.priyamconsultancy.com/img/hr-strategy.png" />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:image" content={imageUrl} />
         {schemaData.map((schema, i) => (
           <script key={i} type="application/ld+json">{JSON.stringify(schema)}</script>
         ))}
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Head>
       <div className="hr-page pg-strategy">
         <HeroSection />

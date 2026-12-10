@@ -7,217 +7,126 @@ const banner = "/img/ecommerce.webp";
 import Head from '@docusaurus/Head';
 
 
+const linkStyle = { color: "#ed8337", textDecoration: "none" };
+
 function SEOHead() {
   const pageUrl = "https://www.priyamconsultancy.com/e-commerce-website-development/";
-  const imageUrl = "https://www.priyamconsultancy.com/img/static-website.png";
+  const imageUrl = "https://www.priyamconsultancy.com/img/ecommerce.png";
+  const metaTitle = "Ecommerce Website Development Company in Coimbatore";
+  const metaDescription = "Ecommerce website development services to build secure, and user-friendly online stores that boost sales, improve customer experience.";
+  const metaKeywords = "ecommerce website development, ecommerce website, e commerce website company in coimbatore, B2B ecommerce website, ecommerce website development agency, custom ecommerce website development, custom ecommerce website development india, ecommerce SEO services, ecommerce website maintenance services";
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@id": "https://www.priyamconsultancy.com/", "name": "Home" } },
+      { "@type": "ListItem", "position": 2, "item": { "@id": pageUrl, "name": "e-commerce-website-development" } }
+    ]
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
+    "contactPoint": [
+      { "@type": "ContactPoint", "telephone": "+91 96774 44048", "contactType": "customer support" }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61577125709962",
+      "https://www.linkedin.com/company/priyam-consultancy-services/",
+      "https://www.instagram.com/priyam_consultancy_services/",
+      "https://x.com/services91032",
+      "https://g.co/kgs/rdTYdi6"
+    ]
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.priyamconsultancy.com/e-commerce-website-development/#service",
+    "name": "E-Commerce Website Development",
+    "serviceType": "E-Commerce Website Development Services",
+    "url": pageUrl,
+    "description": "Priyam Consultancy provides professional e-commerce website development services including custom online store development, shopping cart integration, payment gateway setup, product management, mobile-responsive ecommerce websites and scalable online business solutions across India.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Priyam Consultancy Services",
+      "url": "https://www.priyamconsultancy.com/",
+      "logo": { "@type": "ImageObject", "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png" }
+    },
+    "areaServed": { "@type": "Country", "name": "India" }
+  };
+
+  // Product schema exactly as supplied in the schema document
+  const productSchema = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "Digital Transformation and Digital Marketing Agency",
+    "image": ["https://www.priyamconsultancy.com/wp-content/uploads/2025/10/who-we-are.webp"],
+    "description": "Leading digital transformation and marketing agency in India offering SEO, PPC, SMM, web & app development, and automation solutions to accelerate business growth.",
+    "mpn": "priyamconsultancy.com",
+    "brand": { "@type": "Brand", "name": "Priyam Consultancy Services" },
+    "review": {
+      "@type": "Review",
+      "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" },
+      "author": { "@type": "Person", "name": "Admin" }
+    },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "4521" },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://www.priyamconsultancy.com/",
+      "priceCurrency": "USD",
+      "price": "00.00",
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/UsedCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "priyamconsultancy.com" }
+    }
+  };
+
+  // FAQ schema is built from faqData so the page and the schema always match
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a }
+    }))
+  };
 
   return (
     <Head>
       {/* ── Primary Meta ── */}
-      <title>Ecommerce Website Development Company in Coimbatore   </title>
-      <meta name="description" content="Ecommerce website development services to build secure, and user-friendly online stores that boost sales, improve customer experience. " />
-      <meta name="keywords" content="ecommerce website development, ecommerce website, e commerce website company in coimbatore, B2B ecommerce website, ecommerce website development agency, custom ecommerce website development, custom ecommerce website development india, ecommerce SEO services, ecommerce website maintenance services" />
-      <link rel="canonical" href="https://www.priyamconsultancy.com/e-commerce-website-development/" />
+      <title>{metaTitle}</title>
+      <meta name="description" content={metaDescription} />
+      <meta name="keywords" content={metaKeywords} />
+      <link rel="canonical" href={pageUrl} />
+      <meta name="robots" content="index, follow" />
 
       {/* ── Open Graph ── */}
       <meta property="og:type" content="website" />
-      <meta property="og:title" content="Ecommerce Website Development Company in Coimbatore   " />
-      <meta property="og:description" content="Ecommerce website development services to build secure, and user-friendly online stores that boost sales, improve customer experience. " />
-      <meta property="og:url" content="https://www.priyamconsultancy.com/e-commerce-website-development/" />
+      <meta property="og:title" content={metaTitle} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:url" content={pageUrl} />
       <meta property="og:image" content={imageUrl} />
       <meta property="og:site_name" content="PCS Business Solution" />
 
       {/* ── Twitter Card ── */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Ecommerce Website Development Company in Coimbatore   " />
-      <meta name="twitter:description" content="Ecommerce website development services to build secure, and user-friendly online stores that boost sales, improve customer experience. " />
+      <meta name="twitter:title" content={metaTitle} />
+      <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={imageUrl} />
 
-      {/* ── Breadcrumb List Schema ── */}
-      <script type="application/ld+json">{`
-  {
- "@context":"https://schema.org",
- "@type":"BreadcrumbList",
- "itemListElement":[
-   {
-     "@type":"ListItem",
-     "position":1,
-     "item":{
-       "@id":"https://www.priyamconsultancy.com/",
-       "name":"Home"
-     }
-   },
-   {
-     "@type":"ListItem",
-     "position":2,
-     "item":{
-       "@id":"https://www.priyamconsultancy.com/e-commerce-website-development/",
-       "name":"e-commerce-website-development"
-     }
-   }
- ]
-}
-
-      `}</script>
-
-      {/* ── Organization Schema ── */}
-      <script type="application/ld+json">{`
-    {
- "@context": "https://schema.org",
- "@type": "Organization",
- "name": "Priyam Consultancy Services",
- "url": "https://www.priyamconsultancy.com/",
- "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
- "contactPoint": [
-   {
-     "@type": "ContactPoint",
-     "telephone": "+91 96774 44048",
-     "contactType": "customer support"
-   }
- ],
- "sameAs": [
-   "https://www.facebook.com/profile.php?id=61577125709962",
-   "https://www.linkedin.com/company/priyam-consultancy-services/",
-   "https://www.instagram.com/priyam_consultancy_services/",
-   "https://x.com/services91032",
-   "https://g.co/kgs/rdTYdi6"
- ]
-}
-
-
-      `}</script>
-
-      {/* ── Service Schema ── */}
-      <script type="application/ld+json">{`
-  {
-  "@context":"https://schema.org",
-  "@type":"Service",
-  "@id":"https://www.priyamconsultancy.com/e-commerce-website-development/#service",
-  "name":"E-Commerce Website Development",
-  "serviceType":"E-Commerce Website Development Services",
-  "url":"https://www.priyamconsultancy.com/e-commerce-website-development/",
-  "description":"Priyam Consultancy provides professional e-commerce website development services including custom online store development, shopping cart integration, payment gateway setup, product management, mobile-responsive ecommerce websites and scalable online business solutions across India.",
-  "provider":{
-    "@type":"Organization",
-    "name":"Priyam Consultancy Services",
-    "url":"https://www.priyamconsultancy.com/",
-    "logo":{
-      "@type":"ImageObject",
-      "url":"https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-    }
-  },
-  "areaServed":{
-    "@type":"Country",
-    "name":"India"
-  }
-}
-
-
-      `}</script>
-
-      {/* ── Product Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
-   {  
-"@context": "https://schema.org/",  
-"@type": "Product",  
-"name": "Digital Transformation and Digital Marketing Agency",  
-"image": ["https://www.priyamconsultancy.com/wp-content/uploads/2025/10/who-we-are.webp"],  
-"description": "Leading digital transformation and marketing agency in India offering SEO, PPC, SMM, web & app development, and automation solutions to accelerate business growth.",  
-"mpn": "priyamconsultancy.com",  
-"brand": {  
-"@type": "Brand",  
-"name": "Priyam Consultancy Services"  
-},  
-"review": {  
-"@type": "Review",  
-"reviewRating": {  
-"@type": "Rating",  
-"ratingValue": "4.9",  
-"bestRating": "5",  
-"worstRating": "1"  
-},  
-"author": {  
-"@type": "Person",  
-"name": "Admin"  
-}  
-},  
-"aggregateRating": {  
-"@type": "AggregateRating",  
-"ratingValue": "4.9",  
-"reviewCount": "4521"  
-},  
-"offers": {  
-"@type": "Offer",  
-"url": "https://www.priyamconsultancy.com/",  
-"priceCurrency": "USD",  
-"price": "00.00",  
-"priceValidUntil": "2025-12-31",  
-"itemCondition": "https://schema.org/UsedCondition",  
-"availability": "https://schema.org/InStock",  
-"seller": {  
-"@type": "Organization",  
-"name": "priyamconsultancy.com"  
-}  
-}  
-}  
-
-
-      `}</script>
-
-      {/* ── FAQ Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
- { 
-  "@context": "https://schema.org", 
-  "@type": "FAQPage", 
-  "mainEntity": [{ 
-    "@type": "Question", 
-    "name": "How do you develop an e-commerce website?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "We develop e-commerce websites through a structured process that includes planning, design, platform selection, product setup, payment integration, testing, and launch support." 
-    } 
-  },{ 
-    "@type": "Question", 
-    "name": "What features does a good e-commerce website need?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "A strong e-commerce website should include mobile responsiveness, secure checkout, fast loading speed, product filters, SEO optimization, and analytics integration." 
-    }
-  },{ 
-    "@type": "Question", 
-    "name": "Which platform is best for e-commerce website development?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "The best platform depends on your business needs. Shopify, WooCommerce, and Magento are popular options, and the right choice depends on your products, budget, and growth plans." 
-    } 
-  },{ 
-    "@type": "Question", 
-    "name": "Will my e-commerce website be mobile-friendly?
-", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, every e-commerce website we develop is fully responsive and optimized for mobile users." 
-    } 
- },{ 
-    "@type": "Question", 
-    "name": "How do you ensure the security of my e-commerce website?
-", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "We use SSL, secure payment processing, firewall protection, and regular security checks to help protect your online store." 
-    } 
- },{ 
-    "@type": "Question", 
-    "name": "Can you migrate my existing store to a new e-commerce platform?", 
-    "acceptedAnswer": { 
-      "@type": "Answer", 
-      "text": "Yes, we provide secure migration services to move your existing store to a new platform with minimal disruption." 
-    } 
-    }] 
-}
-
-
-      `}</script>
+      {/* ── Schema ── */}
+      <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
     </Head>
   );
 }
@@ -227,9 +136,9 @@ function SEOHead() {
 const offerData = [
   { img: "/img/icon/ecommerence-customize.webp", label: "Customized", title: "Fully Customized Development", desc: "We build tailor-made ecommerce websites designed specifically for your products, audience behavior, and internal operations — offering complete flexibility, scalability, full ownership, seamless future expansion, and optimized performance.", tags: ["Tailored", "Flexible", "Scalable", "Optimized"] },
   { img: "/img/icon/ecommerence-marketplace.webp", label: "Marketplace", title: "Marketplace Integration Capability", desc: "Your ecommerce platform can be integrated with major marketplaces such as Amazon, Flipkart, and Meesho, enabling synchronized inventory, centralized order management, and streamlined multi-channel selling.", tags: ["Integrated", "Centralized", "Connected", "Streamlined"] },
-  { img: "/img/icon/ecommerence-scalable.webp", label: "Scalable", title: "B2B, B2C & D2C Scalable Architecture", desc: "Our custom ecommerce solutions support B2B, B2C, and D2C models with flexible pricing, bulk ordering, distributor panels, role-based access, and scalable infrastructure to handle growing demand seamlessly.", tags: ["Versatile", "Structured", "Adaptive", "Expandable"] },
-  { img: "/img/icon/ecommerence-security.webp", label: "Security", title: "Performance & Security Optimization", desc: "We implement SSL security, encrypted payment processing, optimized database structures, and performance enhancements to ensure stability, speed, and advanced data protection.", tags: ["Protected", "Fast", "Stable", "Secure"] },
-  { img: "/img/icon/ecommerence-support.webp", label: "Support", title: "Ongoing Support & Maintenance", desc: "Dedicated maintenance services include updates, monitoring, technical troubleshooting, and system enhancements to ensure uninterrupted performance and long-term business growth.", tags: ["Maintained", "Consistent", "Supportive", "Reliable"] },
+  { img: "/img/icon/ecommerence-scalable.webp", label: "Scalable", title: "B2B, B2C & D2C Scalable Architecture", desc: "Our custom ecommerce solutions support B2B, B2C, and D2C models with flexible pricing, bulk ordering, distributor panels, role-based access, and scalable infrastructure to handle growing demand seamlessly.", tags: ["Expandable", "Adaptive", "Structured", "Versatile"] },
+  { img: "/img/icon/ecommerence-security.webp", label: "Security", title: "Performance & Security Optimization", desc: "We implement SSL security, encrypted payment processing, optimized database structures, and performance enhancements to ensure stability, speed, and advanced data protection.", tags: ["Secure", "Stable", "Fast", "Protected"] },
+  { img: "/img/icon/ecommerence-support.webp", label: "Support", title: "Ongoing Support & Maintenance", desc: "Dedicated maintenance services include updates, monitoring, technical troubleshooting, and system enhancements to ensure uninterrupted performance and long-term business growth.", tags: ["Reliable", "Supportive", "Consistent", "Maintained"] },
 ];
 
 const nodePositions = [
@@ -244,18 +153,18 @@ const connectorAngles = [-90, -18, 54, 126, 198];
 
 const includedData = [
   { num: "01", icon: "/img/icon/ecommerence-business.webp", title: "Business Strategy & Technical Planning", desc: "We analyze your revenue model, product structure, target audience, and operational workflow to define the most efficient, scalable, and performance-driven ecommerce architecture aligned with long-term business growth.", tags: [{ t: "UI Design", c: "t-orange" }, { t: "UX Strategy", c: "t-blue" }, { t: "Brand Alignment", c: "t-orange" }, { t: "Typography", c: "t-blue" }] },
-  { num: "02", icon: "/img/icon/ecommerence-store.webp", title: " Product & Store Architecture Setup", desc: "Structured categorization, advanced filtering systems, intelligent navigation flow, optimized database structure, and conversion-focused checkout design enhance the overall shopping experience and improve purchasing efficiency.", tags: [{ t: "Content Hierarchy", c: "t-orange" }, { t: "Info Architecture", c: "t-blue" }, { t: "CTA Placement", c: "t-orange" }, { t: "Navigation Flow", c: "t-blue" }] },
-  { num: "03", icon: "/img/icon/ecommerence-payment.webp", title: "Secure Payment Integration", desc: "We integrate reliable payment gateways with encrypted, compliant, and multi-layered transaction processing systems to ensure safe, seamless, and trustworthy purchases across all devices.", tags: [{ t: "Mobile-First", c: "t-orange" }, { t: "Cross-Device", c: "t-blue" }, { t: "Fluid Layouts", c: "t-orange" }, { t: "Touch UX", c: "t-blue" }] },
+  { num: "02", icon: "/img/icon/ecommerence-store.webp", title: "Product & Store Architecture Setup", desc: "Structured categorization, advanced filtering systems, intelligent navigation flow, optimized database structure, and conversion-focused checkout design enhance the overall shopping experience and improve purchasing efficiency.", tags: [{ t: "Content Hierarchy", c: "t-orange" }, { t: "Info Architecture", c: "t-blue" }, { t: "CTA Placement", c: "t-orange" }, { t: "Navigation Flow", c: "t-blue" }] },
+  { num: "03", icon: "/img/icon/ecommerence-payment.webp", title: "Secure Payment Integration", desc: (<>We integrate reliable payment gateways with encrypted, compliant, and multi-layered transaction processing systems to ensure safety across all devices. Our security practices align with the <a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener noreferrer" style={linkStyle}>PCI Security Standards Council</a> guidelines for protecting cardholder data.</>), tags: [{ t: "Mobile-First", c: "t-orange" }, { t: "Cross-Device", c: "t-blue" }, { t: "Fluid Layouts", c: "t-orange" }, { t: "Touch UX", c: "t-blue" }] },
   { num: "04", icon: "/img/icon/ecommerence-integration.webp", title: "Marketplace & Integration", desc: "Your ecommerce system can be connected with Amazon, Flipkart, and Meesho for automated inventory synchronization, centralized order management, real-time updates, and simplified multi-channel selling operations.", tags: [{ t: "Brand Guidelines", c: "t-orange" }, { t: "Colour System", c: "t-blue" }, { t: "Visual Identity", c: "t-orange" }, { t: "Brand Voice", c: "t-blue" }] },
-  { num: "05", icon: "/img/icon/ecommerence-seo-optimize.webp", title: " SEO & Performance Optimization", desc: "Technical SEO configuration, structured metadata, schema implementation, analytics integration, and speed optimization techniques improve search visibility, enhance user engagement, and enable data-driven growth strategies.", tags: [{ t: "Page Speed", c: "t-orange" }, { t: "Core Web Vitals", c: "t-blue" }, { t: "SEO Architecture", c: "t-orange" }, { t: "Conversion Rate", c: "t-blue" }] },
+  { num: "05", icon: "/img/icon/ecommerence-seo-optimize.webp", title: "SEO & Performance Optimization", desc: "Technical SEO configuration, structured metadata, schema implementation, analytics integration, and speed optimization techniques improve search visibility, enhance user engagement, and enable data-driven growth strategies.", tags: [{ t: "Page Speed", c: "t-orange" }, { t: "Core Web Vitals", c: "t-blue" }, { t: "SEO Architecture", c: "t-orange" }, { t: "Conversion Rate", c: "t-blue" }] },
 ];
 
 const processSteps = [
-  { num: "01", icon: "/img/icon/ecommerence-discover.webp", title: " Business Discovery & Requirement Analysis", desc: "We evaluate your products, competitors, revenue objectives, and operational challenges to define scalable development requirements.", tags: ["Business Goals", "Audience Research", "Competitor Analysis"], last: false },
+  { num: "01", icon: "/img/icon/ecommerence-discover.webp", title: "Business Discovery & Requirement Analysis", desc: "We evaluate your products, competitors, revenue objectives, and operational challenges to define scalable development requirements.", tags: ["Business Goals", "Audience Research", "Competitor Analysis"], last: false },
   { num: "02", icon: "/img/icon/ecommerence-store-planning.webp", title: "Store Planning & Wireframing", desc: "Structured architecture and conversion-focused layouts are designed to deliver intuitive and engaging shopping experiences.", tags: ["Wireframes", "Site Architecture", "Content Planning"], last: false },
-  { num: "03", icon: "/img/icon/ecommerence-developmet.webp", title: " UI/UX Design & Development", desc: "We design and develop responsive, high-performance ecommerce platforms using scalable frameworks and clean coding standards.", tags: ["Visual Design", "Brand System", "UX Prototyping"], last: false },
+  { num: "03", icon: "/img/icon/ecommerence-developmet.webp", title: "UI/UX Design & Development", desc: "We design and develop responsive, high-performance ecommerce platforms using scalable frameworks and clean coding standards.", tags: ["Visual Design", "Brand System", "UX Prototyping"], last: false },
   { num: "04", icon: "/img/icon/ecommerence-integration-setup.webp", title: "Integration & Setup", desc: "Payment gateways, CRM systems, shipping solutions, marketplace APIs, and analytics tools are integrated seamlessly.", tags: ["Responsive Code", "SEO Structure", "Performance"], last: false },
-  { num: "05", icon: "/img/icon/ecommerence-testing-optimize.webp", title: " Testing & Performance Optimization", desc: "Comprehensive testing ensures checkout efficiency, speed optimization, security validation, and cross-device compatibility.", tags: ["Cross-Browser", "Speed Testing", "QA Review"], last: false },
+  { num: "05", icon: "/img/icon/ecommerence-testing-optimize.webp", title: "Testing & Performance Optimization", desc: "Comprehensive testing ensures checkout efficiency, speed optimization, security validation, and cross-device compatibility.", tags: ["Cross-Browser", "Speed Testing", "QA Review"], last: false },
   { num: "06", icon: "/img/icon/ecommerence-launch.webp", title: "Launch & Post-Launch Support", desc: "Continuous monitoring, updates, and maintenance ensure long-term operational stability and scalable growth.", tags: ["Go Live", "Monitoring", "Ongoing Support"], last: true },
 ];
 
@@ -263,17 +172,32 @@ const whyData = [
   { cls: "pcs-fb-box-tl", icon: "/img/icon/ecommerence-feat1.webp", title: "Custom-Built Ecommerce Platform", desc: "Fully customized architecture designed around your business model, operational workflows, customer journey, and long-term scalability requirements to ensure maximum flexibility and complete system control." },
   { cls: "pcs-fb-box-tr", icon: "/img/icon/ecommerence-feat2.webp", title: "Marketplace Integration Support", desc: "Seamless integration with Amazon, Flipkart, and Meesho enables synchronized inventory updates, centralized sales management, automated order processing, and efficient multi-channel expansion." },
   { cls: "pcs-fb-box-bl", icon: "/img/icon/ecommerence-feat3.webp", title: "Secure & Scalable Architecture", desc: "Advanced security protocols, encrypted transactions, firewall protection, and scalable cloud-ready infrastructure ensure high performance, data protection, operational stability, and long-term reliability." },
-  { cls: "pcs-fb-box-br", icon: "/img/icon/ecommerence-feat4.webp", title: "Advanced Analytics ", desc: "CRM connectivity, secure payment integrations, shipping , WhatsApp communication systems, real-time tracking, and advanced reporting dashboards streamline operations and improve strategic decision-making." },
+  { cls: "pcs-fb-box-br", icon: "/img/icon/ecommerence-feat4.webp", title: "Advanced Analytics", desc: "CRM connectivity, secure payment integrations, shipping, WhatsApp communication systems, real-time tracking, and advanced reporting dashboards streamline operations and improve strategic decision-making." },
 ];
 
 const faqData = [
-  { q: "How do you develop an e-commerce website?", a: "We develop e-commerce websites through a structured process that includes planning, design, platform selection, product setup, payment integration, testing, and launch support." },
-  { q: "What features does a good e-commerce website need?", a: "A strong e-commerce website should include mobile responsiveness, secure checkout, fast loading speed, product filters, SEO optimization, and analytics integration." },
-  { q: "Which platform is best for e-commerce website development?", a: "The best platform depends on your business needs. Shopify, WooCommerce, and Magento are popular options, and the right choice depends on your products, budget, and growth plans." },
-  { q: "Will my e-commerce website be mobile-friendly?", a: "Yes, every e-commerce website we develop is fully responsive and optimized for mobile users." },
-  { q: "How do you ensure the security of my e-commerce website?", a: "We use SSL, secure payment processing, firewall protection, and regular security checks to help protect your online store." },
-  { q: "Can you migrate my existing store to a new e-commerce platform?", a: "Yes, we provide secure migration services to move your existing store to a new platform with minimal disruption." },
+  { q: "How to develop an e-commerce website?", a: "Developing an ecommerce website involves planning, platform selection, design, payment integration, testing, and ongoing maintenance." },
+  { q: "What features does a good e-commerce website need?", a: "A strong ecommerce website requires mobile responsiveness, secure checkout, fast loading speed, product filters, SEO optimization, and analytics integration." },
+  { q: "Which platform is best for e-commerce website development?", a: "Popular platforms for ecommerce website development include Shopify, WooCommerce, and Magento." },
+  { q: "Is my e-commerce website going to be mobile-friendly?", a: "Yes. Every ecommerce website we develop is fully responsive and mobile-optimized." },
+  { q: "How do you ensure the security of my e-commerce website?", a: "We implement SSL, encrypted payment processing, firewall protection, and security audits for your ecommerce website." },
+  { q: "Can you migrate my existing store to a new e-commerce platform?", a: "Yes. We provide secure migration services for seamless custom ecommerce website development upgrades." },
+  { q: "Why hire a professional ecommerce website development company?", a: "A professional ecommerce website development company brings strategy, design, integrations, security, and SEO under one team. This avoids costly rework and gives you a store that is built to convert from launch. Contact us to discuss your project.", link: {"text": "Contact us", "href": "https://www.priyamconsultancy.com/contact-us/"} },
 ];
+
+// Renders the answer as plain text, turning item.link.text into an orange link when present
+const renderFaqAnswer = (item) => {
+  if (!item.link) return item.a;
+  const idx = item.a.indexOf(item.link.text);
+  if (idx === -1) return item.a;
+  return (
+    <>
+      {item.a.slice(0, idx)}
+      <a href={item.link.href} style={linkStyle}>{item.link.text}</a>
+      {item.a.slice(idx + item.link.text.length)}
+    </>
+  );
+};
 
 export default function PCSWebsite() {
   const [activeOffer, setActiveOffer] = useState(0);
@@ -348,13 +272,13 @@ export default function PCSWebsite() {
           <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column" }}>
             <div className="badge"><div className="badge-dot" />Ecommerce Website</div>
             <h1 className="wd-hero-heading">
-              Build a Powerful
-              <span className="orange lined" style={{ marginRight: '12px' }}>Ecommerce </span>
-              Website That Drives Sales
+              Ecommerce Development Company to Build a
+              <span className="orange lined" style={{ margin: '0px' }}>Powerful Website</span>
+              That Drives Sales
 
             </h1>
             <p className="wd-hero-sub">
-              Your online store should do more than display products — it should convert visitors into paying customers. As a trusted custom e-commerce website development company in Coimbatore, we build secure, scalable, and high-performing stores tailored to your business model and growth objectives.
+              Your online store should do more than display products. It should convert visitors into paying customers. As a trusted custom ecommerce website development company in Coimbatore, we build secure, scalable, and high-performing stores tailored to your business model and growth objectives.
             </p>
             <div className="wd-hero-actions">
               <a className="wd-btn-fill" href="/contact-us">Connect Now <span className="wd-btn-arrow">›</span></a>
@@ -365,7 +289,7 @@ export default function PCSWebsite() {
           <div style={{ position: "relative", zIndex: 2, display: "flex", alignItems: "center", justifyContent: "center", animation: "fadeUp .9s .15s ease both" }}>
             <img
               src={banner}
-              alt="WooCommerce Website Development Banner"
+              alt="Ecommerce Website Development Banner"
               className="wd-hero-img"
             />
           </div>
@@ -382,13 +306,13 @@ export default function PCSWebsite() {
 
                 </h2>
               </div>
-              <h3 className="wd-ap-heading">Strategic <span>Conversion-Focused </span> Ecommerce Solutions</h3>
+              <h3 className="wd-ap-heading">Strategic, <span>Conversion-Focused </span> Ecommerce Solutions</h3>
               <p className="wd-ap-intro">
-                A successful custom eCommerce website requires more than design — it needs structured architecture, secure payment systems, seamless navigation, and optimized checkout experiences that support performance, engagement, and long-term revenue growth.
+                A successful custom <a href="https://www.priyamconsultancy.com/website-development/" style={linkStyle}>eCommerce website</a> requires more than design — it needs structured architecture, secure payment systems, seamless navigation, and optimized checkout experiences that support performance, engagement, and long-term revenue growth.
 
               </p>
               <p className="wd-ap-intro">
-                Our development approach focuses on scalability, flexibility, and smooth functionality to ensure your eCommerce platform delivers reliable performance across all devices, user journeys, and growing business requirements.
+                As an experienced ecommerce website development company, our approach focuses on scalability, flexibility, and smooth functionality, so your eCommerce platform delivers reliable performance across all devices, user journeys, and growing business requirements.
               </p>
               <p className="wd-ap-intro">
                 We build fully customized eCommerce platforms tailored to your specific business goals, providing complete control, advanced functionality, and future-ready solutions without the limitations of prebuilt platforms.
@@ -461,7 +385,7 @@ export default function PCSWebsite() {
             <div className="partners-header1" style={{ marginBottom: '20px', textAlign: 'center' }}>
               <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Key Uniqueness</h2>
             </div>
-            <h3 className="pcs-offer-heading">Why Should You Choose us for <span><i>Ecommerce  Website Development?</i></span></h3>
+            <h3 className="pcs-offer-heading">Why Invest in Our <span><i>Strategic Ecommerce Website Development?</i></span></h3>
             <div className="pcs-offer-body">
               <div className="pcs-offer-left">
                 <div className="pcs-orbit-wrap">
@@ -519,7 +443,7 @@ export default function PCSWebsite() {
                 <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Our Expertise </h2>
               </div>
             </div>
-            <h3 className="pcs-wi5-heading">What’s Included in Our  <span><i>Ecommerce   </i></span> Development Services?</h3>
+            <h3 className="pcs-wi5-heading">What’s Included in Our <span><i>Ecommerce Website</i></span> Development Services?</h3>
             <div className="pcs-wi5-tabs">
               {includedData.map((tab, i) => (
                 <div key={i} className={`pcs-wi5-tab${openTab === i ? " open" : ""}`}>
@@ -558,7 +482,7 @@ export default function PCSWebsite() {
                   <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Workflow Process</h2>
                 </div>
               </div>
-              <h3 className="pcs-proc-title">Our  <span><i> ECommerce Website</i></span> Development Process </h3>
+              <h3 className="pcs-proc-title">Our <span><i>Ecommerce Website</i></span> Development Process</h3>
             </div>
             <div className="pcs-proc-grid">
               {processSteps.map((step, i) => (
@@ -586,7 +510,7 @@ export default function PCSWebsite() {
                 <div className="partners-header1" style={{ marginBottom: '10px', textAlign: 'center' }}>
                   <h2 className="partners-eyebrow" style={{ textAlign: 'center' }}>Key Service Features </h2>
                 </div>
-              </div>            <h3 className="pcs-fb-title">Features of our  <span><i> ECommerce </i></span> Development Services</h3>
+              </div>            <h3 className="pcs-fb-title">Features of Our <span><i>Ecommerce Website</i></span> Development Services</h3>
             </div>
             <div className="pcs-fb-grid">
               <div className="pcs-fb-vline"></div>
@@ -638,7 +562,7 @@ export default function PCSWebsite() {
 
               {/* LEFT COLUMN */}
               <div className="faq-col">
-                {faqData.slice(0, 3).map((item, i) => (
+                {faqData.slice(0, 4).map((item, i) => (
                   <div className="faq-item" key={i}>
                     <div className="faq-question" onClick={() => toggle(i)}>
                       <span>{item.q}</span>
@@ -646,7 +570,7 @@ export default function PCSWebsite() {
                     </div>
                     {active === i && (
                       <div className="faq-answer">
-                        {item.a}
+                        {renderFaqAnswer(item)}
                       </div>
                     )}
                   </div>
@@ -655,15 +579,15 @@ export default function PCSWebsite() {
 
               {/* RIGHT COLUMN */}
               <div className="faq-col">
-                {faqData.slice(3, 6).map((item, i) => (
-                  <div className="faq-item" key={i + 3}>
-                    <div className="faq-question" onClick={() => toggle(i + 3)}>
+                {faqData.slice(4).map((item, i) => (
+                  <div className="faq-item" key={i + 4}>
+                    <div className="faq-question" onClick={() => toggle(i + 4)}>
                       <span>{item.q}</span>
-                      <span className="icon">{active === i + 3 ? "−" : "+"}</span>
+                      <span className="icon">{active === i + 4 ? "−" : "+"}</span>
                     </div>
-                    {active === i + 3 && (
+                    {active === i + 4 && (
                       <div className="faq-answer">
-                        {item.a}
+                        {renderFaqAnswer(item)}
                       </div>
                     )}
                   </div>

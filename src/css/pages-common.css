@@ -2586,7 +2586,7 @@ li.dropdown.mega {
 .pg-cvis .hero-sub,
 .pg-statutory .hero-sub,
 .pg-vcfo .hero-sub {
-  margin-top: 1.4rem;
+  margin-top: 1rem;
   font-size: 1rem;
   line-height: 1.78;
   color: rgb(255, 255, 255);
@@ -12132,7 +12132,7 @@ p.smm-hww-sub {
 
 .wd-hero-heading {
   font-family: "Poppins", sans-serif;
-  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 600;
   line-height: 1.15;
   margin-top: 1.4rem;
@@ -12995,7 +12995,7 @@ p.smm-hww-sub {
   line-height: 1.15;
   color: #fff;
   text-align: center;
-  margin-bottom: 6.5rem;
+  /* margin-bottom: 6.5rem; */
 }
 
 .pcs-offer-heading span {
@@ -15559,7 +15559,7 @@ section#approach {
 .wcu-desc {
   font-size: 1rem;
   line-height: 1.82;
-  color: #4a5568;
+  color: #FFF;
   margin-bottom: 1rem;
 }
 
@@ -16868,7 +16868,7 @@ section#approach {
 }
 
 .hr-page .hero-sub {
-  margin-top: 1.4rem;
+  /* margin-top: 1.4rem; */
   font-size: 1rem;
   line-height: 1.78;
   color: rgb(255, 255, 255);

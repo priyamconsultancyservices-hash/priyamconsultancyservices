@@ -11,209 +11,118 @@ import Head from '@docusaurus/Head';
 function SEOHead() {
   const pageUrl = "https://www.priyamconsultancy.com/website-development/";
   const imageUrl = "https://www.priyamconsultancy.com/img/website-development.png";
+  const metaTitle = "Best Website Development Company in Coimbatore | PCS";
+  const metaDescription = "Looking for the best website development company? Priyam Consultancy offers professional, responsive, and customized website development services.";
+  const metaKeywords = "Website Development, Website Development Company in Coimbatore, Website Development Services in Coimbatore, Website Design & Development in Coimbatore, website design company in coimbatore, website development agencies";
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@id": "https://www.priyamconsultancy.com/", "name": "Home" } },
+      { "@type": "ListItem", "position": 2, "item": { "@id": pageUrl, "name": "website-development" } }
+    ]
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
+    "contactPoint": [
+      { "@type": "ContactPoint", "telephone": "+91 96774 44048", "contactType": "customer support" }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61577125709962",
+      "https://www.linkedin.com/company/priyam-consultancy-services/",
+      "https://www.instagram.com/priyam_consultancy_services/",
+      "https://x.com/services91032",
+      "https://g.co/kgs/rdTYdi6"
+    ]
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.priyamconsultancy.com/website-development/#service",
+    "name": "Website Development",
+    "serviceType": "Website Development Services",
+    "url": pageUrl,
+    "description": "Priyam Consultancy provides professional website development services including custom website development, responsive web design, business websites, CMS development, e-commerce development and scalable web solutions for businesses across India.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Priyam Consultancy Services",
+      "url": "https://www.priyamconsultancy.com/",
+      "logo": { "@type": "ImageObject", "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png" }
+    },
+    "areaServed": { "@type": "Country", "name": "India" }
+  };
+
+  const productSchema = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "website-development",
+    "image": [imageUrl],
+    "description": "Best website development services in Coimbatore offering business website development, corporate websites, ecommerce websites, custom web applications, responsive website design and SEO-friendly web development solutions.",
+    "brand": { "@type": "Brand", "name": "Priyam Consultancy Services" },
+    "review": {
+      "@type": "Review",
+      "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" },
+      "author": { "@type": "Person", "name": "Admin" }
+    },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "4836" },
+    "offers": {
+      "@type": "Offer",
+      "url": pageUrl,
+      "priceCurrency": "USD",
+      "price": "00.00",
+      "priceValidUntil": "2027-12-30",
+      "itemCondition": "https://schema.org/UsedCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "priyamconsultancy.com" }
+    }
+  };
+
+  // FAQ schema is built from faqData so the page and the schema always match
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a }
+    }))
+  };
 
   return (
     <Head>
       {/* ── Primary Meta ── */}
-      <title>Best Website Development Company | Priyam Consultancy  </title>
-      <meta name="description" content="Looking for the best website development company? Priyam Consultancy offers professional, responsive, and customized website development services." />
-      <meta name="keywords" content="Website Development, Website Development Company in Coimbatore, Website Development Services in Coimbatore, Website Development Company in Coimbatore, Website Development Services in Coimbatore, Website Design & Development in Coimbatore, Website Design Services in Coimbatore" />
-      <link rel="canonical" href="https://www.priyamconsultancy.com/website-development/" />
+      <title>{metaTitle}</title>
+      <meta name="description" content={metaDescription} />
+      <meta name="keywords" content={metaKeywords} />
+      <link rel="canonical" href={pageUrl} />
       <meta name="robots" content="index, follow" />
       {/* ── Open Graph ── */}
       <meta property="og:type" content="website" />
-      <meta property="og:title" content="Best Website Development Company | Priyam Consultancy  " />
-      <meta property="og:description" content="Looking for the best website development company? Priyam Consultancy offers professional, responsive, and customized website development services." />
-      <meta property="og:url" content="https://www.priyamconsultancy.com/website-development/" />
+      <meta property="og:title" content={metaTitle} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:url" content={pageUrl} />
       <meta property="og:image" content={imageUrl} />
       <meta property="og:site_name" content="PCS Business Solution" />
 
       {/* ── Twitter Card ── */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best Website Development Company | Priyam Consultancy  " />
-      <meta name="twitter:description" content="Looking for the best website development company? Priyam Consultancy offers professional, responsive, and customized website development services." />
+      <meta name="twitter:title" content={metaTitle} />
+      <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={imageUrl} />
 
-      {/* ── Breadcrumb List Schema ── */}
-      <script type="application/ld+json">{`
-       {
-        "@context":"https://schema.org",
-        "@type":"BreadcrumbList",
-        "itemListElement":[
-          {
-            "@type":"ListItem",
-            "position":1,
-            "item":{
-              "@id":"https://www.priyamconsultancy.com/",
-              "name":"Home"
-            }
-          },
-          {
-            "@type":"ListItem",
-            "position":2,
-            "item":{
-              "@id":"https://www.priyamconsultancy.com/website-development/",
-              "name":"website-development"
-            }
-          }
-        ]
-        }
-
-
-      `}</script>
-
-      {/* ── Organization Schema ── */}
-      <script type="application/ld+json">{`
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Priyam Consultancy Services",
-          "url": "https://www.priyamconsultancy.com/",
-          "logo": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
-          "contactPoint": [
-            {
-              "@type": "ContactPoint",
-              "telephone": "+91 96774 44048",
-              "contactType": "customer support"
-            }
-          ],
-          "sameAs": [
-            "https://www.facebook.com/profile.php?id=61577125709962",
-            "https://www.linkedin.com/company/priyam-consultancy-services/",
-            "https://www.instagram.com/priyam_consultancy_services/",
-            "https://x.com/services91032",
-            "https://g.co/kgs/rdTYdi6"
-          ]
-          }
-
-      `}</script>
-
-      {/* ── Service Schema ── */}
-      <script type="application/ld+json">{`
-        {
-          "@context":"https://schema.org",
-          "@type":"Service",
-          "@id":"https://www.priyamconsultancy.com/website-development/#service",
-          "name":"Website Development",
-          "serviceType":"Website Development Services",
-          "url":"https://www.priyamconsultancy.com/website-development/",
-          "description":"Priyam Consultancy provides professional website development services including custom website development, responsive web design, business websites, CMS development, e-commerce development and scalable web solutions for businesses across India.",
-          "provider":{
-            "@type":"Organization",
-            "name":"Priyam Consultancy Services",
-            "url":"https://www.priyamconsultancy.com/",
-            "logo":{
-              "@type":"ImageObject",
-              "url":"https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-            }
-          },
-          "areaServed":{
-            "@type":"Country",
-            "name":"India"
-          }
-        }
-
-      `}</script>
-
-      {/* ── Product Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
-      {
-        "@context": "https://schema.org/",
-        "@type": "Product",
-        "name": "website-development",
-        "image": ["https://www.priyamconsultancy.com/img/website-development.png"],
-        "description": "Best website development services in Coimbatore offering business website development, corporate websites, ecommerce websites, custom web applications, responsive website design and SEO-friendly web development solutions.",
-        "brand": {
-        "@type": "Brand",
-        "name": "Priyam Consultancy Services"
-        },
-        "review": {
-        "@type": "Review",
-        "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "4.9",
-        "bestRating": "5",
-        "worstRating": "1"
-        },
-        "author": {
-        "@type": "Person",
-        "name": "Admin"
-        }
-        },
-        "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "4836"
-        },
-        "offers": {
-        "@type": "Offer",
-        "url": "https://www.priyamconsultancy.com/website-development/",
-        "priceCurrency": "USD",
-        "price": "00.00",
-        "priceValidUntil": "2026-12-31",
-        "itemCondition": "https://schema.org/UsedCondition",
-        "availability": "https://schema.org/InStock",
-        "seller": {
-        "@type": "Organization",
-        "name": "priyamconsultancy.com"
-        }
-        }
-        }
-
-      `}</script>
-
-      {/* ── FAQ Schema (Business Registration) ── */}
-      <script type="application/ld+json">{`
-       { 
-          "@context": "https://schema.org", 
-          "@type": "FAQPage", 
-          "mainEntity": [{ 
-            "@type": "Question", 
-            "name": "What website development services do you offer?", 
-            "acceptedAnswer": { 
-              "@type": "Answer", 
-              "text": "We offer website design, static website development, custom website development, WooCommerce website development, Shopify website development, and custom e-commerce solutions based on your business needs. 
-        " 
-            } 
-          },{ 
-            "@type": "Question", 
-            "name": "Will my website be mobile-friendly and SEO-ready?", 
-            "acceptedAnswer": { 
-              "@type": "Answer", 
-              "text": "Yes. We build responsive websites that work smoothly on all devices and follow SEO best practices such as clean structure, optimized content, and fast performance." 
-            }
-          },{ 
-            "@type": "Question", 
-            "name": "Can you integrate payment gateways, WhatsApp, CRM, or other tools?", 
-            "acceptedAnswer": { 
-              "@type": "Answer", 
-              "text": "Yes. We can connect your website with the tools your business needs, including payment gateways, WhatsApp chat, CRM systems, and other third-party integrations." 
-            } 
-          },{ 
-            "@type": "Question", 
-            "name": "Do you also help with content and SEO??", 
-            "acceptedAnswer": { 
-              "@type": "Answer", 
-              "text": "Yes. We provide content support and on-page SEO services to help your website communicate clearly and perform better in search results." 
-            } 
-        },{ 
-            "@type": "Question", 
-            "name": "What kind of businesses do you build websites for?", 
-            "acceptedAnswer": { 
-              "@type": "Answer", 
-              "text": "We build websites for startups, small businesses, service companies, ecommerce brands, and growing enterprises that want a strong online presence." 
-            } 
-        },{ 
-            "@type": "Question", 
-            "name": "What is included in your website development service?", 
-            "acceptedAnswer": { 
-              "@type": "Answer", 
-              "text": "Our website development service typically includes planning, design, development, responsive setup, basic SEO implementation, integrations, testing, and launch support." 
-            } 
-            }] 
-        }
-
-      `}</script>
+      {/* ── Schema ── */}
+      <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
     </Head>
   );
 }
@@ -221,12 +130,12 @@ function SEOHead() {
 
 /* ══════ DATA ══════ */
 const SERVICES = [
-  { num: "01", icon: <img src="/img/icon/svc-website-design.webp" alt="Website Design" width="30" height="30" />, title: "Website Design", tag: "Design", tagColor: "#ed8337", fill: 92, desc: "Create visually compelling, user-focused website designs that enhance brand identity and engagement. We combine modern aesthetics, intuitive navigation, and strategic layouts to deliver impactful digital experiences that build credibility and customer trust." },
-  { num: "02", icon: <img src="/img/icon/svc-static-website.webp" alt="Static Website Development" width="30" height="30" />, title: "Static Website Development", tag: "Fast", tagColor: "#ed8337", fill: 88, desc: "Develop fast, secure static websites designed for performance and simplicity. Ideal for startups and growing businesses, our solutions ensure reliability, easy maintenance, and professional online presence across all devices." },
-  { num: "03", icon: <img src="/img/icon/svc-custom-website.webp" alt="Custom Website Development" width="30" height="30" />, title: "Custom Website Development", tag: "Custom", tagColor: "#ed8337", fill: 95, desc: "Build fully customized websites tailored to your business requirements and workflows. Our development approach ensures scalability, seamless integrations, flexibility, and complete control, delivering solutions aligned with long-term growth objectives." },
-  { num: "04", icon: <img src="/img/icon/svc-woocommerce.webp" alt="WooCommerce Development" width="30" height="30" />, title: "WooCommerce Development", tag: "eCommerce", tagColor: "#ed8337", fill: 90, desc: "Develop scalable WooCommerce stores with secure payments and flexible customization. We focus on optimized performance, structured product management, and conversion-driven design to support consistent ecommerce growth." },
-  { num: "05", icon: <img src="/img/icon/svc-ecommerce.webp" alt="Custom E-Commerce Development" width="30" height="30" />, title: "Custom E-Commerce Development", tag: "Scale", tagColor: "#ed8337", fill: 87, desc: "Create conversion-focused ecommerce websites optimized for speed, security, and usability. Our scalable platforms feature structured architecture, seamless checkout systems, and performance enhancements to maximize engagement and sales." },
-  { num: "06", icon: <img src="/img/icon/svc-shopify.webp" alt="Shopify Website Development" width="30" height="30" />, title: "Shopify Website Development", tag: "Shopify", tagColor: "#ed8337", fill: 93, desc: "Design high-performing Shopify stores built for growth and automation. From store setup to customization and SEO optimization, we deliver secure, mobile-responsive solutions that enhance user experience and scalability." },
+  { num: "01", icon: <img src="/img/icon/svc-website-design.webp" alt="Website Design" width="30" height="30" />, title: "Website Design", href: "/website-design/", tag: "Design", tagColor: "#ed8337", fill: 92, desc: "Create visually compelling, user-focused website designs that enhance brand identity and engagement. We combine modern aesthetics, intuitive navigation, and strategic layouts to deliver impactful digital experiences that build credibility and customer trust." },
+  { num: "02", icon: <img src="/img/icon/svc-static-website.webp" alt="Static Website Development" width="30" height="30" />, title: "Static Website Development", href: "/static-website-development/", tag: "Fast", tagColor: "#ed8337", fill: 88, desc: "Develop fast, secure static websites designed for performance and simplicity. Ideal for startups and growing businesses, our solutions ensure reliability, easy maintenance, and professional online presence across all devices." },
+  { num: "03", icon: <img src="/img/icon/svc-custom-website.webp" alt="Custom Website Development" width="30" height="30" />, title: "Custom Website Development", href: "/custom-website-development/", tag: "Custom", tagColor: "#ed8337", fill: 95, desc: "Build fully customized websites tailored to your business requirements and workflows. Our development approach ensures scalability, seamless integrations, flexibility, and complete control, delivering solutions aligned with long-term growth objectives." },
+  { num: "04", icon: <img src="/img/icon/svc-woocommerce.webp" alt="WooCommerce Website Development" width="30" height="30" />, title: "WooCommerce Website Development", href: "/woocommerce-website-development/", tag: "eCommerce", tagColor: "#ed8337", fill: 90, desc: "Develop scalable WooCommerce stores with secure payments and flexible customization. We focus on optimized performance, structured product management, and conversion-driven design to support consistent ecommerce growth." },
+  { num: "05", icon: <img src="/img/icon/svc-ecommerce.webp" alt="Custom E-Commerce Website Development" width="30" height="30" />, title: "Custom E-Commerce Website Development", href: "/custom-ecommerce-website-development/", tag: "Scale", tagColor: "#ed8337", fill: 87, desc: "Create conversion-focused ecommerce websites optimized for speed, security, and usability. Our scalable platforms feature structured architecture, seamless checkout systems, and performance enhancements to maximize engagement and sales." },
+  { num: "06", icon: <img src="/img/icon/svc-shopify.webp" alt="Shopify Website Development" width="30" height="30" />, title: "Shopify Website Development", href: "/shopify-website-development/", tag: "Shopify", tagColor: "#ed8337", fill: 93, desc: "Design high-performing Shopify stores built for growth and automation. From store setup to customization and SEO optimization, we deliver secure, mobile-responsive solutions that enhance user experience and scalability." },
 ];
 
 const FEATURES = [
@@ -256,7 +165,7 @@ function HeroBanner() {
     <section className="wd-hero">
       <div className="wd-hero-bg-radial" />
       <div className="wd-hero-bg-grid" />
-
+ 
       {/* LEFT */}
       <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column" }}>
         <div className="badge"><div className="badge-dot" />Website Development</div>
@@ -265,7 +174,7 @@ function HeroBanner() {
           <span className="orange lined"> Website Development</span> from Concept to Code
         </h1>
         <p className="wd-hero-sub">
-          At PCS, we deliver strategic website development services that combine design, performance, and scalability to help businesses grow online. As a trusted website development agency in Coimbatore , we ensure high-value solutions optimized for cost efficiency.
+          At PCS, we are a trusted website development company in Coimbatore, delivering strategic website development services that combine design, performance, and scalability. As an experienced website consultant and development agency, we help businesses across India grow online with high-value solutions optimized for cost efficiency.
         </p>
         <div className="wd-hero-actions">
           <a className="wd-btn-fill" href="/contact-us">Connect Now<span className="wd-btn-arrow">›</span></a>
@@ -276,7 +185,7 @@ function HeroBanner() {
       <div style={{ position: "relative", zIndex: 2, display: "flex", alignItems: "center", justifyContent: "center", animation: "fadeUp .9s .15s ease both" }}>
         <img
           src={banner}
-          alt=" Website Development Banner"
+          alt="Website Development Banner"
           className="wd-hero-img"
         />
       </div>
@@ -344,17 +253,17 @@ function ApproachSection() {
         {/* LEFT CONTENT */}
         <div className="ap-left">
           <div className="partners-header1">
-            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Approach in</div>
+            <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Approach to Website Development in Coimbatore</h2>
           </div>
-          <h2 className="ap2-heading">Smart, Scalable, and <span> Stunning Websites</span> Built for Results</h2>
+          <h3 className="ap2-heading">Smart, Scalable, and <span> Stunning Websites</span> Built for Results</h3>
           <p className="ap-intro">
-            Your website is more than a digital storefront — it represents your brand, credibility, and customer experience around the clock. We follow a strategy-first approach focused on usability, structure, scalability, and long-term business growth.
+            Your website is more than a digital storefront — it represents your brand, credibility, and customer experience around the clock. As your website consultant, we follow a strategy-first approach focused on usability, structure, scalability, and long-term business growth.
           </p>
           <p className="ap-intro">
             Every website element is thoughtfully planned to align with your business objectives, audience expectations, and brand positioning. Our development process prioritizes seamless functionality, responsive performance, and creating strong digital foundations that support growth.
           </p>
           <p className="ap-intro">
-            Whether launching a startup website, revamping an outdated platform, or building a complex system, we focus on speed, reliability, and user experience. Every website is designed to perform smoothly across devices and platforms.
+            Whether you are launching a startup website, revamping an outdated platform, or building a complex system, we focus on speed, reliability, and user experience. Every website performs smoothly across devices and platforms. Have a project in mind? <a href="https://www.priyamconsultancy.com/contact-us/" style={{ color: "#ed8337", fontWeight: 600, textDecoration: "none" }}>Talk to our team.</a>
           </p>
         </div>
 
@@ -420,6 +329,10 @@ function ServicesSection() {
   const [openIdx, setOpenIdx] = useState(0);
   return (
     <section className="svc-section">
+      <style>{`
+        .svc-section .acc-title-link { color: inherit; text-decoration: none; }
+        .svc-section .acc-title-link:hover { color: #ed8337; text-decoration: underline; }
+      `}</style>
       <div className="svc-layout">
         <div className="svc-right-col">
           <div className="partners-header1">
@@ -440,7 +353,11 @@ function ServicesSection() {
                 <div className="acc-header" onClick={() => setOpenIdx(isOpen ? -1 : i)}>
                   <span className="acc-num">{s.num}</span>
                   <div className="acc-icon">{s.icon}</div>
-                  <h4 className="acc-title">{s.title}</h4>
+                  <h4 className="acc-title">
+                    {s.href ? (
+                      <a href={s.href} className="acc-title-link" onClick={(e) => e.stopPropagation()}>{s.title}</a>
+                    ) : s.title}
+                  </h4>
                   {/* <span className="acc-tag" style={{background:`${s.tagColor}1e`,color:s.tagColor,border:`1px solid ${s.tagColor}40`}}>{s.tag}</span> */}
                   <div className="acc-arrow">▼</div>
                 </div>
@@ -486,16 +403,16 @@ function WhyChooseUsSection() {
           </div>
           <h3 className="wcu-heading">
             Trusted
-            <span><i> Website Development Company</i> </span> Delivering Growth-Driven Digital Solutions
+            <span><i> <a href="https://www.priyamconsultancy.com/landing-page/website-development-company-in-coimbatore/" style={{ color: "#ed8337", textDecoration: "none" }}>Website Development Company</a></i> </span> Delivering Growth-Driven Digital Solutions
           </h3>
-          <p className="wcu-desc">
+          <p className="wcu-desc" style={{ color: "#444", opacity: 1, visibility: "visible" }}>
             We develop strategic, high-performance websites designed to enhance brand visibility and support measurable business growth. Our solutions combine modern design, structured architecture, and scalable technology tailored to diverse industries and operational requirements.
           </p>
-          <p className="wcu-desc">
+          <p className="wcu-desc" style={{ color: "#444", opacity: 1, visibility: "visible" }}>
             Our approach begins with understanding your brand identity, target audience, competitors, and long-term objectives. This research-driven foundation allows us to create websites that reflect your vision while supporting usability, engagement, and performance.
           </p>
-          <p className="wcu-desc">
-            Every website is built with SEO best practices, mobile responsiveness, speed optimization, and secure coding standards. The result is a reliable, user-focused digital platform that strengthens credibility and drives sustainable online growth.
+          <p className="wcu-desc" style={{ color: "#444", opacity: 1, visibility: "visible" }}>
+            Every website is built with <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer" style={{ color: "#ed8337", textDecoration: "none" }}>SEO best practices</a>, mobile responsiveness, speed optimization, and secure coding standards. The result is a reliable, user-focused digital platform that strengthens credibility and drives sustainable online growth.
           </p>
         </div>
       </div>
@@ -745,12 +662,12 @@ function KeyFeaturesSection() {
 /* ══════ SECTION 5: FAQ ══════ */
 
 const faqData = [
-  { q: "What website development services do you offer?", a: "We offer website design, static website development, custom website development, WooCommerce website development, Shopify website development, and custom e-commerce solutions based on your business needs. " },
-  { q: "Will my website be mobile-friendly and SEO-ready?", a: "Yes. We build responsive websites that work smoothly on all devices and follow SEO best practices such as clean structure, optimized content, and fast performance." },
-  { q: "Can you integrate payment gateways, WhatsApp, CRM, or other tools?", a: "Yes. We can connect your website with the tools your business needs, including payment gateways, WhatsApp chat, CRM systems, and other third-party integrations." },
-  { q: "Do you also help with content and SEO?", a: "Yes. We provide content support and on-page SEO services to help your website communicate clearly and perform better in search results." },
-  { q: "What kind of businesses do you build websites for?", a: "We build websites for startups, small businesses, service companies, ecommerce brands, and growing enterprises that want a strong online presence." },
-  { q: "What is included in your website development service?", a: "Our website development service typically includes planning, design, development, responsive setup, basic SEO implementation, integrations, testing, and launch support." },
+  { q: "What are website development services?", a: "Website development services involve designing, building, and maintaining websites tailored to business objectives. This includes UI/UX design, coding, integrations, performance optimization, security implementation, and ensuring the website functions smoothly across devices and platforms." },
+  { q: "What types of website development services are available?", a: "Services typically include static website development, dynamic websites, custom website development, ecommerce website development, CMS-based websites, and platform-specific solutions such as WooCommerce and Shopify development, depending on business requirements." },
+  { q: "How much do website development services cost?", a: "Website development cost depends on project scope, features, design complexity, integrations, and customization requirements. Basic websites cost less, while advanced ecommerce or custom platforms require higher investment due to functionality and scalability." },
+  { q: "Why work with a website consultant before development?", a: "A website consultant helps you define goals, structure, features, and technology before a single line of code is written. This avoids costly rework and ensures the website supports your business growth from day one." },
+  { q: "Do you provide SEO-friendly websites?", a: "Yes. We develop SEO-friendly websites with clean URL structures, optimized metadata, schema implementation, mobile responsiveness, fast loading speeds, and proper coding standards to improve search engine visibility and organic growth." },
+  { q: "Do You Offer Help With Content And SEO As Well?", a: "Absolutely! We offer content writing services and on-page SEO services to ensure that your website looks good and performs well in search engines." },
 ];
 function FAQSection() {
   const [active, setActive] = useState(null);
@@ -898,10 +815,10 @@ function PortfolioSection() {
             Proven Website <span><i>Solutions Across</i></span> Industries
           </h3>
           <p className="pf-desc">
-            Review performance-driven websites developed with strategic architecture, intuitive design, and measurable results.
+            Review performance-driven websites developed with strategic architecture, intuitive design, and measurable results. As a website development company in Coimbatore, we have built websites for manufacturers, retailers, healthcare providers, education brands, real estate firms, and service businesses across India.
           </p>
           <div className="pf-btns">
-            <a href="/portfolio" className="pf-btn">View All Projects →</a>
+            <a href="/portfolio" className="pf-btn">Explore More Projects →</a>
           </div>
         </div>
 

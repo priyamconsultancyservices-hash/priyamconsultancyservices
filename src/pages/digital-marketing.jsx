@@ -7,319 +7,131 @@ import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 const banner = "/img/digital-marketing.webp";
 
-
 /* ═══════════════════════════════════════════════════
    SEO META & SCHEMA
 ═══════════════════════════════════════════════════ */
+const META_TITLE = "Digital Marketing company in coimbatore | Priyam Consultancy";
+const META_DESC = "PCS is the best digital marketing company in India with results-driven strategies. We offer the best digital marketing package for your brand's growth!";
+const META_KEYWORDS = "digital marketing company in coimbatore, digital marketing company, best digital marketing services, best digital marketing company, Best Digital Marketing Agency, digital marketing service, Marketplace & E-commerce Marketing, Marketplace product listing";
+const PAGE_URL = "https://www.priyamconsultancy.com/digital-marketing/";
+const IMAGE_URL = "https://www.priyamconsultancy.com/img/digital-marketing.png";
+const LOGO_URL = "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png";
+
+/* ── FAQ data (single source for visible FAQ + FAQ schema) ── */
+const faqData = [
+  { q: "What makes PCS different from all the other digital marketing agencies out there?", a: "As a digital marketing company, we are not claiming to be \"different\" just for the sake of being different. What is different about us is our process. We listen first, and develop a strong understanding of your problems and challenges, and from that we will build your strategy based on the realities of the business challenges you face, not a one-size-fits-all approach." },
+  { q: "How do you measure success on a digital marketing campaign?", a: "Success is always tied to how you would define success in your own business. For some that is leads. For others, that's traffic, brand recall, or conversions. We define KPIs together before the campaign starts, and measure your performance using clear and actionable metrics, not vanity metrics." },
+  { q: "Do you offer custom packages or fixed pricing?", a: "We build solutions that are based on your needs. Once we understand your goals, we will recommend the most relevant channels and create a pricing structure that fits, one that takes into account your budget and where you are in your business journey." },
+  { q: "Can you manage the whole process from A to Z?", a: "Yes! As a digital marketing company in Coimbatore, we can provide you with managed end-to-end digital marketing programs, from strategy, execution, tracking, and optimization work. That includes everything in the digital marketing space: SEO, paid ads, content, social, marketplace & e-commerce marketing, and graphic design. You can keep doing what you do best, while we handle the entire digital marketing side of your operations!" },
+  { q: "When can we expect results?", a: "This depends on the objective channel. Paid campaigns often yield faster results (usually within a few weeks), but organic strategies such as SEO or content marketing will take time to formulate and rank, but also can offer long-term results and returns. We will articulate timeframes from the outset so you know what to expect, and on what timeline." },
+  { q: "Do you only work with established businesses/brands, or with startups as well?", a: "As a digital marketing company, we work with both. Whether you are a fast-growing startup or a growing brand, we are happy to adapt to your pace and priority. We have worked with founders at early-stage startups, and also large teams scaling their performance." },
+];
+
+const SCHEMAS = [
+  /* Breadcrumb List */
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@id": "https://www.priyamconsultancy.com/", "name": "Home" } },
+      { "@type": "ListItem", "position": 2, "item": { "@id": PAGE_URL, "name": "digital-marketing" } },
+    ],
+  },
+  /* Organization */
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Priyam Consultancy Services",
+    "url": "https://www.priyamconsultancy.com/",
+    "logo": LOGO_URL,
+    "contactPoint": [{ "@type": "ContactPoint", "telephone": "+91 96774 44048", "contactType": "customer support" }],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61577125709962",
+      "https://www.linkedin.com/company/priyam-consultancy-services/",
+      "https://www.instagram.com/priyam_consultancy_services/",
+      "https://x.com/services91032",
+      "https://g.co/kgs/rdTYdi6",
+    ],
+  },
+  /* Service */
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.priyamconsultancy.com/digital-marketing/#service",
+    "name": "Digital Marketing Services",
+    "serviceType": "Digital Marketing Services",
+    "url": PAGE_URL,
+    "description": "Priyam Consultancy provides professional digital marketing services including SEO, social media marketing, Google Ads, Meta Ads, content marketing, lead generation, marketplace optimization and product listing",
+    "provider": {
+      "@type": "Organization",
+      "name": "Priyam Consultancy Services",
+      "url": "https://www.priyamconsultancy.com/",
+      "logo": { "@type": "ImageObject", "url": LOGO_URL },
+    },
+    "areaServed": { "@type": "Country", "name": "India" },
+  },
+  /* Product */
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "digital-marketing",
+    "image": [IMAGE_URL],
+    "description": "Best digital marketing services in Coimbatore offering SEO, social media marketing, content marketing, performance marketing, lead generation, branding, website marketing and business growth solutions.",
+    "brand": { "@type": "Brand", "name": "Priyam Consultancy Services" },
+    "review": {
+      "@type": "Review",
+      "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" },
+      "author": { "@type": "Person", "name": "Admin" },
+    },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "6785" },
+    "offers": {
+      "@type": "Offer",
+      "url": PAGE_URL,
+      "priceCurrency": "USD",
+      "price": "00.00",
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/UsedCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "priyamconsultancy.com" },
+    },
+  },
+  /* FAQ (built from the same faqData shown on the page) */
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a },
+    })),
+  },
+];
+
 function SEOHead() {
-  const pageUrl = "https://www.priyamconsultancy.com/digital-marketing/";
-  const imageUrl = "https://www.pcsbusinesssolution.com/img/digital-marketing.png";
-
-
-
   return (
     <Head>
-      <title>Digital Marketing Agency in Coimbatore | Priyam Consultancy</title>
-      <meta name="description" content="PCS is the best digital marketing agency in India with results-driven strategies. We offer the best digital marketing services in India for your brand's growth!" />
-      <meta name="keywords" content="Digital Marketing Agency, Digital Marketing, Digital Marketing Services, Digital Marketing Company, Digital Marketing Solutions, igital Marketing Consultant" />
-      <link rel="canonical" href="https://www.priyamconsultancy.com/digital-marketing/" />
+      <title>{META_TITLE}</title>
+      <meta name="description" content={META_DESC} />
+      <meta name="keywords" content={META_KEYWORDS} />
+      <meta name="robots" content="index, follow" />
+      <link rel="canonical" href={PAGE_URL} />
       <meta property="og:type" content="website" />
-      <meta property="og:title" content="Digital Marketing Agency in Coimbatore | Priyam Consultancy" />
-      <meta property="og:description" content="PCS is the best digital marketing agency in India with results-driven strategies. We offer the best digital marketing services in India for your brand's growth!" />
-      <meta property="og:url" content="https://www.priyamconsultancy.com/digital-marketing/" />
-      <meta property="og:image" content={imageUrl} />
+      <meta property="og:title" content={META_TITLE} />
+      <meta property="og:description" content={META_DESC} />
+      <meta property="og:url" content={PAGE_URL} />
+      <meta property="og:image" content={IMAGE_URL} />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Digital Marketing Agency in Coimbatore | Priyam Consultancy" />
-      <meta name="twitter:description" content="PCS is the best digital marketing agency in India with results-driven strategies. We offer the best digital marketing services in India for your brand's growth!" />
-      <meta name="twitter:image" content={imageUrl} />
-
-
-      {/* ── Schema 1: Organization (with real phone + social links) ── */}
-      <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Priyam Consultancy Services",
-            "alternateName": "PCS",
-            "url": "https://www.priyamconsultancy.com/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-            },
-            "description": "Priyam Consultancy Services is an all-in-one business solutions provider offering Business Registration, Statutory Compliance, Virtual CFO, Digital Transformation, Digital Marketing, Website Development, and HR Services across India.",
-            "foundingDate": "2020",
-            "areaServed": "IN",
-            "contactPoint": [
-              {
-                "@type": "ContactPoint",
-                "telephone": "+91 96774 44048",
-                "contactType": "customer support",
-                "availableLanguage": ["English", "Tamil"]
-              }
-            ],
-            "sameAs": [
-              "https://www.facebook.com/profile.php?id=61577125709962",
-              "https://www.linkedin.com/company/priyam-consultancy-services/",
-              "https://www.instagram.com/priyam_consultancy_services/",
-              "https://x.com/services91032",
-              "https://g.co/kgs/rdTYdi6"
-            ],
-            "hasOfferCatalog": {
-              "@type": "OfferCatalog",
-              "name": "Business & Digital Services",
-              "itemListElement": [
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Registration" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Statutory Compliance" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Virtual CFO Services" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Digital Transformation" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Digital Marketing" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Development" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "HR & Payroll Services" } }
-              ]
-            }
-          }
-        `}</script>
-
-      {/* ── Schema 2: WebSite ── */}
-      <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "Priyam Consultancy Services",
-            "url": "https://www.priyamconsultancy.com/",
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://www.priyamconsultancy.com/search?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            }
-          }
-        `}</script>
-
-      {/* ── Schema 3: LocalBusiness ── */}
-      <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "Priyam Consultancy Services",
-            "image": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png",
-            "url": "https://www.priyamconsultancy.com/",
-            "description": "All-in-one business consultancy offering registration, compliance, digital transformation, marketing and HR services across India.",
-            "telephone": "+91 96774 44048",
-            "priceRange": "$$",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Coimbatore",
-              "addressRegion": "Tamil Nadu",
-              "addressCountry": "IN"
-            },
-            "areaServed": { "@type": "Country", "name": "India" },
-            "openingHoursSpecification": {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-              "opens": "09:00",
-              "closes": "18:00"
-            },
-            "sameAs": [
-              "https://www.facebook.com/profile.php?id=61577125709962",
-              "https://www.linkedin.com/company/priyam-consultancy-services/",
-              "https://www.instagram.com/priyam_consultancy_services/"
-            ]
-          }
-        `}</script>
-
-      {/* ── Schema 4: Service ── */}
-      <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "@id": "https://www.priyamconsultancy.com/#service",
-            "serviceType": "Business Consultancy & Digital Services",
-            "name": "Business Registration, Digital Marketing & IT Solutions",
-            "url": "https://www.priyamconsultancy.com/",
-            "description": "Priyam Consultancy Services provides end-to-end business solutions including Business Registration, Statutory Compliance, Virtual CFO, Digital Transformation, SEO, Social Media Marketing, Google Ads, Meta Ads, Website Development, and HR & Payroll Services across India.",
-            "provider": {
-              "@type": "Organization",
-              "name": "Priyam Consultancy Services",
-              "url": "https://www.priyamconsultancy.com/",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"
-              }
-            },
-            "areaServed": { "@type": "Country", "name": "India" },
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "INR",
-              "url": "https://www.priyamconsultancy.com/"
-            }
-          }
-        `}</script>
-
-      {/* ── Schema 5: Product (with AggregateRating) ── */}
-      <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org/",
-            "@type": "Product",
-            "name": "Business Registration & Digital Solutions",
-            "image": ["https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png"],
-            "description": "All-in-one business consultancy services in Coimbatore — Business Registration, Compliance, Digital Transformation, Digital Marketing, Website Development, HR & Payroll Management.",
-            "brand": {
-              "@type": "Brand",
-              "name": "Priyam Consultancy Services"
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.9",
-              "reviewCount": "500",
-              "bestRating": "5",
-              "worstRating": "1"
-            },
-            "review": {
-              "@type": "Review",
-              "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": "4.9",
-                "bestRating": "5"
-              },
-              "author": { "@type": "Organization", "name": "Priyam Consultancy Services" }
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://www.priyamconsultancy.com/",
-              "priceCurrency": "INR",
-              "price": "0.00",
-              "priceValidUntil": "2026-12-31",
-              "availability": "https://schema.org/InStock",
-              "seller": { "@type": "Organization", "name": "Priyam Consultancy Services" }
-            }
-          }
-        `}</script>
-
-      {/* ── Schema 6: BreadcrumbList ── */}
-      <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "item": {
-                  "@id": "https://www.priyamconsultancy.com/",
-                  "name": "Home"
-                }
-              }
-            ]
-          }
-        `}</script>
-
-      {/* ── Schema 7: ItemList (All Services) ── */}
-      <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "name": "Priyam Consultancy Services — All Services",
-            "url": "https://www.priyamconsultancy.com/",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Business Registration" },
-              { "@type": "ListItem", "position": 2, "name": "Statutory Compliance" },
-              { "@type": "ListItem", "position": 3, "name": "Virtual CFO Services" },
-              { "@type": "ListItem", "position": 4, "name": "Digital Transformation" },
-              { "@type": "ListItem", "position": 5, "name": "Search Engine Optimization (SEO)" },
-              { "@type": "ListItem", "position": 6, "name": "Social Media Marketing" },
-              { "@type": "ListItem", "position": 7, "name": "Performance Marketing (PPC)" },
-              { "@type": "ListItem", "position": 8, "name": "Content Marketing" },
-              { "@type": "ListItem", "position": 9, "name": "Website Development" },
-              { "@type": "ListItem", "position": 10, "name": "HR & Payroll Management" }
-            ]
-          }
-        `}</script>
-
-      {/* ── Schema 8: FAQPage ── */}
-      <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What makes PCS different from other consultancy agencies?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "At PCS, we focus on strategy, creativity, and measurable business growth. Every solution is customised to your brand goals, helping you build stronger visibility, better engagement, and long-term digital success."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What types of digital marketing services do you provide?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "We offer SEO, performance marketing (PPC), social media marketing, content marketing, email & WhatsApp campaigns, graphic design, and analytics-driven strategies to boost online visibility and engagement."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What are the benefits of digital transformation?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Digital transformation improves operational efficiency, enhances customer experience, and enables data-driven decision-making. It drives innovation, scalability, and long-term business growth."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is a company registration?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Company registration is the legal process of forming a business entity, obtaining licenses, and ensuring compliance with government regulations to operate officially."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How long to see results through digital marketing?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Results vary by strategy; paid campaigns may show immediate impact, while SEO and organic efforts typically take 3 to 6 months for measurable outcomes."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How are your HR services different from other agencies?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "We provide tailored HR solutions combining strategy, compliance, payroll, recruitment, and employee engagement with seamless integration into your business operations."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can PCS manage the entire digital marketing process?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes, PCS provides complete end-to-end digital marketing support including branding, website development, SEO, content marketing, social media management, paid advertising, lead generation, and performance tracking."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Do you work with startups as well as established businesses?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "We work with startups, SMEs, and large enterprises. Our team creates scalable solutions suitable for businesses at every stage of growth and expansion."
-                }
-              }
-            ]
-          }
-        `}</script>
-
+      <meta name="twitter:title" content={META_TITLE} />
+      <meta name="twitter:description" content={META_DESC} />
+      <meta name="twitter:image" content={IMAGE_URL} />
+      {SCHEMAS.map((s, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
+      ))}
     </Head>
   );
 }
 
-/* ─── Google Fonts (now loaded via pages-common.css) ─── */
 const FontLoader = () => null;
-
 
 /* ═══════════════════════════════
    SECTION 1 — HERO BANNER
@@ -327,30 +139,22 @@ const FontLoader = () => null;
 function HeroSection() {
   return (
     <section className="hero" id="hero">
-
-      {/* LEFT CONTENT */}
       <div className="hero-left">
         <div className="h-badge"><div className="badge-dot" />Digital Marketing </div>
-        <h1 className="hero-heading" style={{fontWeight: '600'}}>
-          Best
-          <span className="hl lined" style={{ marginLeft: '12px' }}>Digital Marketing </span>
-          Who Puts the Clients First
+        <h1 className="hero-heading" style={{ fontWeight: '600' }}>
+          Result-Driven
+          <span className="hl lined" style={{ margin: '0' }}>Digital Marketing Company</span>
+          That Puts Clients First
         </h1>
-        <p className="hero-sub">
-          As the best digital marketing agency, we believe great digital marketing starts with listening. We ask the right questions to understand what truly holds your business back—whether it's low leads, weak visibility, or underperforming campaigns. As a trusted digital marketing company, we go beyond surface-level strategies and uncover insights that drive real results.
+        <p className="hero-sub" style={{ marginTop: '0' }}>
+          As the best digital marketing agency, we believe great digital marketing starts with listening. We ask the right questions to understand what truly holds your business back, whether it's low leads, weak visibility, or underperforming campaigns. As a trusted digital marketing company in Coimbatore, we go beyond surface-level strategies and uncover insights that drive real results.
         </p>
         <div className="hero-actions">
           <a className="btn-fill" href="/contact-us">Explore More <span className="btn-arrow">›</span></a>
         </div>
       </div>
-
-      {/* RIGHT IMAGE */}
       <div className="hero-right">
-        <img
-          src={banner}
-          alt="Digital Marketing Illustration"
-          className="hero-img"
-        />
+        <img src={banner} alt="Digital Marketing Company in Coimbatore" className="hero-img" />
       </div>
     </section>
   );
@@ -359,51 +163,28 @@ function HeroSection() {
 /* ═══════════════════════════════════════════
    SECTION 2 — OUR APPROACH + FORM
 ═══════════════════════════════════════════ */
-
 function ApproachSection() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    msg: ""
-  });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", msg: "" });
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // ✅ EMAIL SEND FUNCTION
   const sendEmail = (e) => {
     e.preventDefault();
-
     const templateParams = {
       name: form.name,
       email: form.email,
       phone: form.phone,
       company: form.company,
       message: form.msg,
-
       url: window.location.href,
     };
-
     emailjs
-      .send(
-        "service_8xw6k3r",   // 🔴 replace
-        "template_jarui36",  // 🔴 replace
-        templateParams,
-        "XWRnXi4hK2SvmRG3q"    // 🔴 replace
-      )
+      .send("service_8xw6k3r", "template_jarui36", templateParams, "XWRnXi4hK2SvmRG3q")
       .then(() => {
         alert("Message Sent Successfully ✅");
-
-        setForm({
-          name: "",
-          email: "",
-          phone: "",
-          company: "",
-          msg: ""
-        });
+        setForm({ name: "", email: "", phone: "", company: "", msg: "" });
       })
       .catch((error) => {
         console.log(error);
@@ -413,9 +194,7 @@ function ApproachSection() {
 
   return (
     <section className="approach" id="approach">
-
       <div className="ap2-inner">
-
         {/* LEFT CONTENT */}
         <div className="ap-left">
           <div className="partners-header1">
@@ -423,17 +202,18 @@ function ApproachSection() {
           </div>
           <h2 className="ap2-heading">Result-Driven  <span>Digital Marketing</span> Services</h2>
           <p className="ap-intro">
-            At our full-service digital marketing company, every digital marketing service we offer is aligned with measurable business outcomes. Whether it’s lead generation, conversions, or brand awareness, our digital marketing strategies are designed to deliver impact.
+            At our full-service digital marketing company, every digital marketing service we offer is aligned with measurable business outcomes. Whether it's lead generation, conversions, or brand awareness, our digital marketing strategies are designed to deliver impact.
           </p>
           <p className="ap-intro">
-            We don’t believe in guesswork. Our best digital marketing services are backed by data, tracking, and continuous optimization. As a best digital marketing company, we measure what matters and refine what doesn’t work.
+            We don't believe in guesswork. Our best digital marketing services are backed by data, tracking, and continuous optimization. As a best digital marketing company, we measure what matters and refine what doesn't work.
           </p>
           <p className="ap-intro">
-            In the fast-changing world of digital marketing, we stay ahead by constantly testing, learning, and improving. That’s what makes us the best digital marketing agency businesses trust.          </p>
+            In the fast-changing world of digital marketing, we stay ahead by constantly testing, learning, and improving. That's what makes us the best digital marketing agency businesses trust, and a digital marketing company in Coimbatore that clients return to.
+          </p>
         </div>
 
         {/* RIGHT FORM */}
-         <div className="ap2-form-wrap">
+        <div className="ap2-form-wrap">
           <div className="ap2-form-card">
             <div className="ap2-form-eyebrow">
               <span className="ap2-form-eyebrow-line" />Your Growth, Our Mission<span className="ap2-form-eyebrow-line" />
@@ -488,60 +268,63 @@ function ApproachSection() {
   );
 }
 
-
 /* ═══════════════════════════════════════════
    SECTION 3 — SERVICES CARDS
 ═══════════════════════════════════════════ */
 const SERVICES = [
   {
-    icon: <img src="/img/icon/dm-seo.webp" alt="Search Engine Optimization" width="28" height="28" />,
-    title: "Search Engine Optimization",
+    icon: <img src="/img/icon/dm-seo.webp" alt="SEO (Search Engine Optimization)" width="28" height="28" />,
+    title: "SEO (Search Engine Optimization)",
     desc: "Our digital marketing experts help your business rank higher, increase visibility, and drive organic traffic consistently.",
-    link: "/search-engine-optimization"  // ← உங்கள் page path போடுங்கள்
+    link: "/search-engine-optimization",
   },
   {
-    icon: <img src="/img/icon/paid-marketing.webp" alt="Paid Marketing" width="28" height="28" />,
+    icon: <img src="/img/icon/paid-marketing.webp" alt="Performance Marketing" width="28" height="28" />,
     title: "Performance Marketing",
-    desc: "We create high-performing ad campaigns as part of our digital marketing services, targeting the right audience at the right time.",
-    link: "/performance-marketing"
+    desc: "We create high-performing ad campaigns as part of our best digital marketing services, targeting the right audience at the right time.",
+    link: "/performance-marketing",
   },
   {
     icon: <img src="/img/icon/dm-content-marketing.webp" alt="Content Marketing" width="28" height="28" />,
     title: "Content Marketing",
     desc: "Content is at the core of digital marketing. We craft content that engages, informs, and converts.",
-    link: "/content-marketing"
+    link: "/content-marketing",
   },
   {
     icon: <img src="/img/icon/social-media-marketing.webp" alt="Social Media Marketing" width="28" height="28" />,
     title: "Social Media Marketing",
     desc: "Our digital marketing service turns engagement into loyalty through strategic storytelling and audience connection.",
-    link: "/social-media-marketing"
+    link: "/social-media-marketing",
   },
   {
-    icon: <img src="/img/icon/dm-website-development.webp" alt="Website Development" width="28" height="28" />,
-    title: "Website Development",
-    desc: "As the best digital marketing company, we build responsive, high-performing websites that support your digital marketing goals.",
-    link: "/website-development"
+    // 🔴 Replace icon + link with your actual marketplace page / icon
+    icon: <img src="/img/icon/dm-website-development.webp" alt="Marketplace and E-commerce Marketing" width="28" height="28" />,
+    title: "Marketplace & E-commerce Marketing",
+    desc: "As a digital marketing company in Coimbatore, we help online sellers grow on Amazon, Flipkart, and other marketplaces, with listing optimization, ad management, and e-commerce marketing built to convert.",
+    link: "/marketplace-ecommerce-marketing",
   },
   {
-    icon: <img src="/img/icon/email-whatsapp-marketing.webp" alt="Email and WhatsApp Marketing" width="28" height="28" />,
-    title: "Email & WhatsApp Marketing",
-    desc: "We strengthen your digital marketing efforts with direct communication strategies that boost conversions and retention.",
-    link: "/performance-marketing"
+    // 🔴 Replace icon + link with your actual graphic design page / icon
+    icon: <img src="/img/icon/graphic-design.webp" alt="Graphic Design" width="28" height="28" />,
+    title: "Graphic Design",
+    desc: "As the best digital marketing company, we create brand visuals, ad creatives, and social media designs that support your digital marketing goals.",
+    link: "/graphic-design",
   },
 ];
+
 function ServicesSection() {
   return (
     <section className="svc-section" style={{ position: "relative", background: "#004168", padding: "8rem 6% 7rem", overflow: "hidden" }}>
       <div className="svc-bg-r" /><div className="svc-grid" />
       <div className="svc-orb svc-orb-1" /><div className="svc-orb svc-orb-2" />
       <div className="svc-header">
-        <div className="partners-header1" style={{ textAlign: 'center' }}> 
+        <div className="partners-header1" style={{ textAlign: 'center' }}>
           <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Our Specialized Digital Marketing Services</h2>
         </div>
         <h2 className="svc-h2">Smart Marketing. <span>Sharp Execution.</span> Stronger Results.</h2>
         <p className="svc-sub">
-          As a full-service digital marketing company, we cover every stage of your customer journey through powerful digital marketing services:</p>
+          As a full-service digital marketing company, we cover every stage of your customer journey through powerful digital marketing services:
+        </p>
       </div>
       <div className="svc-cards">
         {SERVICES.map((s, i) => (
@@ -549,7 +332,7 @@ function ServicesSection() {
             <div className="svc-icon-wrap"><div className="svc-icon-ring">{s.icon}</div></div>
             <h3 className="svc-card-title">{s.title}</h3>
             <div className="svc-card-desc">{s.desc}</div>
-            <a className="svc-learn" href={s.link}>LEARN MORE <span className="svc-learn-arr">↗</span></a>  {/* ← இங்கே மட்டும் மாறும் */}
+            <a className="svc-learn" href={s.link}>LEARN MORE <span className="svc-learn-arr">↗</span></a>
             <div className="svc-card-line" />
           </div>
         ))}
@@ -563,9 +346,9 @@ function ServicesSection() {
 ═══════════════════════════════════════════ */
 const PROCESS_STEPS = [
   { num: "01", emoji: <img src="/img/icon/proc-discover.webp" alt="Discover and Understand" width="32" height="32" />, title: "Discover & Understand", desc: "Every brand is different, so we don’t start with assumptions—we start with you. Through in-depth discovery calls, competitor research, and audience analysis, we dig into your business goals, current challenges, and the ecosystem you operate in. This helps us understand the “why” behind the work and sets a strong foundation for everything that follows." },
-  { num: "02", emoji: <img src="/img/icon/proc-audit-strategize.webp" alt="Audit and Strategize" width="32" height="32" />, title: "Audit & Strategize", desc: "Next, we run a full diagnostic of your digital presence—website, content, SEO, paid ads, social media, and more. We identify gaps, missed opportunities, and underperforming channels. Based on this, we create a custom strategy aligned with your objectives—whether it’s brand awareness, lead generation, or revenue growth." },
+  { num: "02", emoji: <img src="/img/icon/proc-audit-strategize.webp" alt="Audit and Strategize" width="32" height="32" />, title: "Audit & Strategize", desc: "Next, we run a full diagnostic of your digital presence—website, content, SEO, paid ads, social media, and more. We identify gaps, missed opportunities, and underperforming channels. Based on this, we create a custom strategy aligned with your objectives—whether it's brand awareness, lead generation, or revenue growth." },
   { num: "03", emoji: <img src="/img/icon/proc-execute.webp" alt="Execute with Precision" width="32" height="32" />, title: "Execute with Precision", desc: "Our team then gets to work—designing creatives, writing copy, setting up campaigns, building funnels, and optimizing user journeys. Each piece of work is handled with care, clarity, and a focus on performance. We believe in clean execution with zero guesswork and complete visibility for you at every milestone." },
-  { num: "04", emoji: <img src="/img/icon/proc-track-optimize.webp" alt="Track Report and Optimize" width="32" height="32" />, title: "Track, Report & Optimize", desc: "We don’t just measure for the sake of it—we measure what matters. Every campaign is monitored in real time, KPIs are reviewed weekly, and reports are built to be easy to understand. What’s performing stays, what’s not gets fixed. This ongoing optimization is what helps us keep improving, without wasting time or budget." },
+  { num: "04", emoji: <img src="/img/icon/proc-track-optimize.webp" alt="Track Report and Optimize" width="32" height="32" />, title: "Track, Report & Optimize", desc: "We don't just measure for the sake of it—we measure what matters. Every campaign is monitored in real time, KPIs are reviewed weekly, and reports are built to be easy to understand. What’s performing stays, what’s not gets fixed. This ongoing optimization is what helps us keep improving, without wasting time or budget." },
   { num: "05", emoji: <img src="/img/icon/proc-scale-expand.webp" alt="Scale and Expand" width="32" height="32" />, title: "We Scale & Expand", desc: "Once we have a winning formula, we replicate and scale it across platforms or geographies. Whether it’s scaling ad budgets, expanding into new markets, or growing your content engine, we help you amplify what’s working without losing control of quality or ROI." },
 ];
 
@@ -585,16 +368,13 @@ function ProcessSection() {
     return () => clearInterval(iv);
   }, []);
 
-  // Radial positions for 5 steps (clock-like, starting top)
-  const angles = [270, 342, 54, 126, 198]; // degrees
-  const R = 210; // orbit radius
+  const angles = [270, 342, 54, 126, 198];
+  const R = 210;
 
   return (
     <section ref={ref} className="prc3-section" style={{ position: "relative", background: "#ffffff", padding: "6rem 4% 7rem", overflow: "hidden" }}>
-
       <div className="prc3-dotgrid" />
 
-      {/* Header */}
       <div className="prc3-header">
         <div className="partners-header1" style={{ textAlign: 'center' }}>
           <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Our Digital Marketing Process</h2>
@@ -605,15 +385,12 @@ function ProcessSection() {
         </p>
       </div>
 
-      {/* Main Layout */}
       <div className="prc3-radial-wrap">
-
         {/* LEFT — Radial orbit */}
         <div className="prc3-orbit-area">
           <div className="prc3-ring-outer" />
           <div className="prc3-ring-mid" />
 
-          {/* SVG spokes */}
           <svg className="prc3-spokes" viewBox="0 0 500 500" fill="none">
             {PROCESS_STEPS.map((s, i) => {
               const angle = (angles[i] * Math.PI) / 180;
@@ -630,7 +407,6 @@ function ProcessSection() {
                 />
               );
             })}
-            {/* subtle outer arc ticks */}
             {PROCESS_STEPS.map((_, i) => {
               const a = (angles[i] * Math.PI) / 180;
               const r1 = 230; const r2 = 240;
@@ -641,12 +417,10 @@ function ProcessSection() {
             })}
           </svg>
 
-          {/* Center hub */}
           <div className="prc3-hub">
             <img src="/img/priyam-consultancy-logo.png" alt="PCS Business Solution" className="prc3-hub-logo" />
           </div>
 
-          {/* Orbit nodes */}
           {PROCESS_STEPS.map((s, i) => {
             const angle = (angles[i] * Math.PI) / 180;
             const x = 250 + R * Math.cos(angle);
@@ -687,20 +461,18 @@ function ProcessSection() {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
 }
 
-
 /* ═══════════════════════════════════════════
-   SECTION 5 — WHY CHOOSE US
+   SECTION 5 — HOW WE WORK
 ═══════════════════════════════════════════ */
 const WCU_POINTS = [
-  { num: "01", color: "#34d399", label: "We Collaborate, Not Dictate", title: "We Collaborate, Not Dictate", desc: "We work closely with your team to build practical, scalable digital marketing strategies aligned with your goals, ensuring clarity, flexibility, and effective execution." },
-  { num: "02", color: "#a78bfa", label: "We Build with Context", title: "We Build with Context", desc: "Our digital marketing services are tailored to your industry, audience, and growth stage, ensuring strategies are relevant, personalized, and designed to deliver meaningful results." },
-  { num: "03", color: "#ed8337", label: "We Own Outcomes", title: "We Own Outcomes", desc: "We take full responsibility for your digital marketing performance, ensuring transparency, accountability, and consistent results from execution to optimization and measurable business growth." },
+  { num: "01", color: "#34d399", label: "We Collaborate, Not Dictate", title: "We Collaborate, Not Dictate", desc: "As a digital marketing company, we work closely with your team to build practical, scalable digital marketing strategies aligned with your goals, ensuring clarity, flexibility, and effective execution." },
+  { num: "02", color: "#a78bfa", label: "We Build with Context", title: "We Build with Context", desc: "Our best digital marketing services are tailored to your industry, audience, and growth stage, ensuring strategies are relevant, personalized, and designed to deliver meaningful results." },
+  { num: "03", color: "#ed8337", label: "We Own Outcomes", title: "We Own Outcomes", desc: "As a digital marketing company in Coimbatore, we take full responsibility for your digital marketing performance, ensuring transparency, accountability, and consistent results from execution to optimization and measurable business growth." },
 ];
 
 function WhyChooseUsSection() {
@@ -726,7 +498,6 @@ function WhyChooseUsSection() {
           <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>How We Work</h2>
         </div>
         <h2 className="prc3-h2" style={{ color: '#fff' }}>Plan With Purpose. <em>Execute With Precision.</em></h2>
-
       </div>
       <div className="wcu-inner">
         {/* LEFT — Illustration */}
@@ -781,10 +552,7 @@ function WhyChooseUsSection() {
               <div className="wcu-content" style={i === 2 ? { paddingBottom: 0 } : {}}>
                 <div className="wcu-label" style={{ color: p.color, borderColor: `${p.color}55`, background: `${p.color}14` }}>
                   {p.label}
-                  <span className="wcu-arrow-span" style={{
-                    "--arrow-color": p.color,
-                    "--arrowb-color": p.color,
-                  }}>
+                  <span className="wcu-arrow-span" style={{ "--arrow-color": p.color, "--arrowb-color": p.color }}>
                     <span style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", borderRadius: "2px", background: p.color }} />
                     <span style={{ position: "absolute", right: "-1px", top: "-4px", width: 0, height: 0, borderTop: "5px solid transparent", borderBottom: "5px solid transparent", borderLeft: `8px solid ${p.color}` }} />
                   </span>
@@ -800,36 +568,23 @@ function WhyChooseUsSection() {
   );
 }
 
-
-// faq section
-const faqData = [
-  { q: "What makes PCS different from all the other digital marketing agencies out there?", a: "At PCS, we focus on strategy, creativity, and measurable business growth. Every solution is customised to your brand goals, helping you build stronger visibility, better engagement, and long-term digital success." },
-  { q: "Do you offer custom packages or fixed pricing?", a: "Yes, we offer both fixed plans and customised packages based on your business requirements, industry, goals, and marketing scope to ensure you receive the right solution within your budget." },
-  { q: "Do you only work with established businesses/brands, or with startups as well?", a: "We work with startups, small businesses, growing brands, and established companies. Our team creates scalable digital marketing strategies suitable for businesses at every stage of growth and expansion." },
-  { q: "Can you manage the entire digital marketing process?", a: "Yes, PCS provides complete end-to-end digital marketing support including branding, website development, SEO, content marketing, social media management, paid advertising, lead generation, and performance tracking." },
-  { q: "Do you provide monthly reporting?", a: "Yes, we provide detailed monthly performance reports that include campaign insights, SEO progress, website traffic, engagement metrics, lead performance, and other important data to help you track growth clearly." },
-  { q: "Can PCS help with both organic and paid marketing?", a: "Absolutely. We specialise in both organic and paid marketing strategies including SEO, content marketing, social media growth, Google Ads, Meta Ads, and performance campaigns to support sustainable business growth." },
-];
+/* ═══════════════════════════════════════════
+   SECTION 6 — FAQ
+═══════════════════════════════════════════ */
 function FAQSection() {
   const [active, setActive] = useState(null);
+  const toggle = (index) => setActive(active === index ? null : index);
 
-  const toggle = (index) => {
-    setActive(active === index ? null : index);
-  };
   return (
     <section className="faq-section">
       <div className="partners-header2" style={{ textAlign: 'center', marginTop: '20px' }}>
-        <h4 className="partners-eyebrow" >Frequently Asked Questions</h4>
+        <h4 className="partners-eyebrow">Frequently Asked Questions</h4>
       </div>
-      <div className="container" style={{width: '100%'}}>
-        {/* TITLE */}
+      <div className="container" style={{ width: '100%' }}>
         <div className="faq-head">
           <h3 className="faq-h3">Queries That Could <span>Hold You Back</span></h3>
         </div>
-        {/* FAQ GRID */}
         <div className="faq-wrapper">
-
-          {/* LEFT COLUMN */}
           <div className="faq-col">
             {faqData.slice(0, 3).map((item, i) => (
               <div className="faq-item" key={i}>
@@ -837,16 +592,10 @@ function FAQSection() {
                   <span>{item.q}</span>
                   <span className="icon">{active === i ? "−" : "+"}</span>
                 </div>
-                {active === i && (
-                  <div className="faq-answer">
-                    {item.a}
-                  </div>
-                )}
+                {active === i && <div className="faq-answer">{item.a}</div>}
               </div>
             ))}
           </div>
-
-          {/* RIGHT COLUMN */}
           <div className="faq-col">
             {faqData.slice(3, 6).map((item, i) => (
               <div className="faq-item" key={i + 3}>
@@ -854,11 +603,7 @@ function FAQSection() {
                   <span>{item.q}</span>
                   <span className="icon">{active === i + 3 ? "−" : "+"}</span>
                 </div>
-                {active === i + 3 && (
-                  <div className="faq-answer">
-                    {item.a}
-                  </div>
-                )}
+                {active === i + 3 && <div className="faq-answer">{item.a}</div>}
               </div>
             ))}
           </div>
@@ -867,27 +612,24 @@ function FAQSection() {
     </section>
   );
 }
+
 /* ═══════════════════════════════════════════
    ROOT EXPORT
 ═══════════════════════════════════════════ */
 export default function PCSDigitalMarketing() {
   return (
-    <Layout
-      title="Digital Marketing Services in India | PCS Business Solution"
-      description="Result-driven digital marketing services including SEO, social media marketing, PPC, content marketing, and email marketing to grow your business online."
-    >
+    <Layout title={META_TITLE} description={META_DESC}>
       <div className="pg-digital-marketing">
-      <SEOHead />
-      <FontLoader />
-      <HeroSection />
-      <ApproachSection />
-      <ServicesSection />
-      <ProcessSection />
-      <WhyChooseUsSection />
-      <FAQSection />
-      <BlogSection />
-      <CTASection />
-
+        <SEOHead />
+        <FontLoader />
+        <HeroSection />
+        <ApproachSection />
+        <ServicesSection />
+        <ProcessSection />
+        <WhyChooseUsSection />
+        <FAQSection />
+        <BlogSection />
+        <CTASection />
       </div>
     </Layout>
   );

@@ -24,12 +24,12 @@ function useInView(threshold = 0.1) {
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 const SERVICES = [
-  { num: "01", icon: <img src="/img/icon/svc-social-strategy.webp" alt="Social Media Strategy and Planning" width="28" height="28" />, subtitle: "Brand Presence", title: "Social Media Strategy & Planning", desc: "We begin by building a strong strategic foundation tailored to your brand and industry. Our team crafts detailed content calendars, platform-specific blueprints, posting schedules, and campaign themes. We identify the type of content that resonates with your audience and ensure consistency across channels. From tone of voice to visual aesthetics, every detail is fine-tuned for maximum engagement and clarity.", },
-  { num: "02", icon: <img src="/img/icon/svc-instagram-facebook.webp" alt="Instagram and Facebook Marketing" width="28" height="28" />, subtitle: "Visual Identity", title: "Instagram & Facebook Marketing", desc: "We help you stand out in the scroll. From carousel posts and reels to stories and UGC, we create compelling, scroll-stopping content that sparks engagement and builds lasting loyalty. Whether your goal is to boost awareness or drive conversions through Meta Ads, our creative and performance teams work in tandem to deliver visuals, copy, and CTAs that truly click, driving measurable results for your brand.", },
-  { num: "03", icon: <img src="/img/icon/svc-linkedin-b2b.webp" alt="LinkedIn B2B Campaigns" width="28" height="28" />, subtitle: "Paid Campaigns", title: "LinkedIn B2B Campaigns", desc: "LinkedIn isn't just for hiring; it's where enduring trust is truly built in the B2B world. We help you effectively generate leads, position your team as influential thought leaders, and build an authoritative voice in your niche. From executive ghostwriting to sponsored content strategies, we ensure your business is consistently seen and respected by the right audience. Elevate your brand's presence and unlock new opportunities on this essential platform, driving real business growth.", },
-  { num: "04", icon: <img src="/img/icon/svc-social-content.webp" alt="Social Content Creation" width="28" height="28" />, subtitle: "Community Building", title: "Social Content Creation", desc: "We handle the entire content production process: ideation, scripting, designing, and editing. Whether you need product showcases, brand stories, memes, or testimonials, we ensure your social feed reflects your brand personality and speaks directly to your audience’s interests, challenges, and aspirations.", },
-  { num: "05", icon: <img src="/img/icon/svc-community-management.webp" alt="Community Management" width="28" height="28" />, subtitle: "Partnerships", title: "Community Management", desc: "Engagement doesn’t end with publishing. We help you stay connected with your audience by responding to DMs, comments, and tags in a timely, friendly, and brand-consistent manner. We also monitor sentiment and escalate critical feedback or opportunities, keeping your community positive and active.", },
-  { num: "06", icon: <img src="/img/icon/svc-paid-social-ads.webp" alt="Paid Social Ads" width="28" height="28" />, subtitle: "Insights & ROI", title: "Paid Social & Media Advertising", desc: "We scale your growth with performance-driven social media marketing and media advertising campaigns, optimized for ROI.", },
+  { num: "01", icon: <img src="/img/icon/svc-social-strategy.webp" alt="Social Media Strategy and Planning" width="28" height="28" />, subtitle: "Brand Presence", title: "Social Media Strategy & Planning", desc: "Platform selection, audience research, competitor analysis, content calendars and campaign planning. A strong social media marketing foundation starts with strategy, so every platform plan ensures consistency and impact." },
+  { num: "02", icon: <img src="/img/icon/svc-social-content.webp" alt="Social Media Content Creation" width="28" height="28" />, subtitle: "Visual Identity", title: "Social Media Content Creation", desc: "Creative posts, carousels, reels, stories, captions, graphics and short-form videos that strengthen your social media marketing performance and reflect your brand voice." },
+  { num: "03", icon: <img src="/img/icon/svc-instagram-facebook.webp" alt="Social Media Account Management" width="28" height="28" />, subtitle: "Platform Growth", title: "Social Media Account Management", desc: "Profile optimisation, daily posting, scheduling, platform management and account growth. Our social media marketing services keep every channel active, consistent and on brand." },
+  { num: "04", icon: <img src="/img/icon/svc-community-management.webp" alt="Community Management and Engagement" width="28" height="28" />, subtitle: "Community Building", title: "Community Management & Engagement", desc: "Comment management, DM responses, audience interaction, brand engagement and online reputation. Effective social media marketing goes beyond posting, so we build strong brand relationships." },
+  { num: "05", icon: <img src="/img/icon/svc-paid-social-ads.webp" alt="Paid Social Media Advertising" width="28" height="28" />, subtitle: "Paid Campaigns", title: "Paid Social Media Advertising", desc: "Meta Ads campaigns, audience targeting, lead generation, retargeting and campaign optimisation. We scale your growth with performance-driven social media marketing and media advertising campaigns, optimized for ROI." },
+  { num: "06", icon: <img src="/img/icon/svc-paid-social-ads.webp" alt="Social Media Analytics and Performance Reporting" width="28" height="28" />, subtitle: "Insights & ROI", title: "Social Media Analytics & Performance Reporting", desc: "Engagement tracking, reach analysis, follower growth, campaign performance and monthly reporting, so you can see how your social media marketing delivers results." },
 ];
 
 const PROCESS_STEPS = [
@@ -47,12 +47,12 @@ const HOW_WE_WORK = [
 ];
 
 const faqData = [
-  { q: "What social media platforms do you manage?", a: " We manage social media platforms including Instagram, Facebook, LinkedIn, YouTube, X (Twitter), and other relevant channels based on your business goals, audience behavior, and industry requirements. Our strategies are customized to improve visibility, engagement, and overall brand communication across digital platforms." },
-  { q: "Do you create content for social media accounts?", a: "Yes, we create strategic social media content including creatives, captions, reels, carousels, promotional campaigns, and branded communication. Our content approach focuses on audience engagement, brand consistency, visibility, and creating meaningful interactions that support your overall marketing objectives and business growth." },
-  { q: "Do you run paid social media ads?", a: "Yes, we manage paid social media advertising campaigns across platforms like Facebook, Instagram, LinkedIn, and YouTube. Our campaigns focus on audience targeting, lead generation, brand awareness, engagement growth, and conversion optimization to maximize advertising performance and return on investment." },
-  { q: "Which social media platform is best for my business?", a: " The ideal platform depends on your industry, target audience, business goals, and content strategy. We analyze customer behavior and market trends to recommend the most effective social media platforms for improving engagement, visibility, lead generation, and long-term digital growth." },
-  { q: "Can social media marketing help generate leads?", a: "Yes, social media marketing can effectively generate qualified leads through targeted campaigns, engaging content, optimized landing pages, and audience-focused advertising strategies. It helps businesses improve visibility, attract potential customers, build trust, and increase conversions across digital platforms consistently." },
-  { q: "How do you increase followers and engagement?", a: "We increase followers and engagement through strategic content creation, audience targeting, consistent posting, performance-driven campaigns, trend analysis, community interaction, and platform optimization. Our approach focuses on attracting relevant audiences while improving meaningful engagement, reach, and long-term brand visibility organically and through paid strategies." },
+  { q: "On what social media networks are you active?", a: "Under our social media marketing services, we help to manage your Instagram accounts, Facebook pages, LinkedIn profiles, YouTube channel, X (Twitter), and other appropriate platforms depending on your specific needs." },
+  { q: "What is included in your social media marketing services?", a: "As a social media marketing agency offering a wide range of services, we provide strategy and planning, content production, social media account management, community management, paid social media advertising, and analytics. You get everything under one roof, from your social media calendar and creatives to engagements, advertising, and reports." },
+  { q: "Do you conduct any paid social media ads campaigns?", a: "Yes, we offer services that deal with paid social media advertising as well as media advertising campaigns on Meta (Facebook and Instagram), LinkedIn, and YouTube. Our campaigns target an audience, generate leads, retarget users, and convert them into customers." },
+  { q: "What would be the best social media platform for my business?", a: "The best platform depends on your industry, target audience, business objectives and content strategy. We evaluate the customer behavior, competition and trends in order to suggest to you the most effective platforms for better engagement, increased visibility, lead generation and digital development." },
+  { q: "Is it possible for social media marketing to generate leads?", a: "Yes, it is possible for social media marketing to generate leads via effective and targeted campaigns, engaging content, optimized landing pages and audience oriented ad strategies. Social media marketing makes it possible for businesses to increase their visibility, attract customers, establish trust and get more conversions." },
+  { q: "How do you provide information on the effectiveness and growth of followers?", a: "We provide monthly reports that include data on the number of impressions, engagement, growth of followers, performance of the campaign and conversions. Along with all the numbers, we provide recommendations on how to boost your social media marketing efforts." },
 ];
 
 // ─── SMM Hero Image ───────────────────────────────────────────────────────────
@@ -75,13 +75,10 @@ function Hero() {
       <div className="smm-hero-left">
         <div className="smm-badge"><div className="smm-badge-dot" />Brand Engagement </div>
         <h1 className="smm-hero-heading" style={{fontWeight: '600'}}>
-          Turn Followers into <br />
-          <span className="orange lined">Customers </span> with Social Media Marketing
+          Build Your Brand and Drive <span className="orange lined">Business Growth </span> with Social Media Marketing
         </h1>
         <p className="smm-hero-sub">
-At PCS, we don’t just manage platforms — we deliver results through social media marketing that connects, engages, and converts. As a performance-focused social media marketing agency, we help brands grow organically while scaling through smart campaigns and media advertising.
-<br /> Our social media marketing services combine creative storytelling, targeted campaigns, and data-driven insights to turn attention into measurable business outcomes.
-
+          At PCS, we turn social platforms into meaningful channels for brand growth. As a results-focused social media marketing agency, we develop strategies that connect your business with the right audience, strengthen engagement and support conversions. Our social media marketing services combine creative campaigns, audience insights and media advertising to improve brand visibility and deliver measurable outcomes.
         </p>
         <div className="smm-hero-actions">
           <a className="smm-btn-fill" href="/contact-us">Explore More <span className="smm-btn-arrow">›</span></a>
@@ -215,10 +212,10 @@ function Services() {
         <div className="partners-header1" style={{ textAlign: 'center' }}>
           <h2 className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'center' }}>Our Specialized Social Media Marketing Services</h2>
         </div>
-        <h3 className="smm-svc-h2">Not Just Posts. <span> <i>Conversations </i></span>That Convert.</h3>
+        <h3 className="smm-svc-h2">Beyond Social Posting the <span> <i>Strategies That Build Influence </i></span>and Drive Growth.</h3>
         <p className="smm-svc-sub">
-        We don’t treat social as a side channel, it’s a core growth lever. Our services are designed to help you dominate each platform with purpose and precision.
-          </p>
+          We approach social media marketing as an essential part of your digital growth strategy. From building brand communities to improving audience discovery, our solutions help businesses create stronger connections and achieve measurable results.
+        </p>
       </div>
       <div className="smm-svc-panels">
         {SERVICES.map((svc, i) => <ServicePanel key={svc.num} svc={svc} index={i} />)}
@@ -506,7 +503,7 @@ export default function PcsSmmPage() {
       "url": "https://www.priyamconsultancy.com/social-media-marketing/",
       "priceCurrency": "USD",
       "price": "00.00",
-      "priceValidUntil": "2026-12-31",
+      "priceValidUntil": "2027-12-31",
       "itemCondition": "https://schema.org/UsedCondition",
       "availability": "https://schema.org/InStock",
       "seller": {
@@ -522,96 +519,44 @@ export default function PcsSmmPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What social media platforms do you manage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We manage social media platforms including Instagram, Facebook, LinkedIn, YouTube, X (Twitter), and other relevant channels based on your business goals, audience behavior, and industry requirements. Our strategies are customized to improve visibility, engagement, and overall brand communication across digital platforms."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you create content for social media accounts?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we create strategic social media content including creatives, captions, reels, carousels, promotional campaigns, and branded communication. Our content approach focuses on audience engagement, brand consistency, visibility, and creating meaningful interactions that support your overall marketing objectives and business growth."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you run paid social media ads?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we manage paid social media advertising campaigns across platforms like Facebook, Instagram, LinkedIn, and YouTube. Our campaigns focus on audience targeting, lead generation, brand awareness, engagement growth, and conversion optimization to maximize advertising performance and return on investment."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Which social media platform is best for my business?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The ideal platform depends on your industry, target audience, business goals, and content strategy. We analyze customer behavior and market trends to recommend the most effective social media platforms for improving engagement, visibility, lead generation, and long-term digital growth."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can social media marketing help generate leads?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, social media marketing can effectively generate qualified leads through targeted campaigns, engaging content, optimized landing pages, and audience-focused advertising strategies. It helps businesses improve visibility, attract potential customers, build trust, and increase conversions across digital platforms consistently."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do you increase followers and engagement?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We increase followers and engagement through strategic content creation, audience targeting, consistent posting, performance-driven campaigns, trend analysis, community interaction, and platform optimization. Our approach focuses on attracting relevant audiences while improving meaningful engagement, reach, and long-term brand visibility organically and through paid strategies."
-        }
+    "mainEntity": faqData.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
       }
-    ]
+    }))
   };
- 
+
+  const metaTitle = "Social Media Marketing Company in Coimbatore | SMM Services";
+  const metaDescription = "Grow your brand with expert social media marketing services in Coimbatore. We deliver content creation, SMM and paid advertising to boost engagement and leads.";
+  const metaKeywords = "Social Media Marketing, SMM Services, Social Media Marketing Agency in Coimbatore, Social Media Advertising in Coimbatore, Social Media Marketing Services in Coimbatore, Social Media Marketing Company in Coimbatore, Social Media Management Agency in Coimbatore, Social Media Management Services in Coimbatore, Social Media Marketing Companies in Coimbatore";
+
   return (
     <Layout>
       <div className="pg-smm">
       <Head>
-        <title>Social Media Marketing Company in India | SMM Services</title>
-        <meta
-          name="description"
-          content="Boost your brand with India's leading social media marketing company. We produce content across all social platforms that drives growth and visibility for your brand."
-        />
-        <meta
-          name="keywords"
-          content="Social Media Marketing, SMM Services, Social Media Marketing Agency, Social Media Advertising, Social Media Marketing Services, Social Media Marketing Company, Social Media Management Agency, Social Media Management Services, Social Media Marketing Companies"
-        />
-        <link
-          rel="canonical"
-          href="https://www.priyamconsultancy.com/social-media-marketing/"
-        />
- 
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <meta name="keywords" content={metaKeywords} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://www.priyamconsultancy.com/social-media-marketing/" />
+
         {/* Open Graph */}
-        <meta property="og:title" content="Social Media Marketing Company in India | SMM Services" />
-        <meta
-          property="og:description"
-          content="Boost your brand with India's leading social media marketing company. We produce content across all social platforms that drives growth and visibility for your brand."
-        />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.priyamconsultancy.com/social-media-marketing" />
+        <meta property="og:url" content="https://www.priyamconsultancy.com/social-media-marketing/" />
         <meta property="og:image" content="https://www.priyamconsultancy.com/img/social-media-marketing.png" />
- 
+
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Social Media Marketing Company in India | SMM Services" />
-        <meta
-          name="twitter:description"
-          content="Boost your brand with India's leading social media marketing company. We produce content across all social platforms that drives growth and visibility for your brand."
-        />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:image" content="https://www.priyamconsultancy.com/img/social-media-marketing.png" />
- 
-        {/* ✅ Schema Scripts — அனைத்தும் சேர்க்கப்பட்டன */}
+
+        {/* Schema */}
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
