@@ -1110,8 +1110,6 @@ function FourOffers() {
 }
 
 // ── Portfolio (sliding carousel: infinite loop + auto slide, photos only) ──
-// Portfolio: ovvoru package-kum "img" list-la image path irukku. c = caption (alt text, optional).
-// FIX: slides count ippo "img" array-la irundhu varum, so c-la kammiya irundhaalum ellaa images-um varum.
 const PORTFOLIO = [
     { n: "Business Launch Kit", hue: 210, img: ["/img/landing-page/package/business-launch-kit-1.webp", "/img/landing-page/package/business-launch-kit-2.webp", "/img/landing-page/package/business-launch-kit-3.webp", "/img/landing-page/package/business-launch-kit-4.webp", "/img/landing-page/package/business-launch-kit-5.webp"], c: ["Logo design", "Website", "Google profile", "Basic SEO report", "Brand identity"] },
     { n: "Lead Generation System", hue: 24, img: ["/img/landing-page/package/lead-generation-system-1.webp", "/img/landing-page/package/lead-generation-system-2.webp", "/img/landing-page/package/lead-generation-system-3.webp", "/img/landing-page/package/lead-generation-system-4.webp"], c: ["Google ad", "Meta ad", "Real estate leads", "B2B lead report"] },
