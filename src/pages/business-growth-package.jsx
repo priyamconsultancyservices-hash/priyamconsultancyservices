@@ -3,14 +3,17 @@ import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 
 // ── SEO ──
-const SEO_TITLE = "Complete Business Growth Package | Priyam Consultancy Services";
-const SEO_DESC = "No website or no leads? PCS builds your website, runs Google and Meta ads and grows your business. Get a free website growth audit.";
+const SEO_TITLE = "Digital Marketing & Business Growth Packages | PCS";
+const SEO_DESC = "Grow your business with PCS digital growth packages. Get website development, SEO, Google & Meta Ads & sell your product online. Start with a free growth audit.";
 // unga actual page URL-a inga podunga
 const PAGE_URL = "https://www.priyamconsultancy.com/business-growth-package";
 
-// ── Logo (static/img/ folder) ──
+// ── Logo ──
 const HEADER_LOGO = "/img/priyam-consultancy-logo.png"; // white header
 const FOOTER_LOGO = "/img/footer-logo.png";               // dark footer
+
+// ── Banner background image ──
+const HERO_IMG = "/img/landing-page/package/e-commerce-banner.webp"; // banner right side image (path inga maathunga)
 
 // ── Contact ──
 const PHONE = "+91 96774 44048";
@@ -24,11 +27,86 @@ const EMAILJS = {
     publicKey: "55EA8RJ-Jkog63gtR",
 };
 
+// ── FAQ data (page-la kaattura FAQ + FAQ schema renduke idhe data use aagum, so eppovum match aagum) ──
+const FAQS = [
+    ["Who is PCS?", "PCS is a digital marketing agency for small business in Coimbatore. We help startups and small companies get online and grow."],
+    ["What does the Business Launch Kit include?", "Logo, graphic design, a static or custom website, Google Business Profile and basic SEO services for startups, starting at ₹9,999."],
+    ["Can you help me get more enquiries?", "Yes. We run Google and Meta lead generation campaigns for real estate, B2B and local service businesses, plus SEO, AEO and GEO for organic leads."],
+    ["Which website and branding packages do you offer?", "Logo, graphic design, static or custom website, and Google Business Profile setup. Existing brands can choose the Brand Upgrade."],
+    ["Do you manage social media and online stores?", "Yes. We run social media marketing, marketplace ads and ecommerce marketing, with monthly reports."],
+    ["What is the free audit?", "A free review of your website, SEO, Google profile and ads, with a simple growth plan and pricing."],
+];
+
+// ── Structured data (JSON-LD schema) ──
+const SITE_URL = "https://www.priyamconsultancy.com/";
+const LOGO_URL = "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png";
+
+const SCHEMAS = [
+    // Breadcrumb
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Complete Digital Growth Solutions", item: PAGE_URL },
+        ],
+    },
+    // Organization
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "Priyam Consultancy Services",
+        url: SITE_URL,
+        logo: LOGO_URL,
+        contactPoint: [{ "@type": "ContactPoint", telephone: PHONE, contactType: "customer support" }],
+        sameAs: [
+            "https://www.facebook.com/profile.php?id=61577125709962",
+            "https://www.linkedin.com/company/priyam-consultancy-services/",
+            "https://www.instagram.com/priyam_consultancy_services/",
+            "https://x.com/services91032",
+            "https://g.co/kgs/rdTYdi6",
+        ],
+    },
+    // Service
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": PAGE_URL + "#service",
+        name: "Complete Digital Growth Solutions",
+        serviceType: "Digital Marketing, Website Development, Branding and Lead Generation Services",
+        url: PAGE_URL,
+        description: "Grow your business with Priyam Consultancy Services. We offer website development, branding, SEO, Google Ads, Meta Ads, social media marketing, ecommerce marketing and lead generation solutions for startups and growing businesses.",
+        provider: {
+            "@type": "Organization",
+            name: "Priyam Consultancy Services",
+            url: SITE_URL,
+            logo: { "@type": "ImageObject", url: LOGO_URL },
+        },
+        areaServed: { "@type": "Country", name: "India" },
+        hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Digital Growth Packages",
+            itemListElement: ["Business Launch Kit", "Lead Generation System", "Sell Online Launch", "Brand Upgrade"].map((n) => ({ "@type": "OfferCatalog", name: n })),
+        },
+    },
+    // FAQ
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: FAQS.map(([q, a]) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+    },
+];
+
 function SEOHead() {
     return (
         <Head>
             <title>{SEO_TITLE}</title>
-            <meta name="robots" content="noindex, nofollow" />
+            <meta name="keywords" content="digital marketing agency for small business, seo services for startups, Website and branding packages, lead generation, lead generation for real estate, b2b lead generation, digital marketing company in coimbatore, SEO Company in coimbatore, performance marketing companies, Social Media Marketing, ecommerce marketing agency, Graphic Design Company in Coimbatore, Website Development Company in Coimbatore, Static Website Development Company in Coimbatore" />
+            <meta name="robots" content="index, follow" />
             <meta name="description" content={SEO_DESC} />
             <link rel="canonical" href={PAGE_URL} />
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,6 +117,9 @@ function SEOHead() {
             <meta property="og:description" content={SEO_DESC} />
             <meta property="og:url" content={PAGE_URL} />
             <meta name="twitter:card" content="summary_large_image" />
+            {SCHEMAS.map((schema, i) => (
+                <script key={i} type="application/ld+json">{JSON.stringify(schema)}</script>
+            ))}
         </Head>
     );
 }
@@ -65,15 +146,15 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 .pcs-growth *,.pcs-growth *::before,.pcs-growth *::after{box-sizing:inherit}
 .pcs-growth{margin:0;font:16px/1.6 Inter,"Segoe UI",sans-serif;background:var(--dk);color:#fff}
 .pcs-growth h1,.pcs-growth h2,.pcs-growth h3{margin:0;line-height:1.08}
-.pcs-growth .w{max-width:1180px;margin:0 auto;padding:0 24px}
+.pcs-growth .w{max-width:1300px;margin:0 auto;padding:0 24px}
 .pcs-growth section{padding:90px 0}
 .pcs-growth svg.i{width:1.1em;height:1.1em;vertical-align:-.15em}
 .pcs-growth .ic{filter:grayscale(1) brightness(0) invert(1)}
-.pcs-growth .btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#10130a;font:600 17px Inter,sans-serif;padding:19px 30px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 30px rgba(200,255,61,.3)}
+.pcs-growth .btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#10130a;font:600 15px Inter,sans-serif;padding:19px 23px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 30px rgba(200,255,61,.3)}
 .pcs-growth .btn.g{background:transparent;color:#fff;border:1px solid var(--ln);box-shadow:none}
 .pcs-growth .btn.g svg{color:#22c55e}
 .pcs-growth a:focus-visible,.pcs-growth button:focus-visible,.pcs-growth summary:focus-visible,.pcs-growth input:focus-visible,.pcs-growth select:focus-visible,.pcs-growth textarea:focus-visible{outline:3px solid #8b7bff;outline-offset:2px}
-.pcs-growth .pg-hero{padding:70px 0 60px;overflow:hidden}
+.pcs-growth .pg-hero{overflow:hidden}
 .pcs-growth .hg{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
 @media(max-width:900px){
 .pcs-growth .hg{grid-template-columns:1fr}
@@ -593,8 +674,9 @@ html{scroll-padding-top:90px}
 .pcs-growth .hiw-l{list-style:none;margin:0;padding:0}
 .pcs-growth .hiw-i{position:relative;padding:0 0 0 28px;border-left:2px solid var(--ln);transition:border-color .3s}
 .pcs-growth .hiw-i.on{border-left-color:var(--org)}
-.pcs-growth .hiw-i button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:18px;align-items:flex-start;padding:30px 0;width:100%;opacity:.55;transition:opacity .3s}
-.pcs-growth .hiw-i.on button{opacity:1}
+.pcs-growth .hiw-i button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:18px;align-items:flex-start;padding:30px 0;width:100%}
+.pcs-growth .hiw-tx{opacity:.55;transition:opacity .3s}
+.pcs-growth .hiw-i.on .hiw-tx{opacity:1}
 .pcs-growth .hiw-i button:focus-visible{outline:2px solid var(--org);outline-offset:4px;border-radius:8px}
 .pcs-growth .hiw-ic{flex:none;width:46px;height:46px;border-radius:14px;background:#fdf1e7;color:var(--orx);display:grid;place-items:center;transition:background .3s,color .3s}
 .pcs-growth .hiw-i.on .hiw-ic{background:var(--org);color:#fff}
@@ -602,7 +684,7 @@ html{scroll-padding-top:90px}
 .pcs-growth .hiw-tx b{display:block;font:700 18px var(--pj);color:var(--navy);margin-bottom:6px}
 .pcs-growth .hiw-tx span{display:block;color:var(--mu);font-size:14.5px;line-height:1.55;max-width:380px}
 @media(prefers-reduced-motion:reduce){
-.pcs-growth .hiw-i,.pcs-growth .hiw-i button,.pcs-growth .hiw-ic{transition:none}
+.pcs-growth .hiw-i,.pcs-growth .hiw-i button,.pcs-growth .hiw-ic,.pcs-growth .hiw-ic img,.pcs-growth .hiw-tx{transition:none}
 }
 .pcs-growth .c2{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left}
 .pcs-growth .c2i{position:relative;background:#fff;border:1px solid var(--ln);border-radius:24px;padding:28px 24px 30px;overflow:hidden;transition:transform .25s,box-shadow .25s}
@@ -873,20 +955,20 @@ html{scroll-padding-top:90px}
 }
 @media(max-width:420px){.pcs-growth .vw{zoom:.54}}
 @media(max-width:359px){.pcs-growth .vw{zoom:.47}.pcs-growth header.hd .btn{display:none}.pcs-growth .ox3-t{grid-template-columns:1fr}}
-.pcs-growth .tm{padding:10px 0}
+.pcs-growth .tm{padding:70px 0px 0px;}
 .pcs-growth .tm figure{margin:0}
 .pcs-growth .tm-st{color:#ed8337;letter-spacing:3px;font-size:18px;margin-top:12px}
 .pcs-growth .tm-who{display:flex;align-items:center;gap:12px;text-align:left}
 .pcs-growth .tm-who i{flex:none;width:46px;height:46px;border-radius:50%;background:#004168;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
 .pcs-growth .tm-who b{display:block;color:#004168;font-size:15px}
 .pcs-growth .tm-who span{color:#5b7385;font-size:13px}
-.pcs-growth .tm blockquote{margin:14px 0 22px;font-size:15px;line-height:1.7;color:#42586a}
+.pcs-growth .tm blockquote{margin:14px 0 22px;font-size:15px;line-height:1.7;color:#42586a;    border: none;}
 .pcs-growth .tm-c{background:#fff;border:1px solid #dbe5ec;border-radius:20px;padding:28px;text-align:left;display:flex;flex-direction:column}
 .pcs-growth .tm-c .tm-st{margin-top:0}
 .pcs-growth .tm-c .tm-who{margin-top:auto}
 .pcs-growth .tm-mq{overflow:hidden;margin-bottom:56px}
 .pcs-growth .tm-tr{display:flex;width:max-content;animation:tmx 30s linear infinite}
-.pcs-growth .tm-tr .tm-c{width:340px;margin:0 22px 0 0;flex:none}
+.pcs-growth .tm-tr .tm-c{width:425px;margin:0 22px 0 0;flex:none}
 .pcs-growth .tm-dup{display:flex}
 .pcs-growth .tm-mq:hover .tm-tr{animation-play-state:paused}
 @keyframes tmx{to{transform:translateX(-50%)}}
@@ -907,7 +989,7 @@ html{scroll-padding-top:90px}
 .pcs-growth .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .pcs-growth .pf-car{display:flex;gap:18px;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .pcs-growth .pf-car::-webkit-scrollbar{display:none}
-.pcs-growth .pf-car .pi{flex:0 0 480px;height:520px;scroll-snap-align:start}
+.pcs-growth .pf-car .pi{flex:0 0 700px;height:400px;scroll-snap-align:start}
 .pcs-growth .pf-nav{display:flex;justify-content:center;gap:12px;margin-top:26px}
 .pcs-growth .pf-nav button{width:48px;height:48px;border-radius:50%;border:2px solid #ed8337;background:#fff;color:#b85a12;font-size:20px;cursor:pointer}
 .pcs-growth .pf-nav button:hover{background:#ed8337;color:#fff}
@@ -925,31 +1007,77 @@ html{scroll-padding-top:90px}
 .pcs-growth section#how.hw2 .w{position:relative;z-index:1}
 .pcs-growth section#how.hw2 .hiw-i{border-left-color:#cfdde8}
 .pcs-growth section#how.hw2 .hiw-i.on{border-left-color:#ed8337}
+.pcs-growth .pv1 .l .pic{width:35px;height:35px;object-fit:contain;display:block}
+.pcs-growth .pv1 .h .hic{width:30px;height:30px;object-fit:contain;display:block;flex:none}
+.pcs-growth .hiw-ic img{width:26px;height:26px;object-fit:contain;display:block;transition:filter .3s}
+.pcs-growth .hiw-i.on .hiw-ic img{filter:brightness(0) invert(1)}
+.pcs-growth .is-ic img{width:26px;height:26px;object-fit:contain;display:block}
+/* ── HERO BANNER (left text, right image) ── */
+.pcs-growth .pg-hero{padding:70px 0;background:var(--navy);min-height:0}
+.pcs-growth .pg-hero .hg{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.pcs-growth .hero-img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;}
+@media(max-width:900px){
+.pcs-growth .pg-hero{padding:48px 0}
+.pcs-growth .pg-hero .hg{grid-template-columns:minmax(0,1fr);gap:32px}
+.pcs-growth .hero-img{max-width:560px;margin:0 auto}
+}
+.pcs-growth .hiw-vp{--ih:128px;position:relative;height:calc(var(--ih)*3);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.pcs-growth .hiw-vp .hiw-l{transition:transform .6s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.pcs-growth .hiw-vp .hiw-l.jump{transition:none}
+.pcs-growth .hiw-vp .hiw-i{height:var(--ih);display:flex;align-items:center;overflow:hidden}
+.pcs-growth .hiw-vp .hiw-i button{padding:0}
+@media(max-width:600px){
+.pcs-growth .hiw-vp{--ih:146px}
+}
+@media(prefers-reduced-motion:reduce){
+.pcs-growth .hiw-vp .hiw-l{transition:none}
+}
+.pcs-growth .pf-vp{overflow:hidden;max-width:100%;touch-action:pan-y;user-select:none}
+.pcs-growth .pf-trk{display:flex;gap:18px;will-change:transform}
+.pcs-growth .pf-trk .pi{flex:0 0 700px;height:400px;animation:none}
+@media(max-width:860px){
+.pcs-growth .pf-trk .pi{flex-basis:85%;height:420px}
+}
+@media(max-width:520px){
+.pcs-growth .pf-trk .pi{flex-basis:80%}
+}
+@media(prefers-reduced-motion:reduce){
+.pcs-growth .pf-trk{transition:none!important}
+}
 `}</style>
 );
 
 // ── Four Offers ──
 // [icon, title, description, points, price, button]
-const OFFERS = [["🚀","Business Launch Kit","For new businesses and startups.",["Logo & brand identity","Business website","Visiting card & brochure","Google Business Profile setup"],"₹9,999 onwards","Start My Business Launch"],
-["🎯","Lead Generation System","For businesses with a website but few enquiries.",["Website fixes for conversion","Google & Meta ads","WhatsApp enquiry flow","Tracking and monthly reports"],"Custom monthly plan","Get More Leads"],
-["🛒","Sell Online Launch","For businesses selling products.",["Amazon, Flipkart & Meesho setup","Product listings","Online catalogue","Order and enquiry tracking"],"Quote after audit","Take Me Online"],
-["✎","Brand Upgrade","For brands that look dated.",["Logo refresh","New brand colours and fonts","Updated visiting card & brochure","Refreshed social profiles"],"Quote after audit","Refresh My Brand"]];
+const OFFERS = [
+    ["🚀", "Business Launch Kit", "Website and branding packages for startups.",
+        ["Logo, business card design & brochure", "Custom website for your business", "Mobile and SEO friendly website creation", "Local SEO optimization (Google Map)"],
+        "₹9,999 onwards", "Start My Business Launch"],
+    ["🎯", "Lead Generation System", "Lead generation for real estate, B2B and local businesses.",
+        ["Google & Meta performance marketing", "Amazon & marketplace advertising", "Organic lead generation (SEO, AEO, GEO)", "Local SEO to increase your local visibility"],
+        "Custom monthly plan", "Get My Lead System"],
+    ["🛒", "Sell Online Launch", "Ecommerce marketing agency support for product sellers.",
+        ["E-commerce website development", "Budget-friendly marketplace listing", "Product page and ad setup", "Amazon Ads setup and monitoring", "Marketplace setup"],
+        "Quote after audit", "Start Selling Online"],
+    ["✎", "Brand Upgrade", "For online businesses that look outdated.",
+        ["Logo upgrade and graphic design", "SEO & Local SEO (Google Business Profile optimization)", "Website design revamp", "Landing page", "Google & Meta Ads"],
+        "Quote after audit", "Upgrade My Brand"],
+];
 
-// Photo credits: Emiliana Hall, Alicia Christin Gerald, Bench Accounting (Unsplash); Matthew Henry (Burst by Shopify)
-// Online image load aagalana /static/img/offer-1.jpg ... offer-4.jpg use aagum
+// Four Offers images (path inga maathalam)
 const OFFER_IMAGES = [
-{src:"https://images.unsplash.com/flagged/photo-1577950308342-1c633f565017?fm=jpg&q=75&w=1000&auto=format&fit=crop",alt:"Owner opening a new business with laptop and visiting cards",hint:"new business owner with laptop / visiting cards",tags:["Logo & brand","Website","Google profile"]},
-{src:"https://images.unsplash.com/photo-1646766677899-9c1750e28b0f?fm=jpg&q=75&w=1000&auto=format&fit=crop",alt:"Customer enquiring on phone about a business",hint:"person sending a WhatsApp enquiry on phone",tags:["Google & Meta ads","WhatsApp leads","Monthly reports"]},
-{src:"https://images.unsplash.com/photo-1449247666642-264389f5f5b1?fm=jpg&q=75&w=1000&auto=format&fit=crop",alt:"Seller packing products for online orders",hint:"seller packing parcels for Amazon / Flipkart orders",tags:["Amazon","Flipkart","Meesho"]},
-{src:"https://burst.shopifycdn.com/photos/creative-work-with-color-options.jpg?width=1000&format=pjpg&exif=0&iptc=0",alt:"Designer refreshing a brand with colour swatches",hint:"designer with brand colour swatches and print samples",tags:["New logo","Colours & fonts","Social profiles"]}];
+    { src: "/img/landing-page/package/four-offer-1.webp", alt: "Owner opening a new business with laptop and visiting cards", tags: ["Logo & brand", "Website", "Google profile"] },
+    { src: "/img/landing-page/package/four-offer-2.webp", alt: "Customer enquiring on phone about a business", tags: ["Google & Meta ads", "WhatsApp leads", "Monthly reports"] },
+    { src: "/img/landing-page/package/four-offer-3.webp", alt: "Seller packing products for online orders", tags: ["Amazon", "Flipkart", "Meesho"] },
+    { src: "/img/landing-page/package/four-offera-4.webp", alt: "Designer refreshing a brand with colour swatches", tags: ["New logo", "Colours & fonts", "Social profiles"] },
+];
 
 function OfferImage({ index }) {
     const m = OFFER_IMAGES[index];
-    const sources = [m.src, `/img/offer-${index + 1}.jpg`];
-    const [k, setK] = useState(0);
+    const [failed, setFailed] = useState(false);
     return (
-        <div className={"ox4-v" + (k >= sources.length ? " noimg" : "")}>
-            {k < sources.length && <img src={sources[k]} alt={m.alt} referrerPolicy="no-referrer" decoding="async" onError={() => setK(k + 1)} />}
+        <div className={"ox4-v" + (failed ? " noimg" : "")}>
+            {!failed && <img src={m.src} alt={m.alt} decoding="async" onError={() => setFailed(true)} />}
             <div className="ox4-cap">{m.tags.map((t) => <span key={t}>{t}</span>)}</div>
         </div>
     );
@@ -982,23 +1110,22 @@ function FourOffers() {
 }
 
 // ── Portfolio (sliding carousel: infinite loop + auto slide, photos only) ──
+// Portfolio: ovvoru package-kum "img" list-la image path irukku. c = caption (alt text, optional).
+// FIX: slides count ippo "img" array-la irundhu varum, so c-la kammiya irundhaalum ellaa images-um varum.
 const PORTFOLIO = [
-    { n: "Business Launch Kit", hue: 210, c: ["Logo design", "Website", "Google profile", "Visiting card", "Social profile", "Brochure"], kw: ["logo,branding", "website,laptop", "map,storefront", "business,card", "instagram,phone", "brochure,print"] },
-    { n: "Lead Generation System", hue: 24, c: ["Google ads", "Meta ads", "WhatsApp leads", "Landing page", "Monthly report", "Lead dashboard"], kw: ["advertising,marketing", "social,media", "smartphone,chat", "landing,webdesign", "analytics,report", "dashboard,data"] },
-    { n: "Sell Online Launch", hue: 155, c: ["Amazon listing", "Flipkart listing", "Meesho store", "Product photos", "A+ content", "Catalog"], kw: ["amazon,parcel", "shopping,online", "market,store", "product,photography", "ecommerce,packaging", "catalog,products"] },
-    { n: "Brand Upgrade", hue: 18, c: ["New logo", "Colours and fonts", "Social posts", "Packaging", "Signboard", "Stationery"], kw: ["design,logo", "color,palette", "social,content", "packaging,box", "shop,signboard", "stationery,office"] },
+    { n: "Business Launch Kit", hue: 210, img: ["/img/landing-page/package/business-launch-kit-1.webp", "/img/landing-page/package/business-launch-kit-2.webp", "/img/landing-page/package/business-launch-kit-3.webp", "/img/landing-page/package/business-launch-kit-4.webp", "/img/landing-page/package/business-launch-kit-5.webp"], c: ["Logo design", "Website", "Google profile", "Basic SEO report", "Brand identity"] },
+    { n: "Lead Generation System", hue: 24, img: ["/img/landing-page/package/lead-generation-system-1.webp", "/img/landing-page/package/lead-generation-system-2.webp", "/img/landing-page/package/lead-generation-system-3.webp", "/img/landing-page/package/lead-generation-system-4.webp"], c: ["Google ad", "Meta ad", "Real estate leads", "B2B lead report"] },
+    { n: "Sell Online Launch", hue: 155, img: ["/img/landing-page/package/sell-online-launch-1.webp", "/img/landing-page/package/sell-online-launch-2.webp", "/img/landing-page/package/sell-online-launch-3.webp", "/img/landing-page/package/sell-online-launch-4.webp", "/img/landing-page/package/sell-online-launch-5.webp", "/img/landing-page/package/sell-online-launch-6.webp"], c: ["Online store", "Marketplace listing", "Product page"] },
+    { n: "Brand Upgrade", hue: 18, img: ["/img/landing-page/package/brand-upgrade-1.webp", "/img/landing-page/package/brand-upgrade-2.webp", "/img/landing-page/package/brand-upgrade-3.webp", "/img/landing-page/package/brand-upgrade-4.webp"], c: ["Logo before/after", "Website revamp", "Landing page", "Google profile"] },
 ];
 const SLIDE_MS = 3000; // auto slide gap (milliseconds)
 
 function PortfolioPhoto({ p, i }) {
-    const [k, setK] = useState(0);
-    const n = p * 6 + i;
-    const sources = [
-        `https://loremflickr.com/900/675/${PORTFOLIO[p].kw[i]}?lock=${n + 11}`,
-        `https://picsum.photos/seed/pcs${n}/900/675`,
-    ];
-    if (k >= sources.length) return null;
-    return <img className="pimg" src={sources[k]} alt={PORTFOLIO[p].c[i]} referrerPolicy="no-referrer" decoding="async" onError={() => setK(k + 1)} />;
+    const [failed, setFailed] = useState(false);
+    if (failed) return null; // gradient background dhaan theriyum
+    const alt = PORTFOLIO[p].c[i] || PORTFOLIO[p].n; // caption illana package name
+    // lazy illa: off-screen slides-um munnaadiye load aagum, adhaala slide pannumbodhu blank varaadhu
+    return <img className="pimg" src={PORTFOLIO[p].img[i]} alt={alt} decoding="async" onError={() => setFailed(true)} />;
 }
 
 function PortfolioSlide({ p, i, hidden }) {
@@ -1011,122 +1138,163 @@ function PortfolioSlide({ p, i, hidden }) {
     );
 }
 
-function PortfolioCarousel() {
-    const [cur, setCur] = useState(0);
-    const carRef = useRef(null);
+// One package's slider. Images evenly repeat in 4 sets; we always sit in the 2nd set and
+// silently jump back after each move, so it loops forever with any number of images (3, 4, 5, 6...).
+function PortfolioTrack({ p }) {
+    const count = PORTFOLIO[p].img.length; // FIX: c.length bathila img.length
+    const SETS = 4;
+    const [idx, setIdx] = useState(count);
+    const [anim, setAnim] = useState(false);
+    const [step, setStep] = useState(0);
+    const idxRef = useRef(count);
+    const trackRef = useRef(null);
     const pausedRef = useRef(false);
-    const count = PORTFOLIO[cur].c.length;
+    const settleRef = useRef(null);
+    const dragRef = useRef(null);
 
-    // Infinite loop + auto slide. Three identical sets are rendered; we always sit on the middle set
-    // and silently jump by one set width whenever we drift into the first or last set.
+    // measure one slide step (card width + gap), enable animation after first paint
     useEffect(() => {
-        const car = carRef.current;
-        if (!car) return;
-        const step = () => (car.children.length > 1 ? car.children[1].offsetLeft - car.children[0].offsetLeft : 0);
-        const setWidth = () => step() * count;
-        const jump = (d) => {
-            car.style.scrollSnapType = "none";
-            car.scrollLeft += d;
-            requestAnimationFrame(() => { car.style.scrollSnapType = ""; });
+        const measure = () => {
+            const t = trackRef.current;
+            if (t && t.children.length > 1) setStep(t.children[1].offsetLeft - t.children[0].offsetLeft);
         };
-        car.scrollLeft = setWidth();
-        let settle;
-        const onScroll = () => {
-            clearTimeout(settle);
-            settle = setTimeout(() => {
-                const w = setWidth();
-                if (!w) return;
-                if (car.scrollLeft >= 2 * w - 1) jump(-w);
-                else if (car.scrollLeft < w - 1) jump(w);
-            }, 140);
-        };
-        car.addEventListener("scroll", onScroll);
-        let timer;
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            timer = setInterval(() => {
-                if (!pausedRef.current) car.scrollBy({ left: step(), behavior: "smooth" });
-            }, SLIDE_MS);
-        }
-        return () => {
-            car.removeEventListener("scroll", onScroll);
-            clearTimeout(settle);
-            clearInterval(timer);
-        };
-    }, [cur, count]);
+        measure();
+        const r = requestAnimationFrame(() => requestAnimationFrame(() => setAnim(true)));
+        window.addEventListener("resize", measure);
+        return () => { cancelAnimationFrame(r); window.removeEventListener("resize", measure); };
+    }, []);
 
-    const nudge = (dir) => {
-        const car = carRef.current;
-        if (!car || car.children.length < 2) return;
-        const s = car.children[1].offsetLeft - car.children[0].offsetLeft;
-        car.scrollBy({ left: dir * s, behavior: "smooth" });
+    // after the slide animation finishes, jump back into the 2nd set without animation
+    const settle = () => {
+        clearTimeout(settleRef.current);
+        settleRef.current = setTimeout(() => {
+            const i = idxRef.current;
+            const n = count + (((i % count) + count) % count);
+            if (n === i) return;
+            setAnim(false);
+            idxRef.current = n;
+            setIdx(n);
+            requestAnimationFrame(() => requestAnimationFrame(() => setAnim(true)));
+        }, 600);
     };
+
+    const go = (d) => {
+        idxRef.current += d;
+        setIdx(idxRef.current);
+        settle();
+    };
+
+    // auto slide
+    useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const t = setInterval(() => { if (!pausedRef.current) go(1); }, SLIDE_MS);
+        return () => { clearInterval(t); clearTimeout(settleRef.current); };
+    }, []);
+
     const pause = () => { pausedRef.current = true; };
     const resume = () => { pausedRef.current = false; };
+    const down = (e) => { dragRef.current = e.clientX; };
+    const up = (e) => {
+        if (dragRef.current === null) return;
+        const dx = e.clientX - dragRef.current;
+        dragRef.current = null;
+        if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); // swipe / drag
+    };
 
     return (
-        <div className="pfx" onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume} onTouchStart={pause} onTouchEnd={resume}>
+        <div onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume} onTouchStart={pause} onTouchEnd={resume}>
+            <div className="pf-vp" onPointerDown={down} onPointerUp={up} onPointerCancel={() => { dragRef.current = null; }}>
+                <div className="pf-trk" ref={trackRef}
+                    style={{ transform: `translateX(${-idx * step}px)`, transition: anim ? "transform .5s ease" : "none" }}>
+                    {Array.from({ length: SETS }).flatMap((_, set) =>
+                        PORTFOLIO[p].img.map((__, i) => <PortfolioSlide key={set + "-" + i} p={p} i={i} hidden={set !== 1} />) // FIX: c.map bathila img.map
+                    )}
+                </div>
+            </div>
+            <div className="pf-nav">
+                <button type="button" aria-label="Previous" onClick={() => go(-1)}>←</button>
+                <button type="button" aria-label="Next" onClick={() => go(1)}>→</button>
+            </div>
+        </div>
+    );
+}
+
+function PortfolioCarousel() {
+    const [cur, setCur] = useState(0);
+    return (
+        <div className="pfx">
             <div className="pf-tabs" role="tablist">
                 {PORTFOLIO.map((k, i) => (
                     <button key={k.n} type="button" role="tab" aria-selected={i === cur} className={i === cur ? "on" : ""} onClick={() => setCur(i)}>{k.n}</button>
                 ))}
             </div>
-            <div className="pf-car" ref={carRef} key={cur}>
-                {[0, 1, 2].map((set) => PORTFOLIO[cur].c.map((_, i) => (
-                    <PortfolioSlide key={set + "-" + i} p={cur} i={i} hidden={set > 0} />
-                )))}
-            </div>
-            <div className="pf-nav">
-                <button type="button" aria-label="Previous" onClick={() => nudge(-1)}>←</button>
-                <button type="button" aria-label="Next" onClick={() => nudge(1)}>→</button>
-            </div>
+            <PortfolioTrack key={cur} p={cur} />
         </div>
     );
 }
 
 // ── How it works (auto highlight) ──
 const STEPS = [
-    ["Share Your Details", "Fill the short form or message us on WhatsApp. It takes two minutes.",
-        <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h3" /></>],
-    ["Get Your Free Audit", "We review your website, ads and Google profile, then send a clear report within 24 hours.",
-        <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>],
-    ["Pick Your Offer", "Choose what fits: Business Launch Kit, Lead Generation, Sell Online or Brand Upgrade.",
-        <><path d="M20 12l-8 8-9-9V3h8z" /><circle cx="7.5" cy="7.5" r="1.5" /></>],
-    ["Launch and Grow", "We build, run your Google and Meta ads, and track enquiries with monthly reports.",
-        <><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></>],
+    ["Share Your Details", "Fill the short form or message us on WhatsApp. It takes two minutes.", "/img/landing-page/package/icon/icon-step-1.webp"],
+    ["Get Your Free Audit", "We review your website, SEO, ads and Google profile, then send a report within 24 hours.", "/img/landing-page/package/icon/icon-step-2.webp"],
+    ["Pick Your Offer", "Choose what fits: Business Launch Kit, Lead Generation, Sell Online or Brand Upgrade.", "/img/landing-page/package/icon/icon-step-3.webp"],
+    ["Launch and Grow", "We build, run Google, Meta and marketplace ads, and track enquiries with monthly reports.", "/img/landing-page/package/icon/icon-step-4.webp"],
 ];
 
 function HowSteps() {
-    const [cur, setCur] = useState(0);
-    const [auto, setAuto] = useState(true);
+    const n = STEPS.length;
+    const [cur, setCur] = useState(n);   // we always live in the middle copy of 3 repeated sets
+    const [jump, setJump] = useState(false); // true = move without animation (silent reset)
+    const [hold, setHold] = useState(false);  // true while the mouse is over the list
+
+    // auto scroll one step up every 3s
+    useEffect(() => {
+        if (hold || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+        const t = setInterval(() => setCur((c) => c + 1), 3000);
+        return () => clearInterval(t);
+    }, [hold]);
+
+    // infinite loop: after reaching the 3rd set, silently jump back by one set
+    useEffect(() => {
+        if (cur < 2 * n) return;
+        const t = setTimeout(() => { setJump(true); setCur((c) => c - n); }, 650);
+        return () => clearTimeout(t);
+    }, [cur, n]);
 
     useEffect(() => {
-        if (!auto || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-        const t = setInterval(() => setCur((c) => (c + 1) % STEPS.length), 3500);
-        return () => clearInterval(t);
-    }, [auto]);
-
-    const pick = (i) => { setCur(i); setAuto(false); };
+        if (!jump) return;
+        const r = requestAnimationFrame(() => requestAnimationFrame(() => setJump(false)));
+        return () => cancelAnimationFrame(r);
+    }, [jump]);
 
     return (
-        <ol className="hiw-l">
-            {STEPS.map(([title, text, icon], i) => (
-                <li className={"hiw-i" + (i === cur ? " on" : "")} key={title} onMouseEnter={() => pick(i)}>
-                    <button type="button" aria-label={`Step ${i + 1}: ${title}`} onClick={() => pick(i)}>
-                        <span className="hiw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg></span>
-                        <span className="hiw-tx"><b>{title}</b><span>{text}</span></span>
-                    </button>
-                </li>
-            ))}
-        </ol>
+        <div className="hiw-vp" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+            <ol className={"hiw-l" + (jump ? " jump" : "")} style={{ transform: `translateY(calc(var(--ih) * ${1 - cur}))` }}>
+                {[0, 1, 2].map((set) => STEPS.map(([title, text, iconSrc], i) => {
+                    const k = set * n + i;
+                    const primary = set === 1;
+                    return (
+                        <li className={"hiw-i" + (k === cur ? " on" : "")} key={k} aria-hidden={primary ? undefined : "true"}>
+                            <button type="button" tabIndex={primary ? 0 : -1} aria-label={`Step ${i + 1}: ${title}`} onClick={() => { setJump(false); setCur(n + i); }}>
+                                <span className="hiw-ic"><img src={iconSrc} alt="" /></span>
+                                <span className="hiw-tx"><b>{title}</b><span>{text}</span></span>
+                            </button>
+                        </li>
+                    );
+                }))}
+            </ol>
+        </div>
     );
 }
 
 // ── Testimonials (auto-scrolling marquee) ──
-// TODO: placeholder text-a mathi, unga real client reviews podunga
+// biz empty-a irundha andha line theriyaadhu. City / business name irundha inga add pannalam.
 const TESTIMONIALS = [
-    { text: "Your client's feedback goes here. Mention the problem they had and how your team solved it.", name: "Client Name 1", biz: "Business name, City", initial: "A" },
-    { text: "Add a real review here. Talk about the website, ads or listing work and what changed after it.", name: "Client Name 2", biz: "Business name, City", initial: "B" },
-    { text: "Paste your client's words here. Two or three short sentences read best.", name: "Client Name 3", biz: "Business name, City", initial: "C" },
+    { name: "ABB", biz: "", initial: "A", text: "PCS transformed our online presence with a modern, responsive, and user-friendly website. They strengthened our SEO structure through keyword optimisation, visitor tracking, heatmaps, performance monitoring, and email integrations. The improvements enhanced Google visibility and provided valuable insights into user engagement. Their knowledgeable, supportive team ensured a smooth experience, delivering a professional website that strengthened our digital presence." },
+    { name: "RIYA", biz: "", initial: "R", text: "We needed more than just a website — we wanted a digital presence that truly reflected our consultancy and the way we work. PCS took the time to understand our requirements and guided us through every stage with patience and clarity. They delivered a responsive, brand-aligned website with clean structure and smooth navigation. Every suggestion was heard and acted upon. The entire process felt collaborative, and the final result feels exactly like us." },
+    { name: "ZKY", biz: "", initial: "Z", text: "For an HR-focused business, a credible online presence is essential. PCS built us a responsive website with structured content, clear service presentation, and a layout that builds visitor trust. Their communication was excellent — responsive, open to feedback, and consistent with timelines. We're happy with how our digital identity has evolved and appreciate the effort behind every detail." },
+    { name: "Feral Roots", biz: "", initial: "F", text: "Taking our brand online felt overwhelming — we weren't sure where to begin or how to handle the technical side of things. PCS guided us patiently through everything, from branding and website setup to SEO integration and payment gateway configuration. What stood out was how genuinely invested they were in understanding our vision and making it real. We now have a store that truly feels like our brand, and the confidence to grow it further." },
+    { name: "Sterlo", biz: "", initial: "S", text: "Earlier, our digital presence lacked the structure and SEO foundation needed to reach the right audience. PCS approached the project strategically — improving product positioning, keyword optimisation, user experience, and online visibility with a results-driven approach. Every change was practical and focused on long-term impact rather than surface-level fixes. Their clarity, professionalism, and execution made the engagement worthwhile." },
 ];
 
 function TestimonialCard({ t }) {
@@ -1134,7 +1302,7 @@ function TestimonialCard({ t }) {
         <figure className="tm-c">
             <div className="tm-st" aria-label="Star rating">★★★★★</div>
             <blockquote>{t.text}</blockquote>
-            <div className="tm-who"><i>{t.initial}</i><div><b>{t.name}</b><span>{t.biz}</span></div></div>
+            <div className="tm-who"><i>{t.initial}</i><div><b>{t.name}</b>{t.biz ? <span>{t.biz}</span> : null}</div></div>
         </figure>
     );
 }
@@ -1249,48 +1417,45 @@ export default function GrowthPackageLandingPage() {
             <svg width="0" height="0" style={{ position: "absolute" }}><symbol id="wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></symbol><symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></symbol></svg>
             <header className="hd"><div className="w"><a className="lg" href="#top"><img src={HEADER_LOGO} alt="Priyam Consultancy Services" /></a>
             <SiteMenu /></div></header>
-            {/* 1 BANNER */}
-            <section className="pg-hero"><div className="w hg">
-            <div>
-            <div className="eb">Priyam Consultancy Services</div>
-            <h1>Online or Offline, Your Business Needs a <em>Complete Growth Package</em></h1>
-            <p>No website or no leads? PCS builds it, runs your ads and grows your business.</p>
-            <div className="pg-row"><a className="btn" href="#audit">Get My Free Website Growth Audit <svg className="i"><use href="#ar" /></svg></a><a className="btn g" href={WHATSAPP_URL}><svg className="i"><use href="#wa" /></svg>Chat on WhatsApp</a></div>
-            <div className="dots"><span>Free audit</span><span>No obligation</span><span>Reply within 24 hours</span></div>
-            </div>
-            <div className="vw" aria-hidden="true">
-            <div className="glow" style={{ right: "-10px", top: "10px", width: "200px", height: "230px", background: "rgba(91,61,245,.35)" }}></div>
-            <div className="glow" style={{ left: "60px", top: "370px", width: "200px", height: "90px", background: "rgba(34,211,238,.28)" }}></div>
-            <div className="mc"><small>Monthly enquiries</small><b>+212%</b>
-            <svg viewBox="0 0 475 240" preserveAspectRatio="none"><defs><linearGradient id="a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#c8ff3d" stopOpacity=".4" /><stop offset="1" stopColor="#c8ff3d" stopOpacity="0" /></linearGradient><linearGradient id="l" x1="0" x2="1"><stop offset="0" stopColor="#22d3ee" /><stop offset="1" stopColor="#c8ff3d" /></linearGradient></defs>
-            <g stroke="#232b45"><path d="M34 60H441M34 120H441M34 180H441" /></g>
-            <path d="M34 230C80 225 110 190 150 175S250 140 310 100S400 30 441 15V230H34Z" fill="url(#a)" /><path d="M34 230C80 225 110 190 150 175S250 140 310 100S400 30 441 15" fill="none" stroke="url(#l)" strokeWidth="4" strokeLinecap="round" /><circle cx="441" cy="15" r="11" fill="#c8ff3d" opacity=".35" /><circle cx="441" cy="15" r="7" fill="#c8ff3d" /></svg></div>
-            <div className="bc">Google · Meta Ads<div className="bars"><i style={{ height: "28px" }}></i><i style={{ height: "38px" }}></i><i className="l" style={{ height: "46px" }}></i><i style={{ height: "32px" }}></i><i className="l" style={{ height: "44px" }}></i></div></div>
-            <div className="ck"><div className="t"><i>✓</i><div><s></s><s></s></div></div>
-            <div className="bar"></div>
-            <div className="bar"></div></div>
-            </div></div></section>
+            {/* 1 BANNER (left text, right image) */}
+            <section className="pg-hero">
+                <div className="w hg">
+                    <div>
+                        <div className="eb">Priyam Consultancy Services</div>
+                        <h1>Not Online Yet or Not Growing? Get a <em>Complete Growth Package</em></h1>
+                        <p>Starting out or scaling up, PCS builds your presence, runs your ads and grows you.</p>
+                        <div className="pg-row">
+                            <a className="btn" href="#audit">Get My Free Website Growth Audit <svg className="i"><use href="#ar" /></svg></a>
+                            <a className="btn g" href={WHATSAPP_URL}><svg className="i"><use href="#wa" /></svg>Chat on WhatsApp</a>
+                        </div>
+                        <div className="dots"><span>Free audit</span><span>No obligation</span><span>Reply within 24 hours</span></div>
+                    </div>
+                    <div>
+                        <img className="hero-img" src={HERO_IMG} alt="Business growth with website and online ads" decoding="async" />
+                    </div>
+                </div>
+            </section>
             {/* 2 SCROLL */}
             <div className="mqw" aria-hidden="true"><div className="mq"><div>
-            <span>WhatsApp Enquiries</span><span className="s">✦</span><span>Amazon · Flipkart · Meesho</span><span className="s">✦</span><span>Build</span><span className="s">✦</span><span>Promote</span><span className="s">✦</span><span>Grow</span><span className="s">✦</span><span>Google {"&"} Meta Ads</span><span className="s">✦</span>
-            <span>WhatsApp Enquiries</span><span className="s">✦</span><span>Amazon · Flipkart · Meesho</span><span className="s">✦</span><span>Build</span><span className="s">✦</span><span>Promote</span><span className="s">✦</span><span>Grow</span><span className="s">✦</span><span>Google {"&"} Meta Ads</span><span className="s">✦</span>
+            <span>Lead Generation</span><span className="s">✦</span><span>SEO Services</span><span className="s">✦</span><span>Performance Marketing</span><span className="s">✦</span><span>Social Media Marketing</span><span className="s">✦</span><span>Ecommerce Marketing</span><span className="s">✦</span><span>Graphic Design</span><span className="s">✦</span><span>Website Development</span><span className="s">✦</span>
+            <span>Lead Generation</span><span className="s">✦</span><span>SEO Services</span><span className="s">✦</span><span>Performance Marketing</span><span className="s">✦</span><span>Social Media Marketing</span><span className="s">✦</span><span>Ecommerce Marketing</span><span className="s">✦</span><span>Graphic Design</span><span className="s">✦</span><span>Website Development</span><span className="s">✦</span>
             </div></div></div>
             {/* 3 PROBLEM */}
             <section className="pr" id="problem"><div className="w">
             <div className="ot">The problem</div>
             <h2 className="tt">Customers Must Find and <span>Trust You Online.</span></h2>
             <p className="sub">Customers search on Google and Instagram before they call. No online presence means lost customers.</p>
-            <div className="pv pv1"><div className="h">🌐 Online, but not working</div>
+            <div className="pv pv1"><div className="h"><img className="hic" src="/img/landing-page/package/icon/icon-online.webp" alt="" />Online, but not working</div>
             <div className="v"><div className="pv-vs">VS</div></div>
-            <div className="h b">🏪 Mostly offline</div>
-            <div className="c" data-t="Online, but not working">Website exists, but nobody finds it</div>
-            <div className="l"><i>🔍</i>No visibility</div>
+            <div className="h b"><img className="hic" src="/img/landing-page/package/icon/icon-offline.webp" alt="" />Mostly offline</div>
+            <div className="c" data-t="Online, but not working">Old website, and nobody finds it</div>
+            <div className="l"><img className="pic" src="/img/landing-page/package/icon/icon-no-visibility.webp" alt="" />No visibility</div>
             <div className="c" data-t="Mostly offline">No website, so customers cannot find or trust you</div>
-            <div className="c" data-t="Online, but not working">Visitors come, but no calls or messages</div>
-            <div className="l"><i>📞</i>No leads</div>
+            <div className="c" data-t="Online, but not working">Ads run, but no calls or messages</div>
+            <div className="l"><img className="pic" src="/img/landing-page/package/icon/icon-no-leads.webp" alt="" />No leads</div>
             <div className="c" data-t="Mostly offline">Customers come only by word of mouth</div>
-            <div className="c" data-t="Online, but not working">Cannot handle more customers or products online</div>
-            <div className="l"><i>📈</i>Not scalable</div>
+            <div className="c" data-t="Online, but not working">Missing from Google, Maps and AI answers</div>
+            <div className="l"><img className="pic" src="/img/landing-page/package/icon/icon-not-scalable.webp" alt="" />Not scalable</div>
             <div className="c" data-t="Mostly offline">Growth depends on you alone</div></div>
             <p className="bd">Same problem either way: a business that does not bring in customers. One package fixes it.</p>
             <a className="btn v" href="#audit">Fix This With a Free Growth Audit <svg className="i"><use href="#ar" /></svg></a>
@@ -1303,24 +1468,24 @@ export default function GrowthPackageLandingPage() {
             <polygon points="60,114 190,179 190,203 60,138" fill="#cfe0ec" /><polygon points="320,114 190,179 190,203 320,138" fill="#b9d1e0" /><polygon points="190,49 320,114 190,179 60,114" fill="#ffffff" /><polygon points="190,61 296,114 190,167 84,114" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="2" strokeDasharray="3 7" /><svg x="168" y="92" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#004168" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg>
             <path d="M360 500V70" stroke="#ed8337" strokeWidth="5" strokeDasharray="2 12" strokeLinecap="round" /><path d="M344 84l16-28 16 28z" fill="#ed8337" />
             <path d="M322 410H392M322 262H392M322 114H392" stroke="#004168" strokeOpacity=".3" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" />
-            <text x="404" y="114" fontFamily="Space Grotesk,sans-serif" fontWeight="700" fontSize="24" fill="#004168">Grow</text><text x="404" y="138" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">Tracking, marketplaces</text><text x="404" y="161" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">and monthly support</text><text x="404" y="262" fontFamily="Space Grotesk,sans-serif" fontWeight="700" fontSize="24" fill="#004168">Promote</text><text x="404" y="286" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">Google {"&"} Meta Ads with</text><text x="404" y="309" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">WhatsApp enquiries</text><text x="404" y="410" fontFamily="Space Grotesk,sans-serif" fontWeight="700" fontSize="24" fill="#004168">Build</text><text x="404" y="434" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">Brand, website and</text><text x="404" y="457" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">Google profile</text>
+            <text x="404" y="114" fontFamily="Space Grotesk,sans-serif" fontWeight="700" fontSize="24" fill="#004168">Grow</text><text x="404" y="138" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">SEO, social media</text><text x="404" y="161" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">and monthly reports</text><text x="404" y="262" fontFamily="Space Grotesk,sans-serif" fontWeight="700" fontSize="24" fill="#004168">Promote</text><text x="404" y="286" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">Performance marketing on</text><text x="404" y="309" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">Google, Meta, marketplaces</text><text x="404" y="410" fontFamily="Space Grotesk,sans-serif" fontWeight="700" fontSize="24" fill="#004168">Build</text><text x="404" y="434" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">Branding, graphic design</text><text x="404" y="457" fontFamily="Plus Jakarta Sans,sans-serif" fontSize="16" fill="#5b7385">and website development</text>
             </svg></div>
             <div><div className="ot">Our solution</div>
-            <h2 className="tt">We Build It. We Promote It. <span>We Grow It.</span></h2>
-            <p className="is-s">One team, one package, whether you have a website or not.</p><h4>Pick your starting point:</h4><div className="is-r"><span className="is-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span><span><b>Have a website?</b> We fix it and run your ads <em>→ Lead Generation System</em></span></div>
-            <div className="is-r"><span className="is-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 15c-1 3-1 5-1 5s2 0 5-1M14 4c3-1 6-1 6-1s0 3-1 6l-6 6-5-5z" /><circle cx="15" cy="9" r="1.5" /></svg></span><span><b>No website?</b> We build it, then run ads <em>→ Business Launch Kit + Lead Generation System</em></span></div>
-            <div className="is-r"><span className="is-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /><path d="M3 4h3l2.5 11h10L21 7H7" /></svg></span><span><b>Selling products?</b> We take you online <em>→ Sell Online Launch</em></span></div>
-            <div className="is-r"><span className="is-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" /><path d="M14 7l3 3" /></svg></span><span><b>Brand looks old?</b> We refresh it <em>→ Brand Upgrade</em></span></div>
+            <h2 className="tt">From Zero to Online. <span>From Online to Leads.</span></h2>
+            <p className="is-s">One team, one package, whether you have a website or not.</p><h4>Pick your starting point:</h4><div className="is-r"><span className="is-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span><span><b>Have a website?</b> We fix it and get you leads <em>→ Lead Generation System</em></span></div>
+            <div className="is-r"><span className="is-ic"><img src="/img/landing-page/package/icon/icon-no-website.webp" alt="" /></span><span><b>No website?</b> We build it, then run ads <em>→ Business Launch Kit + Lead Generation System</em></span></div>
+            <div className="is-r"><span className="is-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /><path d="M3 4h3l2.5 11h10L21 7H7" /></svg></span><span><b>Selling products?</b> Our ecommerce marketing takes you online <em>→ Sell Online Launch</em></span></div>
+            <div className="is-r"><span className="is-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" /><path d="M14 7l3 3" /></svg></span><span><b>Does the brand look old?</b> We refresh it <em>→ Brand Upgrade</em></span></div>
             <p className="is-n"><b>Not sure?</b> Start with the free audit.</p></div></div></div></section>
             {/* 5 FOUR OFFERS */}
             <section className="off" id="offers"><div className="w">
-            <div className="ot">What is inside the package</div>
-            <h2>The Four Offers</h2>
+            <div className="ot">Pick the right package</div>
+            <h2>Four Ways to Grow, Choose Your Growth Path</h2>
             <FourOffers />
             </div></section>
             {/* 6 PORTFOLIO */}
             <section className="lt pfo" id="portfolio"><div className="w">
-            <div className="ot">Our work</div>
+            <div className="ot">Case Study</div>
             <h2 className="tt">Our <span>portfolio</span></h2>
             <p className="s">Pick a package to see the kind of work you get.</p>
             <PortfolioCarousel />
@@ -1331,7 +1496,7 @@ export default function GrowthPackageLandingPage() {
             <h2 className="tt">How <span>it works</span></h2>
             <p className="s">No confusion or delays. Just fast and reliable results.</p>
             <div className="hiw">
-            <div className="hiw-v" aria-hidden="true"><div className="hiw-img"><svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice"><rect width="400" height="440" fill="#e6f0f6" /><circle cx="320" cy="90" r="60" fill="#cfe0ec" /><path d="M0 440V330l110-90 90 70 70-50 130 100v80z" fill="#c3d8e6" /><g fill="none" stroke="#7fa3bb" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"><rect x="150" y="170" width="100" height="80" rx="12" /><circle cx="182" cy="198" r="9" /><path d="M158 240l30-26 22 18 16-12 26 20" /></g></svg></div></div>
+            <div className="hiw-v" aria-hidden="true"><div className="hiw-img"><img src={"/img/landing-page/package/how-it-work.webp"} alt="How it works" decoding="async" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></div></div>
             <HowSteps />
             </div></div></section>
             {/* 8 TESTIMONIALS */}
@@ -1346,19 +1511,24 @@ export default function GrowthPackageLandingPage() {
             <div className="ot">Frequently Asked Questions</div>
             <h2 className="tt">Got Questions? <span>We Have Answers</span></h2>
             <div className="fq2g">
-            <div><details name="faq"><summary>What services does Priyam Consultancy Services (PCS) provide?</summary><p>We provide digital marketing, website development, HR services, Virtual CFO support and company registration.</p></details><details name="faq"><summary>What types of digital marketing services do you provide?</summary><p>We run Google and Meta ads, set up your Google Business Profile and track enquiries with monthly reports.</p></details><details name="faq"><summary>What is company registration and what types do you offer?</summary><p>Company registration makes your business a legal entity. Common types are Private Limited, LLP, One Person Company, Partnership and Proprietorship.</p></details></div>
-            <div><details name="faq"><summary>How are your HR services different from other agencies?</summary><p>We first understand your business and team, then plan HR support around what you actually need.</p></details><details name="faq"><summary>What is a Virtual CFO and how can it help my business?</summary><p>A Virtual CFO is a part-time finance expert who helps with budgeting, cash flow, reporting and financial decisions.</p></details><details name="faq"><summary>What website development services do you provide?</summary><p>We build mobile-friendly business websites with enquiry forms, WhatsApp and call buttons and an SEO-ready structure.</p></details></div>
+            {[FAQS.slice(0, 3), FAQS.slice(3)].map((col, c) => (
+                <div key={c}>
+                    {col.map(([q, a]) => (
+                        <details name="faq" key={q}><summary>{q}</summary><p>{a}</p></details>
+                    ))}
+                </div>
+            ))}
             </div></div></section>
             {/* 10 CTA */}
             <section className="cw" id="audit"><div className="w"><div className="c4">
             <div><div className="ot">Free audit</div>
             <h2>What you get in your free audit</h2>
-            <ul><li>Website review: speed, mobile and trust</li><li>Google Business Profile check</li><li>Ads and tracking gap report</li><li>A simple growth plan with pricing</li></ul>
+            <ul><li>Website &amp; SEO review: speed, mobile, trust</li><li>Google Business Profile check</li><li>Ads and tracking gap report</li><li>A simple growth plan with pricing</li></ul>
             <div className="pg-row" style={{ marginTop: "28px" }}><a className="btn g" href={WHATSAPP_URL}><svg className="i"><use href="#wa" /></svg>WhatsApp Us Now</a></div></div>
             <AuditForm />
             </div></div></section>
             <footer className="ft"><div className="w"><div className="fg4">
-            <div><a className="lg" href="#top"><img src={FOOTER_LOGO} alt="Priyam Consultancy Services" /></a><p>We build it, promote it and grow it. One package for businesses online or offline.</p></div>
+            <div><a className="lg" href="#top"><img src={FOOTER_LOGO} alt="Priyam Consultancy Services" /></a><p>We are one of the fastest-growing full-service business solutions companies, delivering cutting-edge, result-driven strategies across digital marketing, technology, branding, and consulting to create the perfect blend of innovation and impact.</p></div>
             <div><h5>Offers</h5><a href="#offers">Business Launch Kit</a><a href="#offers">Lead Generation System</a><a href="#offers">Sell Online Launch</a><a href="#offers">Brand Upgrade</a></div>
             <div><h5>Company</h5><a href="#portfolio">Portfolio</a><a href="#how">How it works</a><a href="#testimonials">Testimonials</a><a href="#faq">FAQ</a></div>
             <div><h5>Contact</h5><a href={WHATSAPP_URL}>WhatsApp: {PHONE}</a><a href={"mailto:" + EMAIL}>{EMAIL}</a><a href="#audit">Free website growth audit</a></div>

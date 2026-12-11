@@ -182,7 +182,6 @@ const faqData = [
   { q: "Is my e-commerce website going to be mobile-friendly?", a: "Yes. Every ecommerce website we develop is fully responsive and mobile-optimized." },
   { q: "How do you ensure the security of my e-commerce website?", a: "We implement SSL, encrypted payment processing, firewall protection, and security audits for your ecommerce website." },
   { q: "Can you migrate my existing store to a new e-commerce platform?", a: "Yes. We provide secure migration services for seamless custom ecommerce website development upgrades." },
-  { q: "Why hire a professional ecommerce website development company?", a: "A professional ecommerce website development company brings strategy, design, integrations, security, and SEO under one team. This avoids costly rework and gives you a store that is built to convert from launch. Contact us to discuss your project.", link: {"text": "Contact us", "href": "https://www.priyamconsultancy.com/contact-us/"} },
 ];
 
 // Renders the answer as plain text, turning item.link.text into an orange link when present
@@ -562,7 +561,7 @@ export default function PCSWebsite() {
 
               {/* LEFT COLUMN */}
               <div className="faq-col">
-                {faqData.slice(0, 4).map((item, i) => (
+                {faqData.slice(0, 3).map((item, i) => (
                   <div className="faq-item" key={i}>
                     <div className="faq-question" onClick={() => toggle(i)}>
                       <span>{item.q}</span>
@@ -579,13 +578,13 @@ export default function PCSWebsite() {
 
               {/* RIGHT COLUMN */}
               <div className="faq-col">
-                {faqData.slice(4).map((item, i) => (
-                  <div className="faq-item" key={i + 4}>
-                    <div className="faq-question" onClick={() => toggle(i + 4)}>
+                {faqData.slice(3).map((item, i) => (
+                  <div className="faq-item" key={i + 3}>
+                    <div className="faq-question" onClick={() => toggle(i + 3)}>
                       <span>{item.q}</span>
-                      <span className="icon">{active === i + 4 ? "−" : "+"}</span>
+                      <span className="icon">{active === i + 3 ? "−" : "+"}</span>
                     </div>
-                    {active === i + 4 && (
+                    {active === i + 3 && (
                       <div className="faq-answer">
                         {renderFaqAnswer(item)}
                       </div>
