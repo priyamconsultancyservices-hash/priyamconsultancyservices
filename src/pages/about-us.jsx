@@ -12,20 +12,9 @@ const sterloBuild = "/img/sterlobuild-partner.webp";
 const sterloCare = "/img/sterlocare-partner.webp";
 const odoo = "/img/odoo-partner.webp";
 
-const Analytix = "/img/Analytix-Hub.webp";
-const Baltimore = "/img/baltimore.webp";
-const Sterlo = "/img/sterlo.webp";
-const OreOps = "/img/oreopps.webp";
-const RiyaConsultancy = "/img/riyaconsultancy.webp";
-const Tactive = "/img/tactive.webp";  
-const URCTC = "/img/urctc.webp";
-const ZKY = "/img/zky.webp";
-
 import Head from '@docusaurus/Head';
 
 function SEOHead() {
-  const pageUrl = "https://www.priyamconsultancy.com/about-us/";
-
   return (
     <Head>
       <title>About | Digital Transformation HR Services & Marketing Agency </title>
@@ -40,33 +29,46 @@ function SEOHead() {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="About | Digital Transformation HR Services & Marketing Agency " />
       <meta name="twitter:description" content="PCS is the best digital marketing agency in India with results-driven strategies. We offer the best digital marketing services in India for your brand's growth!" />
-  
     </Head>
   );
 }
 
+// All clients (same list as Home / Growth Package pages)
 const ALL_CLIENTS = [
-   { name: "Analytix-Hub",     logo: Analytix },
-  { name: "Baltimore",        logo: Baltimore},
-  { name: "Sterlo",           logo: Sterlo },
-  { name: "Sterlo Build",     logo: sterloBuild },
-  { name: "Sterlo Care",      logo: sterloCare },
-  { name: "Microsoft",        logo: microsoft },
-  { name: "Odoo",             logo: odoo },
-  { name: "OreOps",           logo: OreOps },
-  { name: "Riya Consultancy", logo: RiyaConsultancy },
-  { name: "Tactive",          logo: Tactive },
-  { name: "URCTC",            logo: URCTC },
-  { name: "ZKY",              logo: ZKY },
+  { name: "Talent Tribe", logo: "/img/landing-page/client-slide-1.webp" },
+  { name: "Star Health", logo: "/img/landing-page/client-slide-2.webp" },
+  { name: "Sterlo Build", logo: "/img/landing-page/client-slide-3.webp" },
+  { name: "Riya Consultancy", logo: "/img/landing-page/client-slide-4.webp" },
+  { name: "ZKY", logo: "/img/landing-page/client-slide-5.webp" },
+  { name: "Sterlo", logo: "/img/landing-page/client-slide-6.webp" },
+  { name: "Sterlo Care", logo: "/img/landing-page/client-slide-7.webp" },
+  { name: "Feral Roots", logo: "/img/landing-page/client-slide-8.webp" },
+  { name: "Vriksha", logo: "/img/landing-page/client-slide-9.webp" },
+  { name: "Tech Global", logo: "/img/landing-page/client-slide-10.webp" },
+  { name: "AM Builders", logo: "/img/landing-page/client-slide-11.webp" },
+  { name: "Analytix Hub", logo: "/img/landing-page/client-slide-12.webp" },
+  { name: "AB", logo: "/img/landing-page/client-slide-13.webp" },
+  { name: "Tactive", logo: "/img/landing-page/client-slide-14.webp" },
+  { name: "Ey Chiquita", logo: "/img/landing-page/client-slide-15.webp" },
+  { name: "CureTek", logo: "/img/landing-page/client-slide-16.webp" },
+  { name: "AINQA", logo: "/img/landing-page/client-slide-17.webp" },
+  { name: "Vatcomm", logo: "/img/landing-page/client-slide-18.webp" },
+  { name: "Naturals", logo: "/img/landing-page/client-slide-19.webp" },
+  { name: "URCTS", logo: "/img/landing-page/client-slide-20.webp" },
+  { name: "Greenstar", logo: "/img/landing-page/greenstar-logo.webp" },
+  { name: "Orvix", logo: "/img/landing-page/client-slide-25.webp" },
+  { name: "Attox", logo: "/img/landing-page/client-slide-23.webp" },
+  { name: "Adhoc", logo: "/img/landing-page/client-slide-24.webp" },
+  { name: "Velnira ventures", logo: "/img/landing-page/client-slide-26.webp" },
+
 ];
 
 // Build slides: 6 clients per slide → row of 3 + row of 3
 function buildSlides(clients) {
   const slides = [];
-  for (let i = 0; i < clients.length; i += 6) {
-    const chunk = clients.slice(i, i + 6);
-    if (chunk.length < 1) break;
-    slides.push({ row1: chunk.slice(0, 4), row2: chunk.slice(3, 6) });
+  for (let i = 0; i < clients.length; i += 5) {
+    const chunk = clients.slice(i, i + 5);
+    slides.push({ row1: chunk.slice(0, 3), row2: chunk.slice(3, 5) });
   }
   return slides;
 }
@@ -81,7 +83,7 @@ function LogoImg({ src, name }) {
       src={src}
       alt={name}
       onError={() => setFailed(true)}
-      style={{ maxWidth: "100%", maxHeight: "38px", objectFit: "contain", display: "block" }}
+      style={{ maxWidth: "100%", maxHeight: "60px", objectFit: "contain", display: "block" }}
     />
   );
 }
@@ -114,24 +116,26 @@ function ClientCarousel() {
 
   return (
     <div className="pcs-carousel-wrap">
-      <div className={`pcs-carousel-slide ${animating ? (direction === "next" ? "pcs-slide-exit-left" : "pcs-slide-exit-right") : "pcs-slide-enter"}`}>
-        {/* Row 1 — 3 logos */}
-        <div className="pcs-clients-row">
-          {slide.row1.map((c, i) => (
-            <div key={c.name + i} className="pcs-client-card">
-              <LogoImg src={c.logo} name={c.name} />
-            </div>
-          ))}
-        </div>
-        {/* Row 2 — 3 logos centered */}
-        <div className="pcs-clients-row pcs-clients-row-center">
-          {slide.row2.map((c, i) => (
-            <div key={c.name + i} className="pcs-client-card">
-              <LogoImg src={c.logo} name={c.name} />
-            </div>
-          ))}
-        </div>
+    <div className={`pcs-carousel-slide ${animating ? (direction === "next" ? "pcs-slide-exit-left" : "pcs-slide-exit-right") : "pcs-slide-enter"}`}>
+  {/* Row 1: 3 logos */}
+  <div className="pcs-clients-row">
+    {slide.row1.map((c, i) => (
+      <div key={c.name + i} className="pcs-client-card">
+        <LogoImg src={c.logo} name={c.name} />
       </div>
+    ))}
+  </div>
+  {/* Row 2: 2 logos, centered */}
+  {slide.row2.length > 0 && (
+    <div className="pcs-clients-row pcs-clients-row-center">
+      {slide.row2.map((c, i) => (
+        <div key={c.name + i} className="pcs-client-card">
+          <LogoImg src={c.logo} name={c.name} />
+        </div>
+      ))}
+    </div>
+  )}
+</div>
       {/* Dot indicators */}
       <div className="pcs-carousel-dots">
         {slides.map((_, i) => (
@@ -146,7 +150,6 @@ export default function PCSAboutUs() {
   const storyCanvasRef = useRef(null);
 
   useEffect(() => {
-    // Styles now come from the shared stylesheet (sterlo-shared.css) import above.
     // Add loaded class so reveal opacity:0 animations apply safely.
     const wrapper = document.getElementById("pcs-about-wrapper");
     if (wrapper) wrapper.classList.add("pcs-loaded");
@@ -170,7 +173,6 @@ export default function PCSAboutUs() {
     );
     const revealEls = document.querySelectorAll(".pcs-reveal,.pcs-reveal-left,.pcs-reveal-right");
     revealEls.forEach((el) => {
-      // If element is already in viewport on load, mark visible immediately
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight && rect.bottom > 0) {
         el.classList.add("visible");
@@ -274,7 +276,7 @@ export default function PCSAboutUs() {
 
   return (
     <div id="pcs-about-wrapper" style={{ fontFamily: "'Poppins', sans-serif" }}>
-    <SEOHead />
+      <SEOHead />
 
       {/* HERO */}
       <section className="sc-banner">
@@ -305,7 +307,6 @@ export default function PCSAboutUs() {
       <section className="pcs-about-section">
         <div className="pcs-about-inner">
           <div className="pcs-about-illo pcs-reveal-left">
-            {/* REPLACE: Add your image below — remove this SVG block */}
             <img
               src={banner}
               alt="Growth Engine"
@@ -331,9 +332,10 @@ export default function PCSAboutUs() {
         <canvas id="pcs-story-canvas" ref={storyCanvasRef}></canvas>
         <div className="pcs-story-inner">
           <div className="pcs-reveal-left">
-      <div className="partners-header1">
-            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Our Story</div>
-          </div>            <h2 className="pcs-story-heading">The Minds <span className="orange">Behind</span> the Magic </h2>
+            <div className="partners-header1">
+              <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Our Story</div>
+            </div>
+            <h2 className="pcs-story-heading">The Minds <span className="orange">Behind</span> the Magic </h2>
             <div className="pcs-story-divider"></div>
             <p className="pcs-story-text">We’re more than a team – we’re a dynamic, collaborative mix of strategists, marketers, HR thinkers, tech innovators, and creative minds. Each member brings unique expertise, diverse experiences, and a shared passion for solving complex business challenges. Together, we’re united by one unwavering belief.</p>
             <blockquote className="pcs-story-quote">
@@ -377,19 +379,20 @@ export default function PCSAboutUs() {
       <section className="pcs-trust-section">
         <div className="pcs-trust-inner">
           <div className="pcs-trust-head pcs-reveal">
-      <div className="partners-header1" style={{ textAlign: 'center' }}>
-            <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Why Businesses Trust Us</div>
-          </div>            <h2 className="pcs-trust-title">We Don't Just Deliver Services.<span><i> We Deliver Results.</i></span></h2>
+            <div className="partners-header1" style={{ textAlign: 'center' }}>
+              <div className="partners-eyebrow" style={{ marginBottom: '20px', textAlign: 'start' }}>Why Businesses Trust Us</div>
+            </div>
+            <h2 className="pcs-trust-title">We Don't Just Deliver Services.<span><i> We Deliver Results.</i></span></h2>
             <p className="pcs-trust-sub">At PCS, every partnership is built on trust and performance. Our holistic approach ensures measurable results across compliance, HR, finance, and digital transformation.</p>
           </div>
           <div className="pcs-trust-list">
             {[
-              { num: "01", icon: "/img/icon/one-point-access.webp", bg: "rgba(237,131,55,0.12)",  title: "One Point Access",       text: "Complete expertise — compliance, HR, digital, and marketing — integrated under one roof. No juggling vendors.", delay: 0 },
-              { num: "02", icon: "/img/icon/customized-strategies.webp",    bg: "rgba(59,158,201,0.12)",  title: "Scalable Solutions",     text: "Flexible, modular offerings that grow with your business — from early-stage startups to established enterprises.", delay: 100 },
-              { num: "03", icon:"/img/icon/expert-team.webp", bg: "rgba(34,197,94,0.12)",   title: "Result-Oriented",        text: "Every strategy we deploy is tied to measurable ROI, performance benchmarks, and tangible business growth.", delay: 200 },
-              { num: "04", icon:"/img/icon/result-oriented.webp", bg: "rgba(168,85,247,0.12)",  title: "Customized Strategies",  text: "No templates. No copy-paste. Every solution is designed specifically around your business reality and goals.", delay: 300 },
-              { num: "05", icon:"/img/icon/customer-success.webp", bg: "rgba(245,166,107,0.12)", title: "Customer Success First", text: "We don't close deals — we open possibilities. Our growth is directly tied to the success of every client we serve.", delay: 400 },
-              { num: "06", icon:"/img/icon/scalable-solutions.webp", bg: "rgba(91,184,232,0.12)",  title: "Expert Team",            text: "Skilled professionals with deep multi-domain expertise — strategists, technologists, HR specialists, and marketers working as one.", delay: 500 },
+              { num: "01", icon: "/img/icon/one-point-access.webp", bg: "rgba(237,131,55,0.12)", title: "One Point Access", text: "Complete expertise — compliance, HR, digital, and marketing — integrated under one roof. No juggling vendors.", delay: 0 },
+              { num: "02", icon: "/img/icon/customized-strategies.webp", bg: "rgba(59,158,201,0.12)", title: "Scalable Solutions", text: "Flexible, modular offerings that grow with your business — from early-stage startups to established enterprises.", delay: 100 },
+              { num: "03", icon: "/img/icon/expert-team.webp", bg: "rgba(34,197,94,0.12)", title: "Result-Oriented", text: "Every strategy we deploy is tied to measurable ROI, performance benchmarks, and tangible business growth.", delay: 200 },
+              { num: "04", icon: "/img/icon/result-oriented.webp", bg: "rgba(168,85,247,0.12)", title: "Customized Strategies", text: "No templates. No copy-paste. Every solution is designed specifically around your business reality and goals.", delay: 300 },
+              { num: "05", icon: "/img/icon/customer-success.webp", bg: "rgba(245,166,107,0.12)", title: "Customer Success First", text: "We don't close deals — we open possibilities. Our growth is directly tied to the success of every client we serve.", delay: 400 },
+              { num: "06", icon: "/img/icon/scalable-solutions.webp", bg: "rgba(91,184,232,0.12)", title: "Expert Team", text: "Skilled professionals with deep multi-domain expertise — strategists, technologists, HR specialists, and marketers working as one.", delay: 500 },
             ].map((item) => (
               <div key={item.num} className="pcs-trust-item" data-delay={item.delay}>
                 <div className="pcs-ti-num">{item.num}</div>
@@ -417,10 +420,10 @@ export default function PCSAboutUs() {
             <div className="pcs-pc-partners-static">
               {[
                 { name: "Microsoft", src: microsoft },
-                { name: "Sterlo",    src: sterlo },
-                { name: "SterloBuild",      src: sterloBuild },
-                { name: "SterloCare",     src: sterloCare },
-                { name: "Odoo",       src: odoo },
+                { name: "Sterlo", src: sterlo },
+                { name: "SterloBuild", src: sterloBuild },
+                { name: "SterloCare", src: sterloCare },
+                { name: "Odoo", src: odoo },
               ].map((p) => (
                 <div key={p.name} className="pcs-mq-item">
                   <LogoImg src={p.src} name={p.name} />
@@ -431,7 +434,7 @@ export default function PCSAboutUs() {
 
           <div className="pcs-pc-divider"></div>
 
-          {/* Clients — auto-sliding 4x3 carousel */}
+          {/* Clients — auto-sliding carousel, 24 logos / 4 slides */}
           <div className="pcs-pc-block">
             <div className="pcs-pc-head">
               <h2 className="pcs-pc-title">Our <span><i>Clients</i></span></h2>

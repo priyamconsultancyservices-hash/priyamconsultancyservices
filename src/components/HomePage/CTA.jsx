@@ -127,13 +127,13 @@ function CTASection() {
         </div>
 
         <div className="cta-banner-right">
-          <a href="#" className="cta-bprimary">
+          <a href="/contact-us" className="cta-bprimary">
             Book a Free Consultation
             <svg viewBox="0 0 16 16" fill="none">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
-          <a href="#" className="cta-bghost">View All Services</a>
+          <a href="/portfolio" className="cta-bghost">View All Services</a>
         </div>
       </div>
     </section>

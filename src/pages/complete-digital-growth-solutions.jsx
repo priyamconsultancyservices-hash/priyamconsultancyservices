@@ -22,9 +22,9 @@
  
  // ── EmailJS (enquiry form) ──
  const EMAILJS = {
-     serviceId: "service_tgb7n97",
-     templateId: "template_x7m4ng8", // TODO: Growth Package-ku pudhu Template ID podunga
-     publicKey: "55EA8RJ-Jkog63gtR",
+     serviceId: "service_l9qcie5", 
+     templateId: "template_gmyroaf", // TODO: Growth Package-ku pudhu Template ID podunga
+     publicKey: "JBLDwc6KbnSq-fB-G",
  };
  
  // ── FAQ data (page-la kaattura FAQ + FAQ schema renduke idhe data use aagum, so eppovum match aagum) ──
@@ -37,6 +37,38 @@
      ["What is the free audit?", "A free review of your website, SEO, Google profile and ads, with a simple growth plan and pricing."],
  ];
  
+
+ // ── Client logos ──
+const CLIENT_LOGOS = [
+    { name: "Talent Tribe", img: "/img/landing-page/client-slide-1.webp" },
+    { name: "Star Health", img: "/img/landing-page/client-slide-2.webp" },
+    { name: "Sterlo Build", img: "/img/landing-page/client-slide-3.webp" },
+    { name: "Riya Consultancy", img: "/img/landing-page/client-slide-4.webp" },
+    { name: "ZKY", img: "/img/landing-page/client-slide-5.webp" },
+    { name: "Sterlo", img: "/img/landing-page/client-slide-6.webp" },
+    { name: "Sterlo Care", img: "/img/landing-page/client-slide-7.webp" },
+    { name: "Feral Roots", img: "/img/landing-page/client-slide-8.webp" },
+    { name: "Vriksha", img: "/img/landing-page/client-slide-9.webp" },
+    { name: "Tech Global", img: "/img/landing-page/client-slide-10.webp" },
+    { name: "AM Builders", img: "/img/landing-page/client-slide-11.webp" },
+    { name: "Analytix Hub", img: "/img/landing-page/client-slide-12.webp" },
+    { name: "AB", img: "/img/landing-page/client-slide-13.webp" },
+    { name: "Tactive", img: "/img/landing-page/client-slide-14.webp" },
+    { name: "Ey Chiquita", img: "/img/landing-page/client-slide-15.webp" },
+    { name: "CureTek", img: "/img/landing-page/client-slide-16.webp" },
+    { name: "AINQA", img: "/img/landing-page/client-slide-17.webp" },
+    { name: "Vatcomm", img: "/img/landing-page/client-slide-18.webp" },
+    { name: "Naturals", img: "/img/landing-page/client-slide-19.webp" },
+    { name: "URCTS", img: "/img/landing-page/client-slide-20.webp" },
+    { name: "Greenstar", img: "/img/landing-page/greenstar-logo.webp" },
+    { name: "Orvix", img: "/img/landing-page/client-slide-25.webp" },
+    { name: "Attox", img: "/img/landing-page/client-slide-23.webp" },
+    { name: "Adhoc", img: "/img/landing-page/client-slide-24.webp" },
+        { name: "Velnira ventures",img: "/img/landing-page/client-slide-26.webp" },
+
+];
+
+
  // ── Structured data (JSON-LD schema) ──
  const SITE_URL = "https://www.priyamconsultancy.com/";
  const LOGO_URL = "https://www.priyamconsultancy.com/img/priyam-consultancy-logo.png";
@@ -413,7 +445,7 @@
  }
  .pcs-growth .c4 h2{font:700 clamp(32px,4.4vw,54px)/1.06 var(--sg);letter-spacing:-.03em}
  .pcs-growth .c4 ul{list-style:none;padding:0;margin:26px 0 0}
- .pcs-growth .c4 li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:18px}
+ .pcs-growth .c4 li{display:flex;gap:14px;padding:12px 0;font-size:17px}
  .pcs-growth .c4 li::before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#10130a;display:grid;place-items:center;font-size:14px;font-weight:700}
  .pcs-growth .fc4{background:var(--dk);border:1px solid var(--lime);border-radius:26px;padding:30px;box-shadow:0 0 50px rgba(200,255,61,.12)}
  .pcs-growth .fc4 h3{font:700 23px var(--sg)}
@@ -1044,6 +1076,28 @@
  @media(prefers-reduced-motion:reduce){
  .pcs-growth .pf-trk{transition:none!important}
  }
+
+  /* ── Client logos ── */
+ .pcs-growth .cl{background:#f4f8fb;text-align:center}
+ .pcs-growth .cl .s{margin:20px auto 50px;color:var(--mu)}
+ .pcs-growth .cl-grid{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+ .pcs-growth .cl-cell{box-sizing:border-box;width:calc((100% - 80px) / 5);background:#fff;border:2px solid #e9edf4;border-radius:14px;height:92px;display:flex;align-items:center;justify-content:center;padding:14px 18px;transition:border-color .3s,box-shadow .3s,transform .3s}
+ .pcs-growth .cl-cell:hover{border-color:rgba(237,131,55,.3);box-shadow:0 10px 26px rgba(237,131,55,.15);transform:translateY(-3px)}
+ .pcs-growth .cl-cell img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .35s,filter .35s}
+ .pcs-growth .cl-cell:hover img{transform:scale(1.12);filter:grayscale(0)}
+ @media(max-width:1000px){.pcs-growth .cl-cell{width:calc((100% - 48px) / 4)}}
+ @media(max-width:640px){
+ .pcs-growth .cl-grid{gap:10px}
+ .pcs-growth .cl-cell{width:calc((100% - 20px) / 3);height:70px;padding:8px 10px;border-radius:10px}
+ }
+ @media(prefers-reduced-motion:reduce){
+ .pcs-growth .cl-cell,.pcs-growth .cl-cell img{transition:none}
+ }
+ .pcs-growth .tm-who{display:flex;align-items:center;text-align:left;border-top:1px solid #e6eef3;padding-top:16px}
+ .pcs-growth .tm-who>div{min-width:0}
+ .pcs-growth .tm-who b{display:block;color:#004168;font-size:16px}
+ .pcs-growth .tm-who span{display:block;color:#5b7385;font-size:13px}
+ .pcs-growth .tm-logo{flex:none;height:32px;max-width:90px;object-fit:contain;display:block}
  `}</style>
  );
  
@@ -1287,23 +1341,27 @@
  
  // ── Testimonials (auto-scrolling marquee) ──
  // biz empty-a irundha andha line theriyaadhu. City / business name irundha inga add pannalam.
- const TESTIMONIALS = [
-     { name: "ABB", biz: "", initial: "A", text: "PCS transformed our online presence with a modern, responsive, and user-friendly website. They strengthened our SEO structure through keyword optimisation, visitor tracking, heatmaps, performance monitoring, and email integrations. The improvements enhanced Google visibility and provided valuable insights into user engagement. Their knowledgeable, supportive team ensured a smooth experience, delivering a professional website that strengthened our digital presence." },
-     { name: "RIYA", biz: "", initial: "R", text: "We needed more than just a website — we wanted a digital presence that truly reflected our consultancy and the way we work. PCS took the time to understand our requirements and guided us through every stage with patience and clarity. They delivered a responsive, brand-aligned website with clean structure and smooth navigation. Every suggestion was heard and acted upon. The entire process felt collaborative, and the final result feels exactly like us." },
-     { name: "ZKY", biz: "", initial: "Z", text: "For an HR-focused business, a credible online presence is essential. PCS built us a responsive website with structured content, clear service presentation, and a layout that builds visitor trust. Their communication was excellent — responsive, open to feedback, and consistent with timelines. We're happy with how our digital identity has evolved and appreciate the effort behind every detail." },
-     { name: "Feral Roots", biz: "", initial: "F", text: "Taking our brand online felt overwhelming — we weren't sure where to begin or how to handle the technical side of things. PCS guided us patiently through everything, from branding and website setup to SEO integration and payment gateway configuration. What stood out was how genuinely invested they were in understanding our vision and making it real. We now have a store that truly feels like our brand, and the confidence to grow it further." },
-     { name: "Sterlo", biz: "", initial: "S", text: "Earlier, our digital presence lacked the structure and SEO foundation needed to reach the right audience. PCS approached the project strategically — improving product positioning, keyword optimisation, user experience, and online visibility with a results-driven approach. Every change was practical and focused on long-term impact rather than surface-level fixes. Their clarity, professionalism, and execution made the engagement worthwhile." },
- ];
+const TESTIMONIALS = [
+    { name: "Mr.Ashwin", role: "Founder", logo: "/img/landing-page/testi-logo-5.webp", text: "PCS delivered a modern responsive website with SEO optimization, analytics integration, heatmap tracking, and performance monitoring. We appreciate their team's dedication, technical expertise, and timely support, which significantly improved our online visibility, website performance, and customer engagement." },
+    { name: "Mr.Sabarinath", role: "Founder", logo: "/img/landing-page/testi-logo-4.webp", text: "Our basic single-page website was upgraded into a professionally structured multi-page platform with enhanced SEO, GMB optimization, analytics setup, and customer activity tracking. We thank the PCS team for their commitment, quick support, and valuable contribution in strengthening our online presence." },
+    { name: "Mr.Clement Selvam", role: "Founder", logo: "/img/landing-page/testi-logo-3.webp", text: "A fresh UI design with strong website development, improved online reach, lead capture setup, and user activity insights was successfully developed by the PCS team. Every change request was handled patiently while turning our ideas into exactly what we expected. The late-night support before launch was truly appreciated." },
+    { name: "Mr.Karupasamy", role: "Director", logo: "/img/landing-page/testi-logo-1.webp", text: "As a growing forest-based natural products brand, we partnered with PCS to expand our store presence and online sales. PCS team developed a complete e-commerce platform with Razorpay setup, order management, inventory tracking, centralized dashboard, WhatsApp integration for smooth business operations." },
+    { name: "Mr.Gunasekaran", role: "Founder", logo: "/img/landing-page/testi-logo-2.webp", text: "Competing in the global market we required a website that matched international standards. With strategic content, SEO optimization, analytics integration, and performance enhancements, our digital presence was significantly strengthened. We appreciate the PCS team for their expertise, flexibility, consistent support throughout the process." },
+];
  
- function TestimonialCard({ t }) {
-     return (
-         <figure className="tm-c">
-             <div className="tm-st" aria-label="Star rating">★★★★★</div>
-             <blockquote>{t.text}</blockquote>
-             <div className="tm-who"><i>{t.initial}</i><div><b>{t.name}</b>{t.biz ? <span>{t.biz}</span> : null}</div></div>
-         </figure>
-     );
- }
+function TestimonialCard({ t }) {
+    return (
+        <figure className="tm-c">
+            <div className="tm-st" aria-label="Star rating">★★★★★</div>
+            <blockquote>{t.text}</blockquote>
+            <div className="tm-who">
+                {t.logo && <img className="tm-logo" src={t.logo} alt={t.name + " company logo"} loading="lazy" decoding="async" />}
+
+                <div><b>{t.name}</b><span>{t.role}</span></div>
+            </div>
+        </figure>
+    );
+}
  
  function Testimonials() {
      return (
@@ -1481,11 +1539,27 @@
              <h2>Four Ways to Grow, Choose Your Growth Path</h2>
              <FourOffers />
              </div></section>
+             {/* 5B CLIENTS */}
+<section className="lt cl" id="clients"><div className="w">
+<div className="ot">Our Clients</div>
+<h2 className="tt">Trusted by Businesses. <span>Built on Relationships.</span></h2>
+<p className="s">We value every partnership and take pride in delivering construction solutions that build lasting relationships.
+</p>
+<div className="cl-grid">
+    {CLIENT_LOGOS.map((c) => (
+        <div className="cl-cell" key={c.name}>
+            <img src={c.img} alt={c.name} loading="lazy" decoding="async" />
+        </div>
+    ))}
+</div>
+</div></section>
+{/* 6 PORTFOLIO */}
+
              {/* 6 PORTFOLIO */}
              <section className="lt pfo" id="portfolio"><div className="w">
-             <div className="ot">Case Study</div>
-             <h2 className="tt">Our <span>portfolio</span></h2>
-             <p className="s">Pick a package to see the kind of work you get.</p>
+             <div className="ot">Case Studies</div>
+             <h2 className="tt">Explore <span>Our Work</span></h2>
+             <p className="s">Discover our projects and the expertise behind every successful execution.</p>
              <PortfolioCarousel />
              </div></section>
              {/* 7 HOW IT WORKS */}

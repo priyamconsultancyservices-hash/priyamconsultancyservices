@@ -473,8 +473,11 @@ const CLIENT_MARQUEE_LOGOS = [
     { name: "URCTS", img: "/img/landing-page/client-slide-20.webp" },
     { name: "Greenstar", img: "/img/landing-page/greenstar-logo.webp" },
     { name: "Orvix", img: "/img/landing-page/orvix-logo.webp" },
-            { name: "Attox", img: "/img/landing-page/client-slide-23.webp" },
-        { name: "Adhoc", img: "/img/landing-page/client-slide-24.webp" },
+    { name: "Attox", img: "/img/landing-page/client-slide-23.webp" },
+    { name: "Adhoc", img: "/img/landing-page/client-slide-24.webp" },
+    { name: "Velnira ventures",img: "/img/landing-page/client-slide-26.webp" },
+
+
 ];
 
 const CLIENT_MARQUEE_DOUBLED = [...CLIENT_MARQUEE_LOGOS, ...CLIENT_MARQUEE_LOGOS];

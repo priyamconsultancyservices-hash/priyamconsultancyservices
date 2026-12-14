@@ -15,9 +15,9 @@ const PAGE_URL = "https://www.priyamconsultancy.com/website-development-and-busi
 // ── EmailJS (enquiry form) ──
 // Dashboard: https://dashboard.emailjs.com  →  Email Services (Service ID), Email Templates (Template ID), Account > General (Public Key)
 const EMAILJS = {
-    serviceId: "service_tgb7n97",
-    templateId: "template_uts615f",   // e.g. template_xxxxxxx
-    publicKey: "55EA8RJ-Jkog63gtR",     // Account > General > Public Key
+    serviceId: "service_l9qcie5",
+    templateId: "template_31d0bph",   // e.g. template_xxxxxxx
+    publicKey: "JBLDwc6KbnSq-fB-G",     // Account > General > Public Key
 };
 
 function SEOHead() {

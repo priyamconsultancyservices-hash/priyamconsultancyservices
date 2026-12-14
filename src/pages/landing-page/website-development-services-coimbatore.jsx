@@ -505,8 +505,13 @@ const CLIENT_MARQUEE_LOGOS = [
     { name: "Client", img: "/img/landing-page/clients/client-slide-18.webp" },
     { name: "Client", img: "/img/landing-page/clients/client-slide-19.webp" },
     { name: "Client", img: "/img/landing-page/clients/client-slide-20.webp" },
-    { name: "Client", img: "/img/landing-page/clients/client-slide-21.webp" },
-    { name: "Client", img: "/img/landing-page/clients/client-slide-22.webp" },
+    // { name: "Client", img: "/img/landing-page/clients/client-slide-21.webp" },
+    { name: "Greenstar", img: "/img/landing-page/greenstar-logo.webp" },
+    { name: "Orvix", img: "/img/landing-page/orvix-logo.webp" },
+    { name: "Attox", img: "/img/landing-page/client-slide-23.webp" },
+    { name: "Adhoc", img: "/img/landing-page/client-slide-24.webp" },
+    { name: "Velnira ventures",img: "/img/landing-page/client-slide-26.webp" },
+
 
 ];
 

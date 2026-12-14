@@ -326,7 +326,7 @@ body { background: #fff; }
 .cl-sub { color: #666; font-size: 0.95rem; line-height: 1.7; margin: 0; }
 .cl-grid { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 /* .cl-item = scroll-reveal wrapper (holds the width), .cl-cell = the visible card */
-.cl-item { box-sizing: border-box; width: calc((100% - 80px) / 6); display: flex; }
+.cl-item { box-sizing: border-box; width: calc((100% - 80px) / 5); display: flex; }
 .cl-cell { box-sizing: border-box; width: 100%; background: #fff; border: 2px solid #e9edf4; border-radius: 14px; height: 92px; display: flex; align-items: center; justify-content: center; padding: 14px 18px; transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
 .cl-cell:hover { border-color: #ed833733; box-shadow: 0 10px 26px rgba(237,131,55,0.15); transform: translateY(-3px); }
 .cl-cell img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -763,7 +763,7 @@ function WaveText({ text, delay = 0, step = 35 }) {
         </span>
     );
 }
-
+  
 // lead = normal text, accent = orange part
 function WaveHeading({ lead, accent, accentStyle, step = 35 }) {
     return (
@@ -1466,6 +1466,7 @@ const CLIENT_LOGOS = [
     { name: "Orvix", img: "/img/landing-page/client-slide-25.webp" },
     { name: "Attox", img: "/img/landing-page/client-slide-23.webp" },
     { name: "Adhoc", img: "/img/landing-page/client-slide-24.webp" },
+    { name: "Velnira ventures",img: "/img/landing-page/client-slide-26.webp" },
 ];
 
 function ClientLogosGrid() {

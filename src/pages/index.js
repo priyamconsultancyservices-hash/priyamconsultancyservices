@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import Head from '@docusaurus/Head';
 import CTASection from "../components/HomePage/CTA";
-import Link from "@docusaurus/Link";                        // ✅ CHANGED
+import Link from "@docusaurus/Link";
 import Layout from '@theme/Layout';
-import "../css/home.css";                                   // ✅ CHANGED (Home.css → src/css/home.css)
+import "../css/home.css";
+
+// ── SEO ──
+const SEO_TITLE = "Web Development & Marketing | Priyam Consultancy Services";
+const SEO_DESC = "Priyam Consultancy Services offers custom, business & e-commerce website development, landing pages, brand upgrades, SEO, Google, Meta Ads & Amazon Ads.";
+const PAGE_URL = "https://www.priyamconsultancy.com/";
+
 // ════════════════════════════════════════════
 //  IMAGES → static/img/ folder-ல் வையுங்கள்
 // ════════════════════════════════════════════
@@ -23,7 +29,7 @@ const microsoft = "/img/microsoft-app-partner.jpeg";
 const OreOps = "/img/oreopps.webp";
 
 // ════════════════════════════════════════════
-//  SVG ICONS → static/img/icons/services/ folder-ல் வையுங்கள்
+//  SVG ICONS
 // ════════════════════════════════════════════
 const TabRegistration = "/img/icon/business-registration-compliance.webp";
 const TabDigitalTransform = "/img/icon/digital-transformation.webp";
@@ -38,29 +44,17 @@ const IcoInvestment = "/img/icon/investment.webp";
 const IcoAccounting = "/img/icon/accounting.webp";
 const IcoFinace = "/img/icon/finance.webp";
 
-
 // Dummy placeholder — icon file ready ஆனதும் actual path மாத்தினா போதும்
 const DummyIcon = ({ size = 26 }) => (
   <img src="/img/icon/placeholder.webp" alt="icon" width={size} height={size} style={{ objectFit: "contain", opacity: 0.4 }} />
 );
-// null = dummy icon use செய்ய வேண்டும் என்று signal
 
-// ── Digital Transformation card icons  (src/assets/icons/services/digital-transformation/)
-// Uncomment each line once the SVG file is added to the correct path:
-// import IcoAutomation         from "../assets/icons/services/digital-transformation/business-process-automation.svg";
-// import IcoWebMobileApps      from "../assets/icons/services/digital-transformation/custom-web-mobile-apps.svg";
-// import IcoDataAnalytics      from "../assets/icons/services/digital-transformation/data-analytics.svg";
+// Digital Transformation card icons
 const IcoAutomation = "/img/icon/business-process-automation.webp";
 const IcoWebMobileApps = "/img/icon/custom-web-mobile-applications.webp";
 const IcoDataAnalytics = "/img/icon/data-analytics.webp";
 
-// ── Digital Marketing card icons  (src/assets/icons/services/digital-marketing/)
-// import IcoSEO                from "../assets/icons/services/digital-marketing/seo.svg";
-// import IcoPPC                from "../assets/icons/services/digital-marketing/ppc-marketing.svg";
-// import IcoSocialMedia        from "../assets/icons/services/digital-marketing/social-media-marketing.svg";
-// import IcoContent            from "../assets/icons/services/digital-marketing/content-marketing.svg";
-// import IcoEmail              from "../assets/icons/services/digital-marketing/email-whatsapp-marketing.svg";
-// import IcoGraphic            from "../assets/icons/services/digital-marketing/graphic-designing.svg";
+// Digital Marketing card icons
 const IcoSEO = "/img/icon/seo.webp";
 const IcoPPC = "/img/icon/ppc-marketing.webp";
 const IcoSocialMedia = "/img/icon/smm.webp";
@@ -68,13 +62,7 @@ const IcoContent = "/img/icon/content-marketing.webp";
 const IcoEmail = "/img/icon/email-marketing.webp";
 const IcoGraphic = "/img/icon/graphic-design.webp";
 
-// ── Website Development card icons  (src/assets/icons/services/website-development/)
-// import IcoWebDesign          from "../assets/icons/services/website-development/website-design.svg";
-// import IcoStaticWeb          from "../assets/icons/services/website-development/static-website.svg";
-// import IcoCustomWeb          from "../assets/icons/services/website-development/custom-website.svg";
-// import IcoWooCommerce        from "../assets/icons/services/website-development/woocommerce.svg";
-// import IcoECommerce          from "../assets/icons/services/website-development/ecommerce.svg";
-// import IcoShopify            from "../assets/icons/services/website-development/shopify.svg";
+// Website Development card icons
 const IcoWebDesign = "/img/icon/website-design.webp";
 const IcoStaticWeb = "/img/icon/static-website-development.webp";
 const IcoCustomWeb = "/img/icon/custom-website-development.webp";
@@ -82,17 +70,12 @@ const IcoWooCommerce = "/img/icon/woocommerce-website-development.webp";
 const IcoECommerce = "/img/icon/ecommerce-website-development.webp";
 const IcoShopify = "/img/icon/shopify-website-development.webp";
 
-// ── HR card icons  (src/assets/icons/services/hr/)
-// import IcoPayroll            from "../assets/icons/services/hr/payroll-management.svg";
-// import IcoRecruitment        from "../assets/icons/services/hr/recruitment-services.svg";
-// import IcoHRStrategy         from "../assets/icons/services/hr/hr-strategy.svg";
+// HR card icons
 const IcoPayroll = "/img/icon/payroll-management.webp";
 const IcoRecruitment = "/img/icon/recruitment-services.webp";
 const IcoHRStrategy = "/img/icon/hr-strategy.webp";
 
-
 // implementation Partners logo image
-
 const PartnerMicrosoft = "/img/partner-microsoft.webp";
 const PartnerOdoo = "/img/partner-odoo.webp";
 const PartnerSterloBuild = "/img/partner-sterlo-build.webp";
@@ -271,19 +254,15 @@ const SERVICES = [
       <text x="179" y="38" text-anchor="middle" font-size="7" fill="${O}" font-family="Poppins,sans-serif" font-weight="700">Team Pulse</text>
 
       <!-- Donut chart — 90% -->
-      <!-- Track -->
       <circle cx="82" cy="108" r="48" fill="none" stroke="#ffe0cc" stroke-width="13"/>
-      <!-- 90% arc — continuous grow then hold loop -->
       <circle cx="82" cy="108" r="48" fill="none" stroke="${O}" stroke-width="13"
         stroke-dasharray="271 302" stroke-dashoffset="75" stroke-linecap="round">
         <animate attributeName="stroke-dasharray" values="0 302;271 302;271 302;0 302" dur="4s" repeatCount="indefinite"/>
       </circle>
-      <!-- Glow pulse ring outer -->
       <circle cx="82" cy="108" r="54" fill="none" stroke="${O}" stroke-width="1.5" opacity="0.2">
         <animate attributeName="r" values="54;60;54" dur="2s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.25;0;0.25" dur="2s" repeatCount="indefinite"/>
       </circle>
-      <!-- Spinning dot on arc tip -->
       <circle r="6" fill="${O}">
         <animateMotion path="M82,60 A48,48 0 1,1 81.9,60" dur="4s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="1;1;0;0" dur="4s" repeatCount="indefinite"/>
@@ -306,13 +285,12 @@ const SERVICES = [
       <rect x="146" y="116" width="66" height="26" rx="8" fill="${O}"/>
       <text x="179" y="127" text-anchor="middle" font-size="8" fill="#fff" font-weight="800" font-family="Poppins,sans-serif">↑ 5%</text>
       <text x="179" y="137" text-anchor="middle" font-size="6" fill="rgba(255,255,255,0.85)" font-family="Poppins,sans-serif">This Month</text>
-      <!-- pulse on orange card -->
       <rect x="146" y="116" width="66" height="26" rx="8" fill="none" stroke="${O}" stroke-width="2">
         <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite"/>
         <animate attributeName="stroke-width" values="2;6;2" dur="2s" repeatCount="indefinite"/>
       </rect>
 
-      <!-- Bottom label strip — Bus Reg style -->
+      <!-- Bottom label strip -->
       <rect x="6" y="152" width="208" height="22" rx="8" fill="#fff4ee" stroke="#ffe0cc" stroke-width="1"/>
       <text x="50" y="165" text-anchor="middle" font-size="7.5" fill="${O}" font-weight="800" font-family="Poppins,sans-serif">500+</text>
       <text x="50" y="171" text-anchor="middle" font-size="5.5" fill="#aaa" font-family="Poppins,sans-serif">Placed</text>
@@ -383,11 +361,11 @@ function PCSBanner() {
   // Breakpoint flags
   const isMobile = screenW < 768;
   const isTabSm = screenW >= 768 && screenW <= 860;
-  const isTabMid = screenW >= 861 && screenW <= 1100;    // 861–1100: mobile pill list style
-  const isDesktop = screenW > 1100;                       // > 1100: full orbit
+  const isTabMid = screenW >= 861 && screenW <= 1100;
+  const isDesktop = screenW > 1100;
 
   const hideOrbit = !isDesktop;
-  const showPillList = isMobile || isTabSm || isTabMid;    // all non-desktop → pill list
+  const showPillList = isMobile || isTabSm || isTabMid;
   const showPillGrid = false;
 
   const orbitOffset = 58;
@@ -445,20 +423,20 @@ function PCSBanner() {
             <span className="orange"> Business Journey</span>
           </h1>
           <p className="hero-sub" style={{ marginTop: "1px" }}>
-            One partner for all your needs – business setup, finance, digital transformation, digital marketing, and HR – helping your business grow smarter and faster.
+            One partner for all your needs - Business setup &amp; compliance, website development, marketplace &amp; eCommerce solutions, digital marketing, HR, and digital transformation.
           </p>
           <p className="hero-sub">Partner with us to build, scale, and succeed in a digital-first world.</p>
-         <div className="hero-actions hero-actions-row">
-  <a href="#" className="btn-fill">Explore Services</a>
+          <div className="hero-actions hero-actions-row">
+            <a href="#" className="btn-fill">Explore Services</a>
 
-  <div className="hero-badges">
-    {HERO_BADGES.map((b, i) => (
-      <div className="hero-badge-item" key={i}>
-        <img src={b.img} alt={b.name} loading="eager" decoding="async" />
-      </div>
-    ))}
-  </div>
-</div>
+            <div className="hero-badges">
+              {HERO_BADGES.map((b, i) => (
+                <div className="hero-badge-item" key={i}>
+                  <img src={b.img} alt={b.name} loading="eager" decoding="async" />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="hero-right" style={showPillGrid ? { display: "flex", alignItems: "center", gap: "32px", justifyContent: "start" } : {}}>
@@ -499,7 +477,7 @@ function PCSBanner() {
 
             <canvas ref={canvasRef} className="orbit-canvas" />
 
-            {/* Orbit pills — desktop (>1140) only */}
+            {/* Orbit pills — desktop only */}
             {!hideOrbit && pillPos.map((p, i) => (
               <div key={i} className={`svc-pill${i === current ? " active" : ""}`}
                 style={{ left: p.x - 64, top: p.y - 13, minWidth: 128 }}
@@ -513,7 +491,6 @@ function PCSBanner() {
             ))}
           </div>
 
-          {/* 861–1140: pill grid to the RIGHT of the phone (image style) */}
           {showPillGrid && (
             <div style={{
               display: "grid",
@@ -536,7 +513,7 @@ function PCSBanner() {
                     cursor: "pointer",
                     transition: "all 0.3s ease",
                     background: i === current ? "#ed8337" : "rgba(255,255,255,0.08)",
-                    color: i === current ? "#fff" : "#fff",
+                    color: "#fff",
                     border: i === current ? "none" : "1.5px solid rgba(255,255,255,0.2)",
                     boxShadow: i === current ? "0 4px 16px rgba(237,131,55,0.4)" : "none",
                     backdropFilter: "blur(4px)",
@@ -550,7 +527,7 @@ function PCSBanner() {
             </div>
           )}
 
-          {/* Mobile & small tablet (< 768, 768–860): pill list BELOW phone */}
+          {/* Mobile & tablet: pill list BELOW phone */}
           {showPillList && (
             <div style={{
               display: "flex",
@@ -602,8 +579,6 @@ const HERO_BADGES = [
 //  SECTION 2: PARTNERS (Logo Scroll)
 // ════════════════════════════════════════════
 
-// Replace these with your actual image imports:
-// import Analytix from "../../images/Analytix-Hub.webp"; ... etc.
 const PARTNERS = [
   { id: 1, name: "Analytix-Hub", logo: Analytix },
   { id: 2, name: "Baltimore", logo: Baltimore },
@@ -638,60 +613,58 @@ function Partners() {
   );
 }
 
-
 const CLIENT_MARQUEE_LOGOS = [
-    { name: "Tactive", img: "/img/landing-page/client-slide-1.webp" },
-    { name: "URCTS", img: "/img/landing-page/client-slide-2.webp" },
-    { name: "ZKY", img: "/img/landing-page/client-slide-3.webp" },
-    { name: "Analytix Hub", img: "/img/landing-page/client-slide-4.webp" },
-    { name: "Baltimore Health Analytics", img: "/img/landing-page/client-slide-5.webp" },
-    { name: "Sterlo", img: "/img/landing-page/client-slide-6.webp" },
-    { name: "SterloBuild", img: "/img/landing-page/client-slide-7.webp" },
-    { name: "SterloCare", img: "/img/landing-page/client-slide-8.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-9.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-10.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-11.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-12.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-13.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-14.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-15.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-16.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-17.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-18.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-19.webp" },
-    { name: "Microsoft", img: "/img/landing-page/client-slide-20.webp" },
-    { name: "Greenstar", img: "/img/landing-page/client-slide-22.webp" },
-    { name: "orvix", img: "/img/landing-page/orvix-logo.webp" },
-            { name: "Attox", img: "/img/landing-page/client-slide-23.webp" },
-        { name: "Adhoc", img: "/img/landing-page/client-slide-24.webp" },
+  { name: "Tactive", img: "/img/landing-page/client-slide-1.webp" },
+  { name: "URCTS", img: "/img/landing-page/client-slide-2.webp" },
+  { name: "ZKY", img: "/img/landing-page/client-slide-3.webp" },
+  { name: "Analytix Hub", img: "/img/landing-page/client-slide-4.webp" },
+  { name: "Baltimore Health Analytics", img: "/img/landing-page/client-slide-5.webp" },
+  { name: "Sterlo", img: "/img/landing-page/client-slide-6.webp" },
+  { name: "SterloBuild", img: "/img/landing-page/client-slide-7.webp" },
+  { name: "SterloCare", img: "/img/landing-page/client-slide-8.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-9.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-10.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-11.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-12.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-13.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-14.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-15.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-16.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-17.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-18.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-19.webp" },
+  { name: "Microsoft", img: "/img/landing-page/client-slide-20.webp" },
+  { name: "Greenstar", img: "/img/landing-page/client-slide-22.webp" },
+  { name: "orvix", img: "/img/landing-page/orvix-logo.webp" },
+  { name: "Attox", img: "/img/landing-page/client-slide-23.webp" },
+  { name: "Adhoc", img: "/img/landing-page/client-slide-24.webp" },
+  { name: "Velnira ventures",img: "/img/landing-page/client-slide-26.webp" },
 
 ];
 
 function ClientLogosMarquee() {
-    const doubled = [...CLIENT_MARQUEE_LOGOS, ...CLIENT_MARQUEE_LOGOS];
+  const doubled = [...CLIENT_MARQUEE_LOGOS, ...CLIENT_MARQUEE_LOGOS];
 
-    return (
-        <div className="clm-track-wrap">
-            <div className="clm-row">
-                <div className="clm-row-inner">
-                    {doubled.map((client, i) => (
-                        <div className="clm-item" key={i}>
-                            <img src={client.img} alt={client.name} loading="lazy" />
-                        </div>
-                    ))}
-                </div>
+  return (
+    <div className="clm-track-wrap">
+      <div className="clm-row">
+        <div className="clm-row-inner">
+          {doubled.map((client, i) => (
+            <div className="clm-item" key={i}>
+              <img src={client.img} alt={client.name} loading="lazy" />
             </div>
+          ))}
         </div>
-    );
+      </div>
+    </div>
+  );
 }
+
 // ════════════════════════════════════════════
 //  SECTION 3: WHO WE ARE
 // ════════════════════════════════════════════
 
 function WhoWeAre() {
-  // Replace with: import Who from "../../images/who-we-are.png";
-  const Who = null;
-
   return (
     <div className="page">
       <span className="dot" style={{ width: '10px', height: '10px', background: '#ed8337', top: '170px', left: '410px', animationDuration: '5s', animationDelay: '0s' }}></span>
@@ -706,7 +679,7 @@ function WhoWeAre() {
       <div className="left">
         <div className="why-eyebrow">Who We Are</div>
         <h2> One Team Powering Every Stage of <em><i>Your Business Growth.</i></em></h2>
-        <p>Priyam Consultancy Services is your all-in-one business partner, guiding you from business registration and compliances, then through digital transformation, digital marketing for brand reach and lead generation, and human resource management. With PCS, businesses gain a single, trusted partner to manage every step of their growth journey, making complex processes seamless, efficient, and tailored for lasting success.</p>
+        <p>Priyam Consultancy Services helps businesses establish a strong foundation through business setup and compliance services, build a strong online presence with a professional website, and reach the right customers through strategic digital marketing. As a growth-focused Digital Marketing Company, we drive brand awareness and lead generation while supporting Marketplace and eCommerce growth. We also streamline operations through digital transformation and strengthen teams through Human Resource solutions. With a flexible, quality-driven approach and commitment to timelines, we take ownership of our work while moving your business forward.</p>
       </div>
       <div className="right">
         <img src={who} alt="Who We Are" className="who-img" />
@@ -714,104 +687,106 @@ function WhoWeAre() {
     </div>
   );
 }
+
 // ── Stats bar (below hero) ────────────────────────────
 const STATS = [
-    { value: "10+", label: "Years of Consulting Experience", icon: "laurel",   img: "/img/icon/stat-experience.webp" },
-    { value: "15+", label: "Technologies & Platforms",       icon: "layers",   img: "/img/icon/stat-technologies.webp" },
-    { value: "10+", label: "Industries Served",              icon: "building", img: "/img/icon/stat-industries.webp" },
-    { value: "98%", label: "Client Retention",               icon: "heart",    img: "/img/icon/stat-retention.webp" },
+  { value: "10+", label: "Years of Consulting Experience", icon: "laurel", img: "/img/icon/stat-experience.webp" },
+  { value: "15+", label: "Technologies & Platforms", icon: "layers", img: "/img/icon/stat-technologies.webp" },
+  { value: "10+", label: "Industries Served", icon: "building", img: "/img/icon/stat-industries.webp" },
+  { value: "98%", label: "Client Retention", icon: "heart", img: "/img/icon/stat-retention.webp" },
 ];
 
 function StatIcon({ type, src, label }) {
-    const [failed, setFailed] = useState(false);
-    if (src && !failed) {
-        return <img src={src} alt={label} width={26} height={26} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
-    }
-    const p = { viewBox: "0 0 24 24", width: 26, height: 26, fill: "none", stroke: "#ed8337", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
-    if (type === "heart") return (<svg {...p}><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z" /></svg>);
-    if (type === "layers") return (<svg {...p}><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /><path d="M3 17.5l9 5 9-5" /></svg>);
-    if (type === "building") return (<svg {...p}><rect x="5" y="3" width="14" height="18" rx="1" /><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3" /></svg>);
-    return (<svg {...p}><path d="M7 20C3.5 17 3 11 6 6" /><path d="M17 20c3.5-3 4-9 1-14" /><path d="M6 9l-2.5-.5M5.5 13l-2.5.3M8 16.5l-2 1.2M18 9l2.5-.5M18.5 13l2.5.3M16 16.5l2 1.2" /><path d="M10 14l2 2 2-2" /></svg>);
+  const [failed, setFailed] = useState(false);
+  if (src && !failed) {
+    return <img src={src} alt={label} width={26} height={26} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
+  }
+  const p = { viewBox: "0 0 24 24", width: 26, height: 26, fill: "none", stroke: "#ed8337", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
+  if (type === "heart") return (<svg {...p}><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z" /></svg>);
+  if (type === "layers") return (<svg {...p}><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /><path d="M3 17.5l9 5 9-5" /></svg>);
+  if (type === "building") return (<svg {...p}><rect x="5" y="3" width="14" height="18" rx="1" /><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3" /></svg>);
+  return (<svg {...p}><path d="M7 20C3.5 17 3 11 6 6" /><path d="M17 20c3.5-3 4-9 1-14" /><path d="M6 9l-2.5-.5M5.5 13l-2.5.3M8 16.5l-2 1.2M18 9l2.5-.5M18.5 13l2.5.3M16 16.5l2 1.2" /><path d="M10 14l2 2 2-2" /></svg>);
 }
 
 // Counter: runs 0 → target while the section is visible, resets to 0 when it leaves view
 function useCountUp(target, start, duration = 1800) {
-    const [val, setVal] = useState(0);
-    useEffect(() => {
-        if (!start) { setVal(0); return; }
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            setVal(target);
-            return;
-        }
-        let raf, t0;
-        const step = (t) => {
-            if (!t0) t0 = t;
-            const p = Math.min((t - t0) / duration, 1);
-            const eased = 1 - Math.pow(1 - p, 3); // ease-out
-            setVal(Math.round(eased * target));
-            if (p < 1) raf = requestAnimationFrame(step);
-        };
-        raf = requestAnimationFrame(step);
-        return () => cancelAnimationFrame(raf);
-    }, [target, start, duration]);
-    return val;
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    if (!start) { setVal(0); return; }
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVal(target);
+      return;
+    }
+    let raf, t0;
+    const step = (t) => {
+      if (!t0) t0 = t;
+      const p = Math.min((t - t0) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(Math.round(eased * target));
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, start, duration]);
+  return val;
 }
 
 function StatValue({ value, start }) {
-    const match = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/); // "98%" → 98 + "%"
-    const num = match ? parseFloat(match[1]) : 0;
-    const suffix = match ? match[2] : "";
-    const count = useCountUp(num, start);
-    return <div className="sb-value">{count}{suffix}</div>;
+  const match = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const num = match ? parseFloat(match[1]) : 0;
+  const suffix = match ? match[2] : "";
+  const count = useCountUp(num, start);
+  return <div className="sb-value">{count}{suffix}</div>;
 }
 
 function StatsBar() {
-    const ref = useRef(null);
-    const [started, setStarted] = useState(false);
+  const ref = useRef(null);
+  const [started, setStarted] = useState(false);
 
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-        if (!("IntersectionObserver" in window)) { setStarted(true); return; }
-        const io = new IntersectionObserver(([entry]) => {
-            setStarted(entry.isIntersecting); // visible = count up, hidden = reset (works on scroll up & down)
-        }, { threshold: 0.35 });
-        io.observe(el);
-        return () => io.disconnect();
-    }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { setStarted(true); return; }
+    const io = new IntersectionObserver(([entry]) => {
+      setStarted(entry.isIntersecting);
+    }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-    return (
-        <section className="sb-section" aria-label="Key numbers" ref={ref}>
-            <div className="sb-card">
-                {STATS.map((s) => (
-                    <div className="sb-item" key={s.label}>
-                        <div className="sb-icon"><StatIcon type={s.icon} src={s.img} label={s.label} /></div>
-                        <div>
-                            <StatValue value={s.value} start={started} />
-                            <div className="sb-label">{s.label}</div>
-                        </div>
-                    </div>
-                ))}
+  return (
+    <section className="sb-section" aria-label="Key numbers" ref={ref}>
+      <div className="sb-card">
+        {STATS.map((s) => (
+          <div className="sb-item" key={s.label}>
+            <div className="sb-icon"><StatIcon type={s.icon} src={s.img} label={s.label} /></div>
+            <div>
+              <StatValue value={s.value} start={started} />
+              <div className="sb-label">{s.label}</div>
             </div>
-        </section>
-    );
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 function TrustStripSection() {
-    return (
-        <section className="ts-section" aria-label="Verified partners and ratings">
-            <div className="ts-inner">
-                <div className="ts-head">
-                    <div className="partners-header1">
-                        <div className="partners-eyebrow" style={{ marginBottom: '20px' }}>Trusted &amp; Verified</div>
-                    </div>
-                    <h2 className="ts-title">Recognised by the Platforms <span>You Trust</span></h2>
-                </div>
-                <StatsBar />
-            </div>
-        </section>
-    );
+  return (
+    <section className="ts-section" aria-label="Verified partners and ratings">
+      <div className="ts-inner">
+        <div className="ts-head">
+          <div className="partners-header1">
+            <div className="partners-eyebrow" style={{ marginBottom: '20px' }}>Trusted &amp; Verified</div>
+          </div>
+          <h2 className="ts-title">Recognised by the Platforms <span>You Trust</span></h2>
+        </div>
+        <StatsBar />
+      </div>
+    </section>
+  );
 }
+
 // ════════════════════════════════════════════
 //  SECTION 4: HOME SERVICE (Tabs)
 // ════════════════════════════════════════════
@@ -819,23 +794,38 @@ function TrustStripSection() {
 const serviceTabs = [
   {
     emoji: TabRegistration,
-    label: " Business Registration and Compliance  ",
-    tagline: "Scalable, fast & modern web solutions built for growth",
+    label: "Business Registration and Compliance",
+    tagline: "Setup, compliance and finance support to build a strong business foundation",
     iconBg: "rgba(59,130,246,0.12)",
     iconBorder: "1.5px solid rgba(59,130,246,0.25)",
     cards: [
       { num: "01", icon: IcoBusinessReg, iconBg: "rgba(59,130,246,0.1)", title: "Business Registration", desc: "Public Limited, Private Limited, LLP, OPC, Partnership, Sole Proprietorship services.", link: "/business-registrations", glow: "#ed8337" },
-      { num: "02", icon: IcoStatutory, iconBg: "rgba(237,131,55,0.1)", title: "Statutory Compliance", desc: "Ensuring timely filings, audits, and adherence to all regulatory requirements.", link: "/statutory-compliance", glow: "#ed8337" },
-      { num: "03", icon: IcoVirtualCFO, iconBg: "rgba(99,179,237,0.1)", title: "Virtual CFO Services", desc: "Strategic financial guidance, budgeting, and reporting to drive informed business decisions.", link: "/virtual-cfo-services", glow: "#ed8337" },
-      { num: "04", icon: IcoInvestment, iconBg: "rgba(72,187,120,0.1)", title: "Investment Support", desc: "Providing accurate valuations and insights to secure funding and drive growth.", link: "/company-valuations-and-investment-support", glow: "#ed8337" },
+      { num: "02", icon: IcoInvestment, iconBg: "rgba(72,187,120,0.1)", title: "Investment & Company Valuations", desc: "Providing accurate valuations and insights to secure funding and drive growth.", link: "/company-valuations-and-investment-support", glow: "#ed8337" },
+      { num: "03", icon: IcoStatutory, iconBg: "rgba(237,131,55,0.1)", title: "Statutory Compliance", desc: "Ensuring timely filings, audits, and adherence to all regulatory requirements.", link: "/statutory-compliance", glow: "#ed8337" },
+      { num: "04", icon: IcoVirtualCFO, iconBg: "rgba(99,179,237,0.1)", title: "Virtual CFO Services", desc: "Strategic financial guidance, budgeting, and reporting to drive informed business decisions.", link: "/virtual-cfo-services", glow: "#ed8337" },
       { num: "05", icon: IcoAccounting, iconBg: "rgba(237,131,55,0.1)", title: "Accounting", desc: "Complete accounting, GST, TDS, MIS reports, payroll, and back-office support.", link: "/accounting", glow: "#ed8337" },
       { num: "06", icon: IcoFinace, iconBg: "rgba(246,173,85,0.1)", title: "Finances", desc: "Banking, loans, CMA reports, audits, approvals, and complete financial support services.", link: "/finances", glow: "#ed8337" },
     ],
   },
- {
+  {
+    emoji: TabDigitalMarketing,
+    label: "Digital Marketing",
+    tagline: "Data-driven campaigns that grow your brand & maximize ROI",
+    iconBg: "rgba(52,211,153,0.1)",
+    iconBorder: "1.5px solid rgba(52,211,153,0.25)",
+    cards: [
+      { num: "01", icon: IcoSEO, iconBg: "rgba(52,211,153,0.1)", title: "Search Engine Optimization", desc: "Advanced SEO from technical optimization to content and link building for higher rankings.", link: "/search-engine-optimization", glow: "#ed8337" },
+      { num: "02", icon: IcoPPC, iconBg: "rgba(72,187,120,0.1)", title: "Performance Marketing", desc: "ROI-focused paid campaigns handled by a results-driven PPC advertising agency.", link: "/performance-marketing", glow: "#ed8337" },
+      { num: "03", icon: IcoSocialMedia, iconBg: "rgba(56,189,248,0.1)", title: "Social Media Marketing", desc: "Data-driven social media and content management strategies to grow your online brand.", link: "/social-media-marketing", glow: "#ed8337" },
+      { num: "04", icon: IcoContent, iconBg: "rgba(99,179,237,0.1)", title: "Content Marketing", desc: "Strategic content, blogs, and website copy to engage and convert your target audience.", link: "/content-marketing", glow: "#ed8337" },
+      { num: "05", icon: IcoEmail, iconBg: "rgba(237,131,55,0.1)", title: "Marketplace & E-commerce Marketing", desc: "Boost product visibility, attract buyers, and drive sales across online marketplaces.", link: "/marketplace-ecommerce-marketing", glow: "#ed8337" },
+      { num: "06", icon: IcoGraphic, iconBg: "rgba(246,173,85,0.1)", title: "Graphic Designing", desc: "Creative designs for logos, print, digital, and social media to elevate your brand identity.", link: "/graphic-design", glow: "#ed8337" },
+    ],
+  },
+  {
     emoji: TabWebDevelopment,
     label: "Website Development",
-    tagline: "Visual storytelling that makes your brand impossible to forget",
+    tagline: "Fast, SEO-friendly websites and online stores built for growth",
     iconBg: "rgba(168,85,247,0.1)",
     iconBorder: "1.5px solid rgba(168,85,247,0.25)",
     cards: [
@@ -843,48 +833,32 @@ const serviceTabs = [
       { num: "02", icon: IcoStaticWeb, iconBg: "rgba(237,131,55,0.1)", title: "Static Website Development", desc: "Develop fast, secure static websites ideal for professional business presence.", link: "/static-website-development", glow: "#ed8337" },
       { num: "03", icon: IcoCustomWeb, iconBg: "rgba(99,179,237,0.1)", title: "Custom Website Development", desc: "Build fully customized websites tailored to unique business requirements and goals.", link: "/custom-website-development", glow: "#ed8337" },
       { num: "04", icon: IcoWooCommerce, iconBg: "rgba(168,85,247,0.1)", title: "WooCommerce Website Development", desc: "Develop scalable WooCommerce stores with secure payments and flexible features.", link: "/woocommerce-website-development", glow: "#ed8337" },
-      { num: "05", icon: IcoECommerce, iconBg: "rgba(236,72,153,0.1)", title: "E-Commerce Website Development", desc: "Create conversion-focused ecommerce websites optimized for performance and scalability.", link: "/shopify-website-development", glow: "#ed8337" },
-      { num: "06", icon: IcoShopify, iconBg: "rgba(246,173,85,0.1)", title: "Shopify Website Development", desc: "Design high-performing Shopify stores built for growth and seamless selling.", link: "/e-commerce-website-development", glow: "#ed8337" },
+      { num: "05", icon: IcoShopify, iconBg: "rgba(246,173,85,0.1)", title: "Shopify Website Development", desc: "Design high-performing Shopify stores built for growth and seamless selling.", link: "/shopify-website-development", glow: "#ed8337" },
+      { num: "06", icon: IcoECommerce, iconBg: "rgba(236,72,153,0.1)", title: "Custom E-Commerce Website Development", desc: "Create conversion-focused ecommerce websites optimized for performance and scalability.", link: "/e-commerce-website-development", glow: "#ed8337" },
     ],
   },
-  {
-    emoji: TabDigitalMarketing,
-    label: "Digital Marketing",
-    tagline: "Native & cross-platform apps with exceptional user experiences",
-    iconBg: "rgba(52,211,153,0.1)",
-    iconBorder: "1.5px solid rgba(52,211,153,0.25)",
-    cards: [
-      { num: "01", icon: IcoSEO, iconBg: "rgba(52,211,153,0.1)", title: "Search Engine Optimization", desc: "Advanced SEO from technical optimization to content and link building for higher rankings.", link: "/search-engine-optimization", glow: "#ed8337" },
-      { num: "02", icon: IcoPPC, iconBg: "rgba(72,187,120,0.1)", title: "Performance Marketing", desc: "Run targeted ads on Google, Meta, LinkedIn, YouTube & display to generate leads.", link: "/performance-marketing", glow: "#ed8337" },
-      { num: "03", icon: IcoSocialMedia, iconBg: "rgba(56,189,248,0.1)", title: "Social Media Marketing", desc: "Data-driven social media and content management strategies to grow your online brand.", link: "/social-media-marketing", glow: "#ed8337" },
-      { num: "04", icon: IcoContent, iconBg: "rgba(99,179,237,0.1)", title: "Content Marketing", desc: "Strategic content, blogs, and website copy to engage and convert your target audience.", link: "/content-marketing", glow: "#ed8337" },
-      { num: "05", icon: IcoEmail, iconBg: "rgba(237,131,55,0.1)", title: "Marketplace Ecommerce Marketing", desc: "Engage customers directly with targeted email and WhatsApp marketing campaigns.", link: "/marketplace-ecommerce-marketing", glow: "#ed8337" },
-      { num: "06", icon: IcoGraphic, iconBg: "rgba(246,173,85,0.1)", title: "Graphic Designing", desc: "Creative designs for logos, print, digital, and social media to elevate your brand identity.", link: "/graphic-design", glow: "#ed8337" },
-    ],
-  },
-
   {
     emoji: TabHumanResource,
     label: "Human Resource",
-    tagline: "Scalable infrastructure & automated pipelines for reliable systems",
+    tagline: "Payroll, hiring and HR policies that keep your team running smoothly",
     iconBg: "rgba(56,189,248,0.1)",
     iconBorder: "1.5px solid rgba(56,189,248,0.25)",
     cards: [
-      { num: "01", icon: IcoPayroll, iconBg: "rgba(56,189,248,0.1)", title: "Payroll Management", desc: "Comprehensive payroll management, outsourcing, and expert consulting services to streamline processes.", link: "/recruitment-services", glow: "#ed8337" },
-      { num: "02", icon: IcoRecruitment, iconBg: "rgba(99,179,237,0.1)", title: "Recruitment Services", desc: "Comprehensive end-to-end hiring solutions, expert consultancy, and seamless process outsourcing tailored to your needs.", link: "/payroll-management", glow: "#ed8337" },
+      { num: "01", icon: IcoPayroll, iconBg: "rgba(56,189,248,0.1)", title: "Payroll Management", desc: "Comprehensive payroll management, outsourcing, and expert consulting services to streamline processes.", link: "/payroll-management", glow: "#ed8337" },
+      { num: "02", icon: IcoRecruitment, iconBg: "rgba(99,179,237,0.1)", title: "Recruitment Services", desc: "End-to-end hiring solutions, consultancy, and process outsourcing tailored to your needs.", link: "/recruitment-services", glow: "#ed8337" },
       { num: "03", icon: IcoHRStrategy, iconBg: "rgba(237,131,55,0.1)", title: "HR Strategy & Policy Development", desc: "Expert HR policy development, strategic planning, audits, and advisory services for businesses.", link: "/hr-strategy-and-policy-development", glow: "#ed8337" },
     ],
   },
   {
     emoji: TabDigitalTransform,
     label: "Digital Transformation",
-    tagline: "Data-driven campaigns that grow your brand & maximize ROI",
+    tagline: "Automation, apps and analytics that make your business future-ready",
     iconBg: "rgba(237,131,55,0.12)",
     iconBorder: "1.5px solid rgba(237,131,55,0.3)",
     cards: [
-      { num: "01", icon: IcoAutomation, iconBg: "rgba(237,131,55,0.1)", title: "Business Process Automation", desc: "Technical SEO, keyword strategy, and on-page optimization to rank higher on Google and drive organic traffic.", link: "/business-process-automation", glow: "#ed8337" },
-      { num: "02", icon: IcoWebMobileApps, iconBg: "rgba(236,72,153,0.1)", title: "Custom Web & Mobile Applications", desc: "Engaging campaigns across Instagram, Facebook, LinkedIn & Twitter that build community and brand awareness.", link: "/web-and-mobile-application", glow: "#ed8337" },
-      { num: "03", icon: IcoDataAnalytics, iconBg: "rgba(59,130,246,0.1)", title: "Data Analytics", desc: "Precisely targeted PPC campaigns on Google Search, Display, YouTube, and Meta platforms that convert clicks into customers.", link: "/data-analytics", glow: "#ed8337" },
+      { num: "01", icon: IcoAutomation, iconBg: "rgba(237,131,55,0.1)", title: "Business Process Automation", desc: "Streamline workflows, reduce manual tasks, and improve efficiency through intelligent automation.", link: "/business-process-automation", glow: "#ed8337" },
+      { num: "02", icon: IcoWebMobileApps, iconBg: "rgba(236,72,153,0.1)", title: "Custom Web & Mobile Applications", desc: "As a trusted website development agency, we build scalable, conversion-focused digital products.", link: "/web-and-mobile-application", glow: "#ed8337" },
+      { num: "03", icon: IcoDataAnalytics, iconBg: "rgba(59,130,246,0.1)", title: "Data Analytics", desc: "Transform raw data into meaningful, actionable insights for faster, smarter, and more informed decision-making.", link: "/data-analytics", glow: "#ed8337" },
     ],
   },
 ];
@@ -902,7 +876,7 @@ function HomeServiceSection() {
           Your Complete <span className="hl" style={{ fontWeight: '700' }}><i>Business Growth</i></span> Partner
         </h2>
         <p className="svc-subtitle">
-          We provide end-to-end services – from setting up your business and compliances to driving growth through digital innovation, digital marketing, and strong HR solutions.
+          We provide end-to-end services - from setting up your business and compliances to driving growth through digital innovation, digital marketing, and strong HR solutions.
         </p>
       </div>
       <div className="tab-row">
@@ -943,7 +917,7 @@ function HomeServiceSection() {
                 <div className="card-icon-wrap" style={{ background: card.iconBg }}>
                   {card.icon
                     ? <img src={card.icon} alt={card.title} width={30} height={30} />
-                    : <DummyIcon size={26} color="#ed8337" />
+                    : <DummyIcon size={26} />
                   }
                 </div>
                 <h3 className="card-title">{card.title}</h3>
@@ -1121,14 +1095,15 @@ function HomeInsight() {
   useReveal(cardsRef);
 
   return (
-    <section className="insights-section" style={{background: '#fff'}}>
+    <section className="insights-section" style={{ background: '#fff' }}>
       <div className="ins-hd ins-reveal" ref={headerRef} style={{ transitionDelay: "0s" }}>
         <div className="partners-header1" style={{ textAlign: "center" }}>
           <div className="partners-eyebrow" style={{ marginBottom: "12px", textAlign: "start" }}>
             From Insights to Impact
           </div>
         </div>
-        <h3 className="insights-h3" style={{color: '#000'}}>Smart Strategy. Fast Execution. <em style={{ color: "var(--orange)" }}><i>Continuous Growth.</i></em></h3>
+        <h3 className="insights-h3" style={{ color: '#000' }}>Smart Strategy. Fast Execution. <em style={{ color: "var(--orange)" }}><i>Continuous Growth.</i></em></h3>
+        <p style={{ textAlign: "center", color: "#5b7385", marginTop: 10 }}>Insight-Driven Planning. Seamless Execution. Measurable Growth.</p>
       </div>
       <div className="ins-cards ins-reveal" ref={cardsRef} style={{ transitionDelay: "0.1s" }}>
         {INSIGHT_CARDS.map((c, i) => (
@@ -1156,41 +1131,11 @@ function HomeInsight() {
 // ════════════════════════════════════════════
 
 const IMPL_PARTNERS = [
-  {
-    name: "ODOO",
-    desc: "Comprehensive end-to-end ERP solutions for efficient enterprise management.",
-    bg: "rgba(255,153,0,0.1)",
-    logo: PartnerOdoo,
-    link: "/odoo-partners",
-  },
-  {
-    name: "STERLO",
-    desc: "Low-code and no-code platform solutions for faster digital solution deployment.",
-    bg: "rgba(0,120,212,0.1)",
-    logo: PartnerSterlo,
-    link: "/sterlo-partners",
-  },
-  {
-    name: "STERLO CARE",
-    desc: "Digitizing healthcare operations to improve patient satisfaction and compliance.",
-    bg: "rgba(66,133,244,0.12)",
-    logo: PartnerSterloCare,
-    link: "/sterlo-care-partners",
-  },
-  {
-    name: "STERLO BUILD",
-    desc: "Digital Construction Management Platform for Quality, Safety, and Operational Excellence.",
-    bg: "rgba(0,176,116,0.1)",
-    logo: PartnerSterloBuild,
-    link: "/sterlo-build-partners",
-  },
-  {
-    name: "MICROSOFT",
-    desc: "Customized mobile and web applications to streamline your business operations.",
-    bg: "rgba(237,131,55,0.1)",
-    logo: PartnerMicrosoft,
-    link: "/microsoft-apps-partners",
-  },
+  { name: "Microsoft Apps", desc: "Customized mobile and web applications to streamline your business operations.", bg: "rgba(237,131,55,0.1)", logo: PartnerMicrosoft, link: "/microsoft-apps-partners" },
+  { name: "Odoo ERP", desc: "Comprehensive end-to-end ERP solutions for efficient enterprise management.", bg: "rgba(255,153,0,0.1)", logo: PartnerOdoo, link: "/odoo-partners" },
+  { name: "Sterlo", desc: "Low-code and no-code platform solutions for faster digital solution deployment.", bg: "rgba(0,120,212,0.1)", logo: PartnerSterlo, link: "/sterlo-partners" },
+  { name: "SterloCare", desc: "Digitizing healthcare operations to improve patient satisfaction and compliance.", bg: "rgba(66,133,244,0.12)", logo: PartnerSterloCare, link: "/sterlo-care-partners" },
+  { name: "SterloBuild", desc: "Digital Construction Management Platform for Quality, Safety, and Operational Excellence.", bg: "rgba(0,176,116,0.1)", logo: PartnerSterloBuild, link: "/sterlo-build-partners" },
 ];
 
 // PartnerCard — layout fully handled by CSS grid / nth-child rules
@@ -1205,7 +1150,7 @@ function PartnerCard({ p }) {
       </div>
       <div className="partner-desc">{p.desc}</div>
       <a href={p.link} className="partner-btn" style={{ textDecoration: "none", display: "inline-block" }}>
-        Learn More <span>→</span>
+        Know More <span>→</span>
       </a>
     </div>
   );
@@ -1218,20 +1163,13 @@ function ImplementationSection() {
       <div className="partners-title-wrap">
         <div className="partners-eyebrow">Implementation Partners</div>
         <h2 className="partners-title" style={{ color: "white" }}>
-          Collaborating with <span className="hl" style={{ fontWeight: "700" }}>trusted partners</span> to deliver complete business solutions.
+          Combining expertise through <span className="hl" style={{ fontWeight: "700" }}>partnerships</span> to deliver impactful business solutions.
         </h2>
+        <p style={{ color: "rgba(255,255,255,0.8)", maxWidth: 760, margin: "14px auto 0", textAlign: "center" }}>
+          As a future-ready digital marketing agency, we collaborate with trusted technology partners to deliver scalable, secure, and high-impact solutions.
+        </p>
       </div>
 
-      {/*
-        Responsive grid — pure CSS, no JS breakpoint juggling:
-          ≤640 px  (mobile)      → 1 col
-          641–768 px (tab-sm)    → 2 cols, last card centred via col-span trick
-          769–1024 px (tab-lg)   → 3 cols, last 2 cards centred via col-span trick
-          >1024 px (desktop)     → 5 cols (original design — partners-stack)
-
-        The CSS custom property --impl-last-col is set per breakpoint
-        in the inline <style> below so the PartnerCard can pick it up.
-      */}
       <style>{`
         /* ── Base: mobile-first, ≤640px → 1 column ── */
         .impl-grid {
@@ -1244,7 +1182,6 @@ function ImplementationSection() {
           grid-template-columns: 1fr;
         }
 
-        /* Reset any rotation/3D or fixed sizing from global .partner-card */
         .impl-grid .partner-card {
           transform: none !important;
           rotate: none !important;
@@ -1261,7 +1198,6 @@ function ImplementationSection() {
           right: auto !important;
         }
 
-        /* ── Mobile wide (481–640px): still 1 col but wider container ── */
         @media (min-width: 481px) and (max-width: 640px) {
           .impl-grid {
             max-width: 560px;
@@ -1269,7 +1205,6 @@ function ImplementationSection() {
           }
         }
 
-        /* ── Tablet-sm (641–780px): 2 cols, last card centred at 50% ── */
         @media (min-width: 641px) and (max-width: 780px) {
           .impl-grid {
             grid-template-columns: repeat(2, 1fr);
@@ -1284,7 +1219,6 @@ function ImplementationSection() {
           }
         }
 
-        /* ── Tablet-lg (769–1024px): row1 = 3 equal cols, row2 = 2 equal centred cols ── */
         @media (min-width: 769px) and (max-width: 1024px) {
           .impl-grid {
             grid-template-columns: repeat(6, 1fr);
@@ -1292,13 +1226,11 @@ function ImplementationSection() {
             max-width: 1000px;
             padding: 0 24px 32px;
           }
-          /* cards 1-3: each takes 2 of 6 cols → 3 equal columns */
           .impl-grid .partner-card:nth-child(1),
           .impl-grid .partner-card:nth-child(2),
           .impl-grid .partner-card:nth-child(3) {
             grid-column: span 2;
           }
-          /* cards 4-5: each takes 3 of 6 cols → 2 equal columns, fills full row */
           .impl-grid .partner-card:nth-child(4),
           .impl-grid .partner-card:nth-child(5) {
             grid-column: span 2 !important;
@@ -1308,7 +1240,6 @@ function ImplementationSection() {
           }
         }
 
-        /* ── Desktop (>1024px): hide grid, show original partners-stack ── */
         @media (min-width: 1025px) {
           .impl-grid {
             display: none;
@@ -1327,7 +1258,7 @@ function ImplementationSection() {
               <img src={p.logo} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
             </div>
             <div className="partner-desc">{p.desc}</div>
-            <a href={p.link} className="partner-btn" style={{ textDecoration: "none", display: "inline-block" }}>Learn More <span>→</span></a>
+            <a href={p.link} className="partner-btn" style={{ textDecoration: "none", display: "inline-block" }}>Know More <span>→</span></a>
           </div>
         ))}
       </div>
@@ -1357,11 +1288,11 @@ function useWindowWidth() {
 }
 
 const testimonials = [
-  { index: 0, text: "PCS delivered a modern responsive website with SEO optimization, analytics integration, heatmap tracking, and performance monitoring. We appreciate their team's dedication, technical expertise, and timely support, which significantly improved our online visibility, website performance, and customer engagement.", name: "Mr.Ashwin", role: "Founder", badge: ["Website Development", "SEO"] },
-  { index: 1, text: "Our basic single-page website was upgraded into a professionally structured multi-page platform with enhanced SEO, GMB optimization, analytics setup, and customer activity tracking. We thank the PCS team for their commitment, quick support, and valuable contribution in strengthening our online presence.", name: "Mr.Sabarinath", role: "Founder", badge: ["Website Development", "SEO", "Local SEO"] },
-  { index: 2, text: "A fresh UI design with strong website development, improved online reach, lead capture setup, and user activity insights was successfully developed by the PCS team. Every change request was handled patiently while turning our ideas into exactly what we expected. The late-night support before launch was truly appreciated.", name: "Mr.Clement Selvam", role: "Founder", badge: ["Website Development", "SEO"] },
-  { index: 3, text: "As a growing forest-based natural products brand, we partnered with PCS to expand our store presence and online sales. PCS team developed a complete e-commerce platform with Razorpay setup, order management, inventory tracking, centralized dashboard, WhatsApp integration for smooth business operations.", name: "Mr.Karupasamy", role: "Director", badge: ["E-Commerce", "SEO", "Local SEO"] },
-  { index: 4, text: "Competing in the global market we required a website that matched international standards. With strategic content, SEO optimization, analytics integration, and performance enhancements, our digital presence was significantly strengthened. We appreciate the PCS team for their expertise, flexibility, consistent support throughout the process.", name: "Mr.Gunasekaran", role: "Founder", badge: ["SEO", "Content Marketing", "Paid Ads"] },
+  { index: 0, text: "PCS rebuilt our online presence with a modern, responsive website, improving SEO, keyword optimisation, Google visibility, and visitor tracking. Their team implemented heatmaps, performance monitoring, and email integrations, giving us better engagement insights and digital visibility. Their technical expertise and professionalism made the experience smooth and worthwhile.", name: "Mr.Ashwin", role: "Founder", badge: ["Website Development", "SEO"] },
+  { index: 1, text: "We needed more than just a website — we wanted a digital presence that truly reflected our consultancy and the way we work. PCS took the time to understand our requirements and guided us through every stage with patience and clarity. They delivered a responsive, brand-aligned website with clean structure and smooth navigation. Every suggestion was heard and acted upon. The entire process felt collaborative, and the final result feels exactly like us.", name: "Mr.Sabarinath", role: "Founder", badge: ["Website Development", "SEO", "Local SEO"] },
+  { index: 2, text: "For an HR-focused business, having a credible and professional online presence is essential. PCS built us a fully responsive website with well-structured content, clear service presentation, and a layout that immediately builds visitor trust. Their communication throughout the project was excellent — always responsive, open to feedback, and consistent with timelines. We're genuinely happy with how our digital identity has come together and appreciate the effort behind every detail.", name: "Mr.Clement Selvam", role: "Founder", badge: ["Website Development", "SEO"] },
+  { index: 3, text: "Taking our brand online felt overwhelming — we weren't sure where to begin or how to handle the technical side of things. PCS guided us patiently through everything, from branding and website setup to SEO integration and payment gateway configuration. What stood out was how genuinely invested they were in understanding our vision and making it real. We now have a store that truly feels like our brand, and the confidence to grow it further.", name: "Mr.Karupasamy", role: "Director", badge: ["E-Commerce", "SEO", "Local SEO"] },
+  { index: 4, text: "Earlier, our digital presence lacked the structure and SEO foundation needed to reach the right audience. PCS approached the project strategically — focusing on product positioning, keyword optimisation, user experience, and online visibility through results-driven execution. Every change was practical and designed for long-term impact. Their clarity, professionalism, and focused execution made the engagement worthwhile.", name: "Mr.Gunasekaran", role: "Founder", badge: ["SEO", "Content Marketing", "Paid Ads"] },
 ];
 
 function getTestimonialPos(cardIndex, activeIndex, total, isMobile) {
@@ -1417,7 +1348,7 @@ function TestimonialCard({ data, pos, onClick, isMobile, isTablet, isActive }) {
         display: "flex",
         flexDirection: "column",
         boxSizing: "border-box",
-        top: 0,                  /* ← margin-top bug fix: top:0 + alignItems:flex-start on parent */
+        top: 0,
         ...posStyles[pos],
       }}
     >
@@ -1426,12 +1357,14 @@ function TestimonialCard({ data, pos, onClick, isMobile, isTablet, isActive }) {
       <div style={{ height: 1, background: "#f0f2f7", marginBottom: isMobile ? 10 : 16 }} />
       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
         <div style={{ fontSize: isMobile ? 13 : 15, fontWeight: 700, color: "#0d1f3c" }}>{data.name}</div>
-        <div style={{ fontSize: 11, color: "#6b7a94", lineHeight: 1.4, fontWeight: 400 }}>{data.role}</div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 4 }}>
-          {data.badge.map((b) => (
-            <span key={b} style={{ display: "inline-block", fontSize: 9.5, fontWeight: 600, letterSpacing: "0.05em", padding: "2px 7px", borderRadius: 20, background: "rgba(244,121,32,0.1)", color: "#f47920", textTransform: "uppercase" }}>{b}</span>
-          ))}
-        </div>
+        {data.role ? <div style={{ fontSize: 11, color: "#6b7a94", lineHeight: 1.4 }}>{data.role}</div> : null}
+        {data.badge && data.badge.length > 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 4 }}>
+            {data.badge.map((b) => (
+              <span key={b} style={{ display: "inline-block", fontSize: 9.5, fontWeight: 600, letterSpacing: "0.05em", padding: "2px 7px", borderRadius: 20, background: "rgba(244,121,32,0.1)", color: "#f47920", textTransform: "uppercase" }}>{b}</span>
+            ))}
+          </div>
+        )}
         <div style={{ display: "flex", gap: 3, marginTop: 6 }}>
           {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
         </div>
@@ -1451,13 +1384,13 @@ function TestimonialSlider() {
   const isMobile = width < 640;
   const isTablet = width >= 640 && width < 1024;
 
-  /* ── Dynamic stage height: measure the active card after render ── */
+  /* Dynamic stage height: measure the active card after render */
   useEffect(() => {
     if (!stageRef.current) return;
     const activeCard = stageRef.current.querySelector("[data-active='true']");
     if (activeCard) {
       const h = activeCard.getBoundingClientRect().height;
-      if (h > 0) setStageHeight(h + 8);  /* +8 tiny breathing room */
+      if (h > 0) setStageHeight(h + 8);
     }
   }, [current, width]);
 
@@ -1469,13 +1402,12 @@ function TestimonialSlider() {
 
   const goTo = (idx) => { setCurrent(idx); startAuto(); };
 
-  /* ── Touch swipe handlers ── */
   const onTouchStart = (e) => { touchX.current = e.touches[0].clientX; };
   const onTouchEnd = (e) => {
     if (touchX.current === null) return;
     const dx = e.changedTouches[0].clientX - touchX.current;
     touchX.current = null;
-    if (Math.abs(dx) < 40) return;          /* ignore tiny taps */
+    if (Math.abs(dx) < 40) return;
     if (dx < 0) goTo((current + 1) % total);
     else goTo((current - 1 + total) % total);
   };
@@ -1489,8 +1421,8 @@ function TestimonialSlider() {
         What Our Clients{" "}
         <span style={{ color: "#f47920", fontStyle: "italic", fontWeight: 700 }}>Say About PCS</span>
       </h2>
+      <p style={{ textAlign: "center", color: "#6b7a94", margin: "-32px 0 40px" }}>Voices of Trust &amp; Success</p>
 
-      {/* Stage — alignItems:flex-start so cards grow downward, no margin-top */}
       <div
         ref={stageRef}
         onTouchStart={onTouchStart}
@@ -1499,7 +1431,7 @@ function TestimonialSlider() {
           position: "relative",
           height: stageHeight,
           display: "flex",
-          alignItems: "flex-start",   /* ← key fix: cards anchor at top, no phantom margin */
+          alignItems: "flex-start",
           justifyContent: "center",
           perspective: 1200,
           marginBottom: 28,
@@ -1528,6 +1460,7 @@ function TestimonialSlider() {
           <button
             key={i}
             onClick={() => goTo(i)}
+            aria-label={`Show testimonial ${i + 1}`}
             style={{
               width: i === current ? 22 : 9,
               height: 9,
@@ -1544,7 +1477,6 @@ function TestimonialSlider() {
         ))}
       </div>
 
-      {/* Mobile swipe hint */}
       {isMobile && (
         <p style={{ textAlign: "center", fontSize: 11, color: "#b0b8c9", marginTop: 14, letterSpacing: "0.03em" }}>
           ← swipe to explore →
@@ -1559,12 +1491,12 @@ function TestimonialSlider() {
 // ════════════════════════════════════════════
 
 const faqData = [
-  { q: "What services does Priyam Consultancy Services (PCS) provide?", a: " Priyam Consultancy Services (PCS) provides digital marketing, website development, HR services, payroll management, business registration, statutory compliance, Virtual CFO services, accounting, branding, ecommerce solutions, and business consulting services designed to support operational efficiency and long-term business growth." },
-  { q: "What types of digital marketing services do you provide?", a: " Our digital marketing services include SEO, performance marketing, social media marketing, content marketing, ecommerce marketing, branding, Google Ads, Meta Ads, local SEO, marketplace marketing, and strategic digital campaigns focused on improving visibility, lead generation, customer engagement, and business growth." },
-  { q: "What is company registration and what types do you offer?", a: "Company registration is the legal process of establishing a business entity under government regulations. We support registrations including Sole Proprietorship, Partnership Firm, LLP, One Person Company (OPC), Private Limited Company, and other business structures based on operational and compliance requirements." },
-  { q: "How are your HR services different from other agencies?", a: " Our HR services combine recruitment expertise, payroll management, compliance support, workforce planning, and scalable hiring solutions under one structured system. We focus on operational efficiency, faster closures, compliance accuracy, and long-term workforce support tailored to each business requirement and industry need." },
-  { q: "What is a Virtual CFO and how can it help my business?", a: "A Virtual CFO provides strategic financial guidance including budgeting, cash flow management, financial planning, reporting, compliance monitoring, and profitability analysis. These services help businesses improve financial decision-making, operational efficiency, investor readiness, and sustainable growth without hiring a full-time CFO." },
-  { q: "What website development services do you provide?", a: " We provide website development services including corporate websites, ecommerce platforms, Shopify development, WordPress websites, custom web applications, landing pages, booking systems, and SEO-friendly business websites designed for performance, scalability, user experience, and long-term digital growth." },
+  { q: "What are the services offered by Priyam Consultancy Services (PCS)?", a: "The services offered by Priyam Consultancy Services (PCS) include integrated business solutions that range from business start-up and compliance to website development, marketplace and eCommerce marketing, digital marketing, digital transformation, finance, and HR solutions." },
+  { q: "Why would I hire PCS for my website development services?", a: "At Priyam Consultancy Services (PCS), we develop high-quality, mobile-responsive websites that enhance your online presence. From website design and custom development to optimization, our website development services help improve your online visibility and facilitate business growth." },
+  { q: "What kind of website development services do you offer?", a: "We provide corporate website development services, business website development, eCommerce website development, custom web development, and website redesign services." },
+  { q: "What digital marketing services does PCS offer?", a: "PCS is a digital marketing company that provides services such as SEO, PPC marketing, social media marketing, content marketing, graphic design, and performance analytics. We aim to improve brand visibility and generate leads through strategic marketing." },
+  { q: "What is Marketplace & eCommerce Marketing?", a: "Marketplace and eCommerce marketing entails product listing optimization, performance marketing strategies, promotional campaigns, and marketplace advertisements aimed at increasing product visibility, attracting potential buyers, and increasing online sales." },
+  { q: "Is my website SEO-friendly?", a: "Yes, our website development follows SEO-friendly guidelines, which include mobile responsiveness, optimized URLs, optimized page elements, easy navigation, and website performance optimization." },
 ];
 
 // ════════════════════════════════════════════
@@ -1602,12 +1534,21 @@ function Home() {
   return (
     <Layout>
 
-      {/* ✅ Meta Keywords & JSON-LD Schemas */}
+      {/* Meta, OG, Twitter & JSON-LD Schemas */}
       <Head>
-        <title> Priyam Consultancy Services | Digital Marketing,HR & Web Dev</title>
-        <meta name="description" content="We are the No.1 website development and digital marketing agency in India, offering SEO, social media marketing, & HR solutions to help businesses grow faster." />
-        <link rel="canonical" href="https://www.priyamconsultancy.com/" />
-        <meta name="keywords" content="Digital Marketing, Digital Marketing Agency, Digital Marketing Services, Digital Transformation, Digital Transformation Consulting, Digital Transformation Company, HR Services, HR Slutions, HR Consultant, HR Consultancy Services, HR Service Provider, Business Registration, HRMS Solutions, Corporate Compliance, CFO Services" />
+        <title>{SEO_TITLE}</title>
+        <meta name="description" content={SEO_DESC} />
+        <link rel="canonical" href={PAGE_URL} />
+        <meta name="robots" content="index, follow" />
+        <meta name="keywords" content="website development company in coimbatore, Digital Marketing, Digital Marketing Agency, website development company, Digital Marketing Services, Digital Transformation, Digital Transformation Consulting, Website Development Services in Coimbatore, Digital Transformation Company, HR Services, HR Slutions, HR Consultant, HR Consultancy Services, HR Service Provider, Business Registration" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={SEO_TITLE} />
+        <meta property="og:description" content={SEO_DESC} />
+        <meta property="og:url" content={PAGE_URL} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={SEO_TITLE} />
+        <meta name="twitter:description" content={SEO_DESC} />
 
         {/* 1. WebSite Schema */}
         <script type="application/ld+json">{`
@@ -1683,7 +1624,7 @@ function Home() {
               "url": "https://www.priyamconsultancy.com/",
               "priceCurrency": "USD",
               "price": "00.00",
-              "priceValidUntil": "2026-12-31",
+              "priceValidUntil": "2027-12-31",
               "itemCondition": "https://schema.org/UsedCondition",
               "availability": "https://schema.org/InStock",
               "seller": {
@@ -1751,73 +1692,25 @@ function Home() {
           }
         `}</script>
 
-        {/* 6. FAQPage Schema */}
-        <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What services does Priyam Consultancy Services (PCS) provide?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Priyam Consultancy Services (PCS) provides digital marketing, website development, HR services, payroll management, business registration, statutory compliance, Virtual CFO services, accounting, branding, ecommerce solutions, and business consulting services designed to support operational efficiency and long-term business growth."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What types of digital marketing services do you provide?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Our digital marketing services include SEO, performance marketing, social media marketing, content marketing, ecommerce marketing, branding, Google Ads, Meta Ads, local SEO, marketplace marketing, and strategic digital campaigns focused on improving visibility, lead generation, customer engagement, and business growth."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is company registration and what types do you offer?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Company registration is the legal process of establishing a business entity under government regulations. We support registrations including Sole Proprietorship, Partnership Firm, LLP, One Person Company (OPC), Private Limited Company, and other business structures based on operational and compliance requirements."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How are your HR services different from other agencies?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Our HR services combine recruitment expertise, payroll management, compliance support, workforce planning, and scalable hiring solutions under one structured system. We focus on operational efficiency, faster closures, compliance accuracy, and long-term workforce support tailored to each business requirement and industry need."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is a Virtual CFO and how can it help my business?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "A Virtual CFO provides strategic financial guidance including budgeting, cash flow management, financial planning, reporting, compliance monitoring, and profitability analysis. These services help businesses improve financial decision-making, operational efficiency, investor readiness, and sustainable growth without hiring a full-time CFO."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How Long To See Results Through Digital Marketing?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "We provide website development services including corporate websites, ecommerce platforms, Shopify development, WordPress websites, custom web applications, landing pages, booking systems, and SEO-friendly business websites designed for performance, scalability, user experience, and long-term digital growth."
-                }
-              }
-            ]
-          }
-        `}</script>
+        {/* 6. FAQPage Schema (auto-synced with faqData) */}
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqData.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
+        })}</script>
       </Head>
-   <style>{`
+      <style>{`
       main {
-background: #fff;
-}
-
+        background: #fff;
+      }
       `}</style>
       {/* 1. Banner */}
       <PCSBanner />
-      <ClientLogosMarquee/>
+      <ClientLogosMarquee />
       {/* 2. Partners Logo Scroll */}
       {/* <Partners /> */}
       {/* 3. Who We Are */}
@@ -1898,7 +1791,7 @@ background: #fff;
           </div>
         </div>
       </section>
-      {/* 11. CTA — keep your existing CTASection import if you have CTA.jsx separately */}
+      {/* 11. CTA */}
       <CTASection />
     </Layout>
   );
