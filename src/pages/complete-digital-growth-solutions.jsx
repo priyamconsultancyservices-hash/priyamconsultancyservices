@@ -1250,7 +1250,7 @@ const OFFER_IMAGES = [
     { src: "/img/landing-page/package/four-offer-1.webp", alt: "Owner opening a new business with laptop and visiting cards", tags: ["Logo & brand", "Website", "Google profile"] },
     { src: "/img/landing-page/package/four-offer-2.webp", alt: "Customer enquiring on phone about a business", tags: ["Google & Meta Ads", "Lead Generation", "Monthly Reports"] },
     { src: "/img/landing-page/package/four-offer-3.webp", alt: "Seller packing products for online orders", tags: ["Amazon", "Flipkart", "Meesho"] },
-    { src: "/img/landing-page/package/four-offer-4.webp", alt: "Designer refreshing a brand with colour swatches", tags: ["New logo", "Colours & fonts", "Social profiles"] },
+    { src: "/img/landing-page/package/four-offers-4.webp", alt: "Designer refreshing a brand with colour swatches", tags: ["New logo", "Colours & fonts", "Social profiles"] },
 ];
 
 function OfferImage({ index }) {
@@ -1311,18 +1311,37 @@ function PortfolioPhoto({ p, i }) {
 
 function PortfolioCarousel() {
     const [cur, setCur] = useState(0);
-    const [idx, setIdx] = useState(0);     // slide position inside the repeated track
+    const [slides, setSlides] = useState(null); // indexes of images that really exist
+    const [idx, setIdx] = useState(0);
     const [anim, setAnim] = useState(false);
-    const [drag, setDrag] = useState(0);   // live finger / mouse offset in px
-    const [step, setStep] = useState(0);   // width of one slide + gap
+    const [drag, setDrag] = useState(0);
+    const [step, setStep] = useState(0);
     const trkRef = useRef(null);
     const pausedRef = useRef(false);
     const startX = useRef(null);
     const dragRef = useRef(0);
-    const count = PORTFOLIO[cur].c.length;
+
+    // check which images exist for the selected package
+    useEffect(() => {
+        let alive = true;
+        setSlides(null);
+        Promise.all(
+            PORTFOLIO[cur].c.map((_, i) => new Promise((res) => {
+                const im = new Image();
+                im.onload = () => res(i);
+                im.onerror = () => res(-1);
+                im.src = `${IMG_BASE}${PORTFOLIO[cur].slug}-${i + 1}.webp`;
+            }))
+        ).then((r) => { if (alive) setSlides(r.filter((x) => x >= 0)); });
+        return () => { alive = false; };
+    }, [cur]);
+
+    const list = slides || [];
+    const count = list.length;
 
     // measure one slide step, start on the 2nd set
     useEffect(() => {
+        if (!count) return;
         const measure = () => {
             const t = trkRef.current;
             if (t && t.children.length > 1) setStep(t.children[1].offsetLeft - t.children[0].offsetLeft);
@@ -1336,15 +1355,16 @@ function PortfolioCarousel() {
 
     // auto slide
     useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!count || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const t = setInterval(() => {
             if (!pausedRef.current) { setAnim(true); setIdx((i) => i + 1); }
         }, SLIDE_MS);
         return () => clearInterval(t);
-    }, [cur]);
+    }, [cur, count]);
 
-    // infinite loop: when we drift out of the 2nd set, silently jump back by one set
+    // infinite loop
     useEffect(() => {
+        if (!count) return;
         if (idx >= count && idx < 2 * count) return;
         const t = setTimeout(() => {
             setAnim(false);
@@ -1389,7 +1409,7 @@ function PortfolioCarousel() {
                 <div className="pf-vp" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
                     <div className="pf-trk" ref={trkRef} key={cur}
                         style={{ transform: `translateX(${-idx * step + drag}px)`, transition: anim && !drag ? "transform .5s ease" : "none" }}>
-                        {Array.from({ length: SETS }).map((_, set) => PORTFOLIO[cur].c.map((_c, i) => {
+                        {Array.from({ length: SETS }).map((_, set) => list.map((i) => {
                             const h = (PORTFOLIO[cur].hue + i * 37) % 360;
                             return (
                                 <div className="pi" key={set + "-" + i} aria-hidden={set === 1 ? undefined : "true"}
@@ -1400,10 +1420,12 @@ function PortfolioCarousel() {
                         }))}
                     </div>
                 </div>
-                <div className="pf-nav">
-                    <button type="button" aria-label="Previous" onClick={() => go(-1)}>←</button>
-                    <button type="button" aria-label="Next" onClick={() => go(1)}>→</button>
-                </div>
+                {count > 1 && (
+                    <div className="pf-nav">
+                        <button type="button" aria-label="Previous" onClick={() => go(-1)}>←</button>
+                        <button type="button" aria-label="Next" onClick={() => go(1)}>→</button>
+                    </div>
+                )}
             </div>
         </div>
     );
