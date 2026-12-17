@@ -38,10 +38,10 @@ const MARQUEE = [
 
 // ── Hero points (shown as a 2 x 2 grid) ──
 const HERO_POINTS = [
+    "Digital Marketing: SEO, Google Ads and Meta Ads",
     "Website & E-commerce Development",
-    "SEO & Digital Marketing",
-    "Google, Meta & Amazon Ads",
     "Marketplace Setup, Product Listing & Optimisation",
+    "Branding & Social Media Marketing",
 ];
 
 // ── Clients [image, name] ──
@@ -110,29 +110,45 @@ const TESTIMONIALS = [
 // ── FAQ [question, answer] (also used for FAQ schema) ──
 const FAQS = [
     [
-        "What digital marketing and business growth services does Priyam Consultancy Services offer?",
-        "Priyam Consultancy Services (PCS) offers website development, SEO, AEO, GEO, Google Ads, Meta Ads, social media marketing, e-commerce development, marketplace support, branding and business process automation. We provide solutions for startups, small businesses and established enterprises."
+        "Which is the best digital marketing company in Coimbatore?",
+        "The right agency depends on your goals, budget and industry. PCS focuses on measurable results: SEO, Google Ads, Meta Ads, websites and marketplace growth, with regular performance reports. Our free audit shows where your business stands and what we’d recommend."
+    ],
+    [
+        "What digital marketing and business growth services does PCS offer?",
+        "Priyam Consultancy Services (PCS) offers website development, SEO, AEO, GEO, Google Ads, Meta Ads, social media marketing, e-commerce development, marketplace support, branding and business process automation for startups, small businesses and established enterprises."
     ],
     [
         "Which growth package is right for my business?",
-        "We offer four solutions based on your business requirements: Business Launch Kit for startups establishing their online presence; Lead Generation System for businesses looking to attract customers and generate enquiries; Sell Online Launch for product sellers looking to establish or expand online sales; and Brand Upgrade for businesses refreshing their brand identity and digital presence. If you're unsure, our team can help identify the right starting point through a free digital growth audit."
+        "We offer four solutions: Business Launch Kit for startups establishing their online presence; Lead Generation System for businesses looking to attract customers and generate enquiries; Sell Online Launch for product sellers looking to establish or expand online sales; and Brand Upgrade for businesses refreshing their brand identity. If you’re unsure, a free digital marketing audit will help identify the right starting point."
     ],
     [
-        "Can PCS help if my business doesn't have a website yet?",
-        "Absolutely. Our Business Launch Kit helps businesses establish their online presence with branding, custom website development, mobile-friendly design and local SEO. We can also help you move towards lead generation through our digital marketing services."
+        "Can PCS help if my business doesn’t have a website yet?",
+        "Absolutely. Our Business Launch Kit helps businesses establish their online presence with branding, custom website development, mobile-friendly design and local SEO. We can then move you towards lead generation through our digital marketing services."
     ],
     [
-        "How can PCS help my business generate more leads?",
-        "We combine Google Ads, Meta Ads, SEO, local SEO and conversion-focused digital marketing strategies to attract relevant audiences and generate business enquiries. We also monitor campaign performance and provide regular reports to evaluate results and identify optimisation opportunities."
+        "How can Google Ads help my business generate leads?",
+        "Google Ads shows your business to people who are actively searching for what you offer. With the right targeting, landing pages and tracking, those clicks turn into calls, WhatsApp chats and enquiry forms."
+    ],
+    [
+        "Does PCS provide Google Ads and Meta Ads management?",
+        "Yes. We handle campaign setup, targeting, creatives, tracking and optimisation, with regular performance reports to evaluate results and find opportunities to improve."
+    ],
+    [
+        "How long does SEO take to show results?",
+        "SEO is gradual. Many businesses see early movement in about 3 to 6 months, depending on competition, website condition and the work involved. Ads can bring faster results while SEO builds."
     ],
     [
         "Do you provide e-commerce website development and marketplace selling support?",
-        "Yes. Our Sell Online Launch solution includes e-commerce website development, marketplace onboarding, product listing, product page optimisation and Amazon Ads setup and monitoring. We can support sellers looking to expand through platforms such as Amazon, Flipkart and Meesho."
+        "Yes. Our Sell Online Launch solution includes e-commerce website development, marketplace onboarding, product listing, product page optimisation and Amazon Ads setup and monitoring. We support sellers expanding through platforms such as Amazon, Flipkart and Meesho."
     ],
     [
-        "How much do PCS digital marketing and website development packages cost, and how do I get started?",
-        "Our Business Launch Kit starts at ₹9,999. Lead Generation System, Sell Online Launch and Brand Upgrade are customised based on your business requirements and scope of work. Start by requesting a free digital growth audit. Our team will understand your requirements, recommend a suitable solution and share the relevant proposal and pricing."
-    ]
+        "How much does digital marketing cost in Coimbatore, and how do I get started?",
+        "Costs depend on your goals, competition and channels. Our Business Launch Kit starts at ₹9,999. The Lead Generation System, Sell Online Launch and Brand Upgrade are customised to your scope of work, and ad spend is paid separately to the advertising platforms. Start with a free audit and our team will recommend a suitable solution and share the relevant proposal and pricing."
+    ],
+    [
+        "How can I get a free digital marketing audit?",
+        "Fill in the short form or message us on WhatsApp. We’ll review your website, SEO, Google Business Profile and ads, then share actionable recommendations."
+    ],
 ];
 
 // ── Schema (JSON-LD) ──
@@ -1155,7 +1171,7 @@ const PageStyles = () => (
  .pcs-growth .tm-who b{display:block;color:#004168;font-size:16px}
  .pcs-growth .tm-who span{display:block;color:#5b7385;font-size:13px}
  .pcs-growth .tm-logo{flex:none;height:32px;max-width:90px;object-fit:contain;display:block}
- .package-para {text-align: center; font-size: 16px; line-height: 1.6; margin: 24px 70px 50px; color: #fff;}
+ .package-para {text-align: center; font-size: 16px; line-height: 1.6; margin: 24px 70px 30px; color: #fff;}
  @media(max-width:700px){
  .package-para{margin:16px 0 32px}
  }
@@ -1225,6 +1241,60 @@ const PageStyles = () => (
  .pcs-growth .pg-hero .dots{gap:10px 10px}
  .pcs-growth .pg-hero .dots span{font-size:13px}
  }
+ /* ── Christmas offer bar ── */
+ .pcs-growth .xo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;padding:20px 16px;background:linear-gradient(90deg,#b42a2e,#c63b36 50%,#a9333b);color:#fff;font-size:18px;line-height:1.4;text-align:center}
+ .pcs-growth .xo b{font-weight:700}
+ .pcs-growth .xo a.xo-link{color:#ffd54a;font-weight:700;text-decoration:none;border-bottom:2px dashed #ffd54a}
+ .pcs-growth .xo a.xo-link:hover{color:#fff;border-bottom-color:#fff}
+ @media(max-width:600px){
+ .pcs-growth .xo{font-size:13px;gap:6px 12px;padding:10px 12px}
+ .pcs-growth .xo-snow{display:none}
+ }
+ /* ── Christmas pill with Santa ── */
+ .pcs-growth .xs{position:relative;max-width:890px;margin:0 auto 65px;padding:0 0 0 24px}
+ .pcs-growth .xs>span{display:flex;align-items:center;justify-content:center;min-height:62px;padding:12px 28px 12px 76px;background:#e00006;border:2px solid #d9d9d9;border-radius:99px;color:#fff;font-size:16px;font-weight:600;line-height:1.4;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+ .pcs-growth .xs .xs-santa{position:absolute;left:0;top:50%;width:90px;height:100px;object-fit:contain;transform:translateY(-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+ @media(max-width:600px){
+ .pcs-growth .xs{margin-bottom:28px;padding-left:14px}
+ .pcs-growth .xs>span{font-size:13px;padding:10px 16px 10px 56px;min-height:56px}
+ .pcs-growth .xs .xs-santa{width:64px;height:72px}
+ }
+ /* ── Santa on active package tab ── */
+ .pcs-growth section#offers .ox3-t button{position:relative}
+ .pcs-growth .ox3-t .tab-santa{position:absolute;top:-26px;right:-14px;width:52px;height:56px;object-fit:contain;transform:rotate(10deg);pointer-events:none;z-index:2}
+ @media(max-width:600px){
+ .pcs-growth .ox3-t .tab-santa{top:-18px;right:-8px;width:36px;height:40px}
+ }
+ /* ── Verified badge at end of testimonial card ── */
+ .pcs-growth .tm-who .tm-badge{flex:none;width:30px;height:30px;margin-left:auto;object-fit:contain;display:block}
+ /* ── Christmas snow ── */
+ .pcs-growth .xo{position:relative;overflow:hidden}
+ .pcs-growth .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+ .pcs-growth .snow i{position:absolute;top:0;width:0;height:100%;font-style:normal;animation:snowfall linear infinite}
+ .pcs-growth .snow b{position:absolute;top:-20px;font-weight:400;line-height:1;color:#fff}
+ @keyframes snowfall{from{transform:translate(0,0)}50%{transform:translate(18px,calc(50% + 10px))}to{transform:translate(0,calc(100% + 20px))}}
+ @media(prefers-reduced-motion:reduce){
+ .pcs-growth .snow{display:none}
+ }
+ /* ── Christmas: tablet + mobile ── */
+ @media(max-width:600px){
+ .pcs-growth .xo{gap:4px 10px;padding:8px 12px;font-size:12.5px}
+ .pcs-growth .xo>span[aria-hidden="true"]{display:none}
+ .pcs-growth .snow i:nth-child(even){display:none}
+ .pcs-growth .snow b{zoom:.75}
+ .pcs-growth .xs{margin:0 auto 26px;padding-left:12px}
+ .pcs-growth .xs>span{padding:10px 14px 10px 56px;border-radius:22px;font-size:12.5px}
+ .pcs-growth .ox3-t{gap:16px 12px}
+ }
+ /* ── New content styles ── */
+ .pcs-growth .ox3-p .ox-for{margin:6px 0;color:#b85a12;font-weight:600}
+ .pcs-growth .ox-pr s{color:#8aa3b4;font-weight:500;margin-right:4px}
+ .pcs-growth .pk-help{margin-top:28px;text-align:center;color:#fff}
+ .pcs-growth .pk-help p{margin:0 0 16px}
+ .pcs-growth .au-h{font-size:19px;font-weight:700;margin:24px 0 0;color:#fff}
+ .pcs-growth .au-h+ul{margin-top:8px}
+ /* ── round snow balls ── */
+ .pcs-growth .snow b.dot{display:block;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8)}
 `}</style>
 );
 
@@ -1232,17 +1302,25 @@ const PageStyles = () => (
 // [icon, title, description, points, price, button]
 const OFFERS = [
     ["🚀", "Business Launch Kit", "Website and branding essentials to establish your business online.",
-        ["Logo, business card design & brochure", "Custom website development", "Mobile-friendly, SEO-ready website", "Local SEO & Google Business Profile setup"],
-        "₹9,999 onwards", "Launch My Business"],
+        ["Logo, business card design & brochure", "Custom website development (Upto 7 Pages)", "Mobile-friendly, SEO-ready website", "Local SEO & Google Business Profile setup"],
+        "₹15,000 onwards", "Launch My Business"],
     ["🎯", "Lead Generation System", "Performance-focused digital marketing to attract potential customers and generate qualified enquiries.",
         ["Google & Meta Ads management", "SEO, AEO & GEO optimisation", "Local SEO & Google Business Profile optimisation", "Campaign tracking & monthly performance reports"],
-        "Custom monthly plan", "Get My Lead Generation Plan"],
+        "Starts from ₹5,000", "Get My Lead Generation Plan"],
     ["🛒", "Sell Online Launch", "End-to-end e-commerce solutions to help product sellers establish and grow their online sales.",
         ["E-commerce website development", "Marketplace onboarding & product listing", "Product page optimisation & advertising setup", "Amazon Ads setup and monitoring", "Marketplace management support"],
-        "Quote after audit", "Start Selling Online"],
+        "Starts from ₹15,000 onwards", "Start Selling Online"],
     ["✎", "Brand Upgrade", "Refresh your brand identity and create a professional digital presence that builds customer confidence.",
         ["Logo refinement & graphic design", "Brand colours, typography & brand guidelines", "Website redesign & modernisation", "Landing page design", "Social media profile & creative design"],
         "Custom Quote After Audit", "Upgrade My Brand"],
+];
+
+// "Best for" line for each package (same order as OFFERS)
+const BEST_FOR = [
+    "For startups and businesses building their online presence.",
+    "For businesses looking to attract customers and generate enquiries.",
+    "For product sellers, retailers and D2C brands.",
+    "For established businesses looking to refresh their brand identity.",
 ];
 
 // Four Offers images (path inga maathalam)
@@ -1265,22 +1343,27 @@ function OfferImage({ index }) {
 }
 
 function FourOffers() {
-    const [active, setActive] = useState(0);
+    const [active, setActive] = useState(1);
     const [, title, desc, points, price, button] = OFFERS[active];
     return (
         <div className="op">
             <div className="ox3 ox4">
                 <div className="ox3-t" role="tablist">
                     {OFFERS.map((o, i) => (
-                        <button key={o[1]} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}>{o[1]}</button>
+                        <button key={o[1]} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}>{o[1]}{i === active && Date.now() <= OFFER_END.getTime() && <img className="tab-santa" src={SANTA_IMG} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} />}</button>
                     ))}
                 </div>
                 <div className="ox3-p" role="tabpanel">
                     <div>
                         <h3>{title}</h3>
+                        <p className="ox-for">{BEST_FOR[active]}</p>
                         <p>{desc}</p>
                         <ul>{points.map((p) => <li key={p}>{p}</li>)}</ul>
-                        <div className="ox-pr">{price}</div>
+                        <div className="ox-pr">
+                            {active === 0 && Date.now() <= OFFER_END.getTime()
+                                ? <>Price: <s>₹15,000</s> ₹7,500 onwards</>
+                                : <>Price: {price}</>}
+                        </div>
                         <a className="ox-btn" href="#audit">{button}</a>
                     </div>
                     <OfferImage key={active} index={active} />
@@ -1433,10 +1516,10 @@ function PortfolioCarousel() {
 
 // ── How it works (steps scroll in a loop) ──
 const STEPS = [
-    ["Share Your Details", "Fill out our short enquiry form or connect with us on WhatsApp. Tell us about your business and requirements.", "/img/landing-page/package/icon/icon-step-1.webp"],
-    ["Get Your Free Growth Audit", "We review your website, SEO, advertising and Google Business Profile to identify opportunities for improvement.", "/img/landing-page/package/icon/icon-step-2.webp"],
-    ["Pick Your Growth Package", "Based on your business needs, choose the right solution: Business Launch Kit, Lead Generation System, Sell Online Launch or Brand Upgrade.", "/img/landing-page/package/icon/icon-step-3.webp"],
-    ["Launch and Grow", "We promote your business through websites, SEO, paid ads and marketplace marketing, with regular performance reports.", "/img/landing-page/package/icon/icon-step-4.webp"],
+    ["01. Share Your Details", "Fill out our short enquiry form or connect with us on WhatsApp. Tell us about your business and requirements.", "/img/landing-page/package/icon/icon-step-1.webp"],
+    ["02. Get Your Free Digital Marketing Audit", "We review your website, SEO, advertising and Google Business Profile to identify opportunities for improvement.", "/img/landing-page/package/icon/icon-step-2.webp"],
+    ["03. Pick Your Growth Package", "Based on your business needs, choose the right solution: Business Launch Kit, Lead Generation System, Sell Online Launch or Brand Upgrade.", "/img/landing-page/package/icon/icon-step-3.webp"],
+    ["04. Launch and Grow", "We promote your business through websites, SEO, paid ads and marketplace marketing, with regular performance reports.", "/img/landing-page/package/icon/icon-step-4.webp"],
 ];
 
 function HowSteps() {
@@ -1486,12 +1569,14 @@ function HowSteps() {
 }
 
 // ── Testimonials (auto-scrolling marquee) ──
+const VERIFIED_ICON = "/img/landing-page/package/icon/verified_badge_icon.svg";
+
 function TestimonialCard({ t }) {
     return (
         <figure className="tm-c">
             <div className="tm-st" aria-label="Star rating">★★★★★</div>
             <blockquote>{t.text}</blockquote>
-            <div className="tm-who"><img className="tm-logo" src={t.logo} alt={t.name + " company logo"} loading="lazy" decoding="async" /><div><b>{t.name}</b><span>{t.role}</span></div></div>
+            <div className="tm-who"><img className="tm-logo" src={t.logo} alt={t.name + " company logo"} loading="lazy" decoding="async" /><div><b>{t.name}</b><span>{t.role}</span></div><img className="tm-badge" src={VERIFIED_ICON} alt="Verified client" loading="lazy" decoding="async" /></div>
         </figure>
     );
 }
@@ -1505,6 +1590,56 @@ function Testimonials() {
                     {TESTIMONIALS.map((t) => <TestimonialCard key={t.name} t={t} />)}
                 </div>
             </div>
+        </div>
+    );
+}
+
+// ── Christmas snow ──
+function Snow({ count, slow = 1, dots = false }) {
+    const [show, setShow] = useState(false);
+    useEffect(() => { setShow(Date.now() <= new Date("2026-12-31T23:59:59+05:30").getTime()); }, []);
+    if (!show) return null;
+    return (
+        <div className="snow" aria-hidden="true">
+            {Array.from({ length: count }, (_, i) => (
+                <i key={i} style={{ left: `${(i * 37 + 3) % 100}%`, animationDuration: `${(5 + (i % 6)) * slow}s`, animationDelay: `-${((i * 1.3) % 11) * slow}s` }}>
+                    {dots && i % 4 < 2
+                        ? <b className="dot" style={{ width: `${5 + (i % 5) * 2}px`, height: `${5 + (i % 5) * 2}px`, opacity: 0.45 + (i % 3) * 0.2 }} />
+                        : <b style={{ fontSize: `${10 + (i % 4) * 4}px`, opacity: 0.45 + (i % 3) * 0.2 }}>❄</b>}
+                </i>
+            ))}
+        </div>
+    );
+}
+
+// ── Christmas offer bar (header-ku mela) ──
+const OFFER_END = new Date("2026-12-31T23:59:59+05:30");
+
+function OfferBar() {
+    const [show, setShow] = useState(true);
+    useEffect(() => { setShow(Date.now() <= OFFER_END.getTime()); }, []);
+    if (!show) return null;
+    return (
+        <div className="xo">
+            <Snow count={24} />
+            <span aria-hidden="true">🎄</span>
+            <span><b>CHRISTMAS OFFER: Business Launch Kit at 50% OFF!</b> Limited-time offer, ends 31st December.</span>
+            <a className="xo-link" href="#audit">Claim Your Offer →</a>
+            <span className="xo-snow" aria-hidden="true">❄️</span>
+        </div>
+    );
+}
+
+// ── Christmas pill with Santa (offers section) ──
+const SANTA_IMG = "/img/landing-page/package/santa.webp"; // unga Santa image path
+function SantaOffer() {
+    const [show, setShow] = useState(true);
+    useEffect(() => { setShow(Date.now() <= OFFER_END.getTime()); }, []);
+    if (!show) return null;
+    return (
+        <div className="xs">
+            <img className="xs-santa" src={SANTA_IMG} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+            <span>CHRISTMAS OFFER: Business Launch Kit at 50% OFF! Limited-time offer, ends 31st December.</span>
         </div>
     );
 }
@@ -1605,17 +1740,18 @@ export default function GrowthPackageLandingPage() {
             <PageStyles />
             <div className="pcs-growth" id="top">
             <svg width="0" height="0" style={{ position: "absolute" }}><symbol id="wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></symbol><symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></symbol></svg>
+            <OfferBar />
             <header className="hd"><div className="w"><a className="lg" href="#top"><img src={HEADER_LOGO} alt="Priyam Consultancy Services" /></a>
             <SiteMenu /></div></header>
             {/* 1 BANNER */}
             <section className="pg-hero"><div className="w hg">
                 <div>
                   <div className="eb">Priyam Consultancy Services</div>
-                  <h1>Your Business Deserves More Than Just an Online Presence. <em>It Deserves Growth.</em></h1>
-                  <p>Whether you're struggling with an underperforming website or still relying on word-of-mouth, PCS helps you build a strong digital presence, attract the right audience, generate quality enquiries and grow your business.</p>
+                  <h1>Digital Marketing Company in Coimbatore – <em>Grow Your Business with PCS</em></h1>
+                  <p>Grow your business with result-driven SEO, Google Ads, Meta Ads and social media marketing. Attract the right audience, generate quality enquiries and improve your online visibility, with websites, e-commerce and marketplace support when you need them.</p>
                   <div className="pg-row">
-                    <a className="btn" href="#audit">Get My Free Website Growth Audit <svg className="i"><use href="#ar" /></svg></a>
-                    <a className="btn g" href={WHATSAPP_URL}><svg className="i"><use href="#wa" /></svg>Chat on WhatsApp</a>
+                    <a className="btn" href="#audit">Get My Free Digital Marketing Audit <svg className="i"><use href="#ar" /></svg></a>
+                    <a className="btn g" href={WHATSAPP_URL}><svg className="i"><use href="#wa" /></svg>Talk to Our Experts</a>
                   </div>
                   <div className="dots">
                     {HERO_POINTS.map((p) => <span key={p}>{p}</span>)}
@@ -1647,7 +1783,7 @@ export default function GrowthPackageLandingPage() {
                   <div className="c" data-t="Mostly offline">Business growth depends heavily on your personal efforts</div>
                 </div>
                 <p className="bd">Whether online or offline, PCS helps build visibility, generate enquiries and grow your business.</p>
-                <a className="btn v" href="#audit">Fix This With a Free Growth Audit <svg className="i"><use href="#ar" /></svg></a>
+                <a className="btn v" href="#audit">Get My Free Digital Marketing Audit <svg className="i"><use href="#ar" /></svg></a>
               </div></section>
             {/* 4 SOLUTION */}
             <section className="is" id="solution-b"><div className="w"><div className="is-g">
@@ -1695,8 +1831,8 @@ export default function GrowthPackageLandingPage() {
                   <div>
                     <div className="ot">Our solution</div>
                     <h2 className="tt">From Zero to Online. <span>From Online to Leads.</span></h2>
-                    <p className="is-s">One team. One growth partner. Complete digital solutions, whether you're starting from scratch or ready to scale.</p>
-                    <h4>Pick your starting point:</h4>
+                    <p className="is-s">As a digital marketing company in Coimbatore, PCS gives you one team and one growth partner for building, promoting and growing your business, whether you’re starting from scratch or ready to scale.</p>
+                    <h4>Pick Your Starting Point</h4>
                     <div className="is-r">
                       <span className="is-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <circle cx="12" cy="12" r="9" />
@@ -1723,20 +1859,25 @@ export default function GrowthPackageLandingPage() {
                         </svg></span>
                       <span><b>Does the brand look old?</b> Refresh your brand identity and digital presence. <em>→ Brand Upgrade</em></span>
                     </div>
-                    <p className="is-n"><b>Not sure where to start? </b> Get a free digital growth audit. We'll help identify the right starting point for your business.</p>
+                    <p className="is-n"><b>Not sure where to start? </b> Get a free digital marketing audit. We'll help identify the right starting point for your business.</p>
                   </div>
                 </div></div></section>
             {/* 5 FOUR OFFERS */}
-            <section className="off" id="offers"><div className="w">
-            <div className="ot">Pick the right package</div>
+            <section className="off" id="offers"><Snow count={60} slow={2.5} dots /><div className="w">
+            <div className="ot">Pick your growth package</div>
             <h2>One Business. Four Ways to Grow.</h2>
             <p className="package-para">Choose the right solution for where your business is today. Whether you're launching, generating leads, selling online or refreshing your brand, PCS has a solution to help you move forward.</p>
+            <SantaOffer />
             <FourOffers />
+            <div className="pk-help">
+                <p><b>Not sure which package is right for you?</b> Get a free digital marketing audit. We'll help identify the right starting point for your business.</p>
+                <a className="ox-btn" href="#audit">Get My Free Digital Marketing Audit →</a>
+            </div>
             </div></section>
             {/* 6 CLIENTS */}
             <section className="lt cl" id="clients"><div className="w">
             <div className="ot">Our Clients</div>
-            <h2 className="tt">Trusted by Businesses. <span>Built on Relationships.</span></h2>
+            <h2 className="tt">Trusted by Businesses. <span>Built on Long-Term Partnerships.</span></h2>
             <p className="s">From startups to enterprises, we help businesses strengthen digital presence, improve operations and achieve goals.</p>
             <div className="cl-grid">
                 {CLIENTS.map(([src, name]) => <div className="cl-cell" key={src}><img src={src} alt={name} loading="lazy" decoding="async" /></div>)}
@@ -1770,7 +1911,7 @@ export default function GrowthPackageLandingPage() {
             <div className="ot">Frequently Asked Questions</div>
             <h2 className="tt">Got Questions? <span>We Have Answers</span></h2>
             <div className="fq2g">
-                {[FAQS.slice(0, 3), FAQS.slice(3)].map((col, c) => (
+                {[FAQS.slice(0, 5), FAQS.slice(5)].map((col, c) => (
                     <div key={c}>
                         {col.map(([q, a]) => <details name="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}
                     </div>
@@ -1779,9 +1920,10 @@ export default function GrowthPackageLandingPage() {
             {/* 11 CTA */}
             <section className="cw" id="audit"><div className="w"><div className="c4">
                 <div>
-                  <div className="ot">FREE DIGITAL GROWTH AUDIT</div>
+                  <div className="ot">FREE MARKETING AUDIT</div>
                   <h2>Discover What's Holding Your Business Back.</h2>
                   <p>Get a clear picture of your digital presence, identify missed growth opportunities and find out what it takes to attract more customers.</p>
+                  <h4 className="au-h">What You’ll Get in Your Free Audit</h4>
                   <ul>
                     <li>Website performance, SEO and mobile experience review</li>
                     <li>Google Business Profile visibility check</li>
@@ -1817,7 +1959,7 @@ export default function GrowthPackageLandingPage() {
                     <h5>Contact</h5>
                     <a href={WHATSAPP_URL}>WhatsApp: {PHONE}</a>
                     <a href={"mailto:" + EMAIL}>{EMAIL}</a>
-                    <a href="#audit">Free website growth audit</a>
+                    <a href="#audit">Free digital marketing audit</a>
                   </div>
                 </div>
                 <div className="bt">
