@@ -1361,8 +1361,8 @@ function FourOffers() {
                         <ul>{points.map((p) => <li key={p}>{p}</li>)}</ul>
                         <div className="ox-pr">
                             {active === 0 && Date.now() <= OFFER_END.getTime()
-                                ? <>Price: <s>₹15,000</s> ₹7,500 onwards</>
-                                : <>Price: {price}</>}
+                                ? <> <s>₹15,000</s> ₹7,500 onwards</>
+                                : <> {price}</>}
                         </div>
                         <a className="ox-btn" href="#audit">{button}</a>
                     </div>
