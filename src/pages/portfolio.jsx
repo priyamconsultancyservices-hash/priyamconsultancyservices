@@ -232,7 +232,11 @@ const PortfolioStyles = () => (
 .pf-broch b{display:block;margin-top:28px;font-size:16px;color:var(--ink)}
 .pf-broch small{color:var(--mut)}
 .pf-book{perspective:1400px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-.pf-book:focus-visible{outline:3px solid var(--pri);outline-offset:4px}
+.pf-arrows{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.pf-arrow{width:42px;height:42px;border:0;padding:0;border-radius:50%;background:var(--pri-soft);color:var(--pri-dark);box-shadow:0 4px 12px rgba(0,0,0,.12);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.pf-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pf-arrow:hover{background:var(--pri);color:#fff;transform:scale(1.08)}
+.pf-arrow:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .pf-page{position:absolute;inset:0}
 .pf-page .pf-ph{position:absolute;inset:0}
 .pf-turn{z-index:2;transform-origin:left center;backface-visibility:hidden;box-shadow:-10px 0 24px rgba(0,0,0,.28);animation-duration:.65s;animation-timing-function:ease-in-out;animation-fill-mode:forwards}
@@ -293,6 +297,8 @@ const PortfolioStyles = () => (
   .pf-stage{padding:34px 16px 26px;border-radius:20px}
   .pf-single{height:170px}
   .pf-lead{border-radius:18px}
+  .pf-arrow{width:38px;height:38px}
+  .pf-arrow svg{width:17px;height:17px}
   .pf-nav a{padding:8px 14px;font-size:13px}
   .pf-nav .pf-in{padding-top:10px;padding-bottom:10px}
 }
@@ -450,31 +456,13 @@ function BrochureCard({ p }) {
     const r = e.currentTarget.getBoundingClientRect();
     go(e.clientX - r.left < r.width * 0.25 ? "prev" : "next"); // left edge = previous
   };
-  const onKey = (e) => {
-    if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      go("next");
-    }
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      go("prev");
-    }
-  };
-
   // page that stays underneath / page that is turning
   const under = flip ? (flip.dir === "next" ? pages[flip.target] : pages[idx]) : pages[idx];
   const turning = flip ? (flip.dir === "next" ? pages[idx] : pages[flip.target]) : null;
 
   return (
     <div className="pf-broch pf-reveal">
-      <div
-        className="pf-book"
-        onClick={onBookClick}
-        onKeyDown={onKey}
-        role={total > 1 ? "button" : undefined}
-        tabIndex={total > 1 ? 0 : undefined}
-        aria-label={total > 1 ? `${p.title}: click to turn the page` : undefined}
-      >
+      <div className="pf-book" onClick={onBookClick}>
         <div className="pf-page">
           <Ph key={under} src={under} title={p.title} i={p.i} />
         </div>
@@ -484,7 +472,16 @@ function BrochureCard({ p }) {
           </div>
         )}
       </div>
-
+      {total > 1 && (
+        <div className="pf-arrows">
+          <button type="button" className="pf-arrow" aria-label="Previous page" onClick={() => go("prev")}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19" /></svg>
+          </button>
+          <button type="button" className="pf-arrow" aria-label="Next page" onClick={() => go("next")}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" /></svg>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
