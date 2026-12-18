@@ -15,6 +15,7 @@ const FOOTER_LOGO = "/img/footer-logo.png";               // dark footer
 
 // ── Contact ──
 const PHONE = "+91 96774 44048";
+const PHONE_LINK = "tel:" + PHONE.replace(/\s/g, "");
 const WHATSAPP_URL = "https://wa.me/919677444048";
 const EMAIL = "sales@priyamconsultancy.com";
 
@@ -275,23 +276,22 @@ const PageStyles = () => (
  .pcs-growth .pg-hero .btn.g,.pcs-growth .c4 .btn.g{color:#fff!important;border-color:rgba(255,255,255,.35)}
  .pcs-growth .fc4 .nv .btn.g{color:var(--navy)!important;border-color:#b9cfdd}
 
- /* ── Header ── */
+ /* ── Header: call + Get Started ── */
  .pcs-growth .hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#fff;border-bottom:1px solid var(--ln)}
- .pcs-growth .hd .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+ .pcs-growth .hd .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
  .pcs-growth .lg{display:flex;align-items:center;gap:12px;color:var(--navy);font-size:20px;font-weight:700;text-decoration:none}
  .pcs-growth .lg img{display:block;height:46px;width:auto;max-width:220px;object-fit:contain}
- .pcs-growth .hd nav{display:flex;gap:28px}
- .pcs-growth .hd nav a{color:#000;text-decoration:none;font-size:15px;font-weight:500}
- .pcs-growth .hd nav a:hover{color:var(--org)}
- .pcs-growth .hd .btn{padding:12px 20px;font-size:15px;box-shadow:none}
- .pcs-growth .burger{display:none;flex:none;width:44px;height:44px;background:none;border:0;color:#000;font-size:26px;cursor:pointer}
+ .pcs-growth .hd-cta{display:flex;align-items:center;gap:12px}
+ .pcs-growth .hd-call,.pcs-growth .hd-start{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:12px;font-size:16px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+ .pcs-growth .hd-call svg,.pcs-growth .hd-start svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .pcs-growth .hd-call{border:1.5px solid var(--navy);border-radius:99px;background:transparent;color:var(--navy)!important}
+ .pcs-growth .hd-call:hover{background:var(--navy);color:#fff!important}
+ .pcs-growth .hd-start{border:1.5px solid var(--org);background:var(--org);color:#fff!important;box-shadow:0 6px 16px rgba(237,131,55,.3)}
+ .pcs-growth .hd-start:hover{background:#d9741f;border-color:#d9741f}
+ .pcs-growth .hd-start svg{transition:transform .25s}
+ .pcs-growth .hd-start:hover svg{transform:translateX(3px)}
  @media(max-width:900px){
- .pcs-growth header.hd .w{gap:10px}
- .pcs-growth header.hd .lg{margin-right:auto;min-width:0}
- .pcs-growth header.hd .burger{display:block}
- .pcs-growth header.hd nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#fff;padding:4px 24px 12px;box-shadow:0 14px 24px rgba(0,0,0,.12)}
- .pcs-growth header.hd nav.open{display:flex}
- .pcs-growth header.hd nav a{padding:12px 0}
+ .pcs-growth .hd-call,.pcs-growth .hd-start{height:44px;padding:0 16px;font-size:15px}
  }
 
  /* ── Christmas offer bar + snow ── */
@@ -623,10 +623,16 @@ const PageStyles = () => (
  .pcs-growth .w{padding-left:16px;padding-right:16px}
  .pcs-growth section .ot{gap:8px;font-size:12px;letter-spacing:.07em}
  .pcs-growth section .ot::before,.pcs-growth section .ot::after{flex-basis:18px}
- .pcs-growth .btn{max-width:100%;gap:8px;padding:11px 16px!important;border-radius:10px;font-size:14px!important}
- .pcs-growth header.hd .btn{padding:8px 12px!important;font-size:13px!important}
+ .pcs-growth .btn{max-width:100%;gap:8px;padding:11px 16px!important;border-radius:10px;font-size:13px!important}
  .pcs-growth .pg-row .btn{width:100%;justify-content:center;text-align:center}
- .pcs-growth .lg img{height:36px;max-width:150px}
+ .pcs-growth .lg img{height:34px;max-width:130px}
+ /* header buttons */
+ .pcs-growth .hd .w{height:64px}
+ .pcs-growth .hd-cta{gap:8px}
+ .pcs-growth .hd-call{width:42px;height:42px;padding:0;border-radius:50%}
+ .pcs-growth .hd-call span{display:none}
+ .pcs-growth .hd-start{height:42px;padding:0 14px;font-size:14px;gap:6px}
+ .pcs-growth .hd-start svg{width:16px;height:16px}
  .pcs-growth .xo{gap:4px 10px;padding:8px 12px;font-size:12.5px}
  .pcs-growth .xo>span[aria-hidden="true"],.pcs-growth .xo-snow{display:none}
  .pcs-growth .snow i:nth-child(even){display:none}
@@ -634,7 +640,7 @@ const PageStyles = () => (
  .pcs-growth .xs{margin:0 auto 26px;padding-left:12px}
  .pcs-growth .xs>span{min-height:56px;padding:10px 14px 10px 56px;border-radius:22px;font-size:12.5px}
  .pcs-growth .xs .xs-santa{width:64px;height:72px}
- .pcs-growth .pg-hero .eb{font-size:13px}
+ .pcs-growth .pg-hero .eb{font-size:12px}
  .pcs-growth .pg-hero .dots{grid-template-columns:1fr;gap:10px;margin-top:22px}
  .pcs-growth .pg-hero .dots span{gap:8px;font-size:14px}
  .pcs-growth .pg-hero .dots span::before{width:7px;height:7px}
@@ -667,7 +673,7 @@ const PageStyles = () => (
  .pcs-growth .fg4{grid-template-columns:1fr}
  }
  @media(max-width:359px){
- .pcs-growth header.hd .btn{display:none}
+ .pcs-growth .hd-start svg{display:none}
  .pcs-growth .pg-hero .dots{gap:10px}
  .pcs-growth .pg-hero .dots span{font-size:13px}
  }
@@ -1169,19 +1175,19 @@ function SantaOffer() {
     );
 }
 
-// ── Header menu (mobile-la burger) ──
-const MENU = [["Problem", "#problem"], ["Offers", "#packages"], ["Portfolio", "#portfolio"], ["How it works", "#how"], ["Testimonials", "#testimonials"], ["FAQ", "#faq"]];
-
+// ── Header buttons (call + Get Started, no menu) ──
 function SiteMenu() {
-    const [open, setOpen] = useState(false);
     return (
-        <>
-            <nav aria-label="Main" className={open ? "open" : ""}>
-                {MENU.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-            </nav>
-            <a className="btn" href="#audit" onClick={() => setOpen(false)}>Free Audit</a>
-            <button type="button" className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
-        </>
+        <div className="hd-cta">
+            <a className="hd-call" href={PHONE_LINK} onClick={() => track("header_call")} aria-label={"Call " + PHONE}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
+                <span>{PHONE}</span>
+            </a>
+            <a className="hd-start" href="#audit" onClick={() => track("header_get_started")}>
+                <span>Free Audit</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+        </div>
     );
 }
 
@@ -1307,7 +1313,8 @@ export default function GrowthPackageLandingPage() {
             <section className="sv" id="services"><div className="w">
                 <div className="ot">Our solutions</div>
                 <h2 className="sv-h2">Everything your business needs <span>to grow online</span></h2>
-                <p className="sv-p1">From building a strong digital presence to attracting potential customers and increasing online sales, Priyam Consultancy Services brings together the digital solutions your business needs to grow and compete in today's digital landscape.</p>                <ServicesHub />
+                <p className="sv-p1">From building a strong digital presence to attracting potential customers and increasing online sales, Priyam Consultancy Services brings together the digital solutions your business needs to grow and compete in today's digital landscape.</p>
+                <ServicesHub />
             </div></section>
             {/* 4 PACKAGES: stacking cards */}
             <section className="pkg" id="packages"><div className="pkg-w">
@@ -1367,25 +1374,24 @@ export default function GrowthPackageLandingPage() {
                 ))}
             </div></div></section>
             {/* 10 CTA */}
-           {/* 10 CTA */}
-<section className="cw" id="audit"><div className="w"><div className="c4">
-    <Snow count={30} slow={1.2} />
-    <div>
-      <div className="ot">FREE MARKETING AUDIT</div>
-      <h2>Discover What's Holding Your Business Back.</h2>
-      <p>Get a clear picture of your digital presence, identify missed growth opportunities and find out what it takes to attract more customers.</p>
-      <h4 className="au-h">What You’ll Get in Your Free Audit</h4>
-      <ul>
-        <li>Website performance, SEO and mobile experience review</li>
-        <li>Google Business Profile visibility check</li>
-        <li>Google & Meta Ads performance and tracking review</li>
-        <li>Competitor and digital visibility insights</li>
-        <li>Actionable growth recommendations with pricing</li>
-      </ul>
-      <div className="pg-row" style={{ marginTop: "28px" }}><a className="btn g" href={WHATSAPP_URL}><svg className="i"><use href="#wa" /></svg>Chat With Us on WhatsApp</a></div>
-    </div>
-    <AuditForm />
-</div></div></section>
+            <section className="cw" id="audit"><div className="w"><div className="c4">
+                <Snow count={30} slow={1.2} />
+                <div>
+                  <div className="ot">FREE MARKETING AUDIT</div>
+                  <h2>Discover What's Holding Your Business Back.</h2>
+                  <p>Get a clear picture of your digital presence, identify missed growth opportunities and find out what it takes to attract more customers.</p>
+                  <h4 className="au-h">What You’ll Get in Your Free Audit</h4>
+                  <ul>
+                    <li>Website performance, SEO and mobile experience review</li>
+                    <li>Google Business Profile visibility check</li>
+                    <li>Google & Meta Ads performance and tracking review</li>
+                    <li>Competitor and digital visibility insights</li>
+                    <li>Actionable growth recommendations with pricing</li>
+                  </ul>
+                  <div className="pg-row" style={{ marginTop: "28px" }}><a className="btn g" href={WHATSAPP_URL}><svg className="i"><use href="#wa" /></svg>Chat With Us on WhatsApp</a></div>
+                </div>
+                <AuditForm />
+            </div></div></section>
 
             <footer className="ft"><div className="w">
                 <div className="fg4">
