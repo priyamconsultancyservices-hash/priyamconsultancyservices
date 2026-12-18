@@ -20,9 +20,9 @@ const EMAIL = "sales@priyamconsultancy.com";
 
 // ── EmailJS (enquiry form) ──
 const EMAILJS = {
-    serviceId: "service_tgb7n97",
-    templateId: "template_x7m4ng8", // TODO: Growth Package-ku pudhu Template ID podunga
-    publicKey: "55EA8RJ-Jkog63gtR",
+    serviceId: "service_l9qcie5",
+    templateId: "template_gmyroaf", // TODO: Growth Package-ku pudhu Template ID podunga
+    publicKey: "JBLDwc6KbnSq-fB-G",
 };
 
 // ── Marquee strip words ──
